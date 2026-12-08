@@ -1,0 +1,17 @@
+{
+  "name": "PrumoGo! — FourByte",
+  "short_name": "PrumoGo!",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#12334e",
+  "icons": [
+    {
+      "src": "assets/logos/prumogo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

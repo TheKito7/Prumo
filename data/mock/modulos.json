@@ -1,0 +1,471 @@
+{
+  "clientes": [
+    "Clientes",
+    "Cadastro e gerenciamento de clientes",
+    [
+      [
+        "nome",
+        "Nome fictício",
+        "text"
+      ],
+      [
+        "tipo",
+        "Tipo",
+        "select",
+        "Pessoa física|Pessoa jurídica"
+      ],
+      [
+        "contato",
+        "Contato fictício",
+        "text"
+      ],
+      [
+        "status",
+        "Situação",
+        "select",
+        "Ativo|Inativo"
+      ]
+    ],
+    [
+      [
+        "Cliente Industrial Demo",
+        "Pessoa jurídica",
+        "Contato de teste",
+        "Ativo"
+      ]
+    ]
+  ],
+  "estruturas": [
+    "Imóveis e estruturas",
+    "Estruturas, ambientes e componentes",
+    [
+      [
+        "nome",
+        "Nome",
+        "text"
+      ],
+      [
+        "tipo",
+        "Tipo",
+        "select",
+        "Edificação|Infraestrutura|Equipamento independente|Instalação industrial"
+      ],
+      [
+        "cliente",
+        "Cliente",
+        "ref",
+        "clientes"
+      ],
+      [
+        "local",
+        "Ambiente / local",
+        "text"
+      ],
+      [
+        "componente",
+        "Componente",
+        "text"
+      ],
+      [
+        "status",
+        "Situação",
+        "select",
+        "Ativo|Em manutenção|Inativo"
+      ]
+    ],
+    [
+      [
+        "Unidade industrial",
+        "Instalação industrial",
+        "@clientes:0",
+        "Sala técnica",
+        "Pilar P03",
+        "Ativo"
+      ]
+    ]
+  ],
+  "inspecoes": [
+    "PrumoBuilder — Inspeções",
+    "Planejamento e coleta técnica",
+    [
+      [
+        "nome",
+        "Título",
+        "text"
+      ],
+      [
+        "estrutura",
+        "Estrutura",
+        "ref",
+        "estruturas"
+      ],
+      [
+        "especialidade",
+        "Especialidade",
+        "select",
+        "Civil|Elétrica|Mecânica|Ambiental|Segurança|Climatização|Hidrossanitária"
+      ],
+      [
+        "data",
+        "Data",
+        "date"
+      ],
+      [
+        "status",
+        "Situação",
+        "select",
+        "Rascunho|Agendada|Em andamento|Aguardando revisão|Finalizada (demo)"
+      ],
+      [
+        "observacao",
+        "Observações",
+        "textarea"
+      ]
+    ],
+    [
+      [
+        "Inspeção inicial",
+        "@estruturas:0",
+        "Civil",
+        "2026-12-08",
+        "Em andamento",
+        "Registro fictício"
+      ]
+    ]
+  ],
+  "modelos": [
+    "PrumoBuilder — Modelos",
+    "Formulários personalizados (uma pergunta por registro)",
+    [
+      [
+        "nome",
+        "Modelo / título",
+        "text"
+      ],
+      [
+        "pergunta",
+        "Pergunta",
+        "text"
+      ],
+      [
+        "tipo",
+        "Tipo de campo",
+        "select",
+        "Texto|Número|Sim/Não|Conformidade"
+      ],
+      [
+        "obrigatoria",
+        "Obrigatória",
+        "select",
+        "Sim|Não"
+      ]
+    ],
+    [
+      [
+        "Avaliação visual",
+        "Existem fissuras?",
+        "Sim/Não",
+        "Sim"
+      ]
+    ]
+  ],
+  "ocorrencias": [
+    "PrumoTimeline — Ocorrências",
+    "Prontuário técnico e evolução histórica",
+    [
+      [
+        "nome",
+        "Título",
+        "text"
+      ],
+      [
+        "inspecao",
+        "Inspeção de origem",
+        "ref",
+        "inspecoes"
+      ],
+      [
+        "prioridade",
+        "Prioridade",
+        "select",
+        "Informativa|Baixa|Moderada|Alta|Crítica"
+      ],
+      [
+        "status",
+        "Situação",
+        "select",
+        "Aberta|Em acompanhamento|Aguardando intervenção|Encerrada (demo)"
+      ],
+      [
+        "descricao",
+        "Descrição",
+        "textarea"
+      ]
+    ],
+    [
+      [
+        "Fissura no pilar",
+        "@inspecoes:0",
+        "Moderada",
+        "Em acompanhamento",
+        "Observação fictícia; sem diagnóstico"
+      ]
+    ]
+  ],
+  "medicoes": [
+    "Medições e histórico",
+    "Registros sucessivos de observação",
+    [
+      [
+        "ocorrencia",
+        "Ocorrência",
+        "ref",
+        "ocorrencias"
+      ],
+      [
+        "data",
+        "Data da coleta",
+        "date"
+      ],
+      [
+        "nome",
+        "Grandeza / ponto",
+        "text"
+      ],
+      [
+        "valor",
+        "Valor",
+        "number"
+      ],
+      [
+        "unidade",
+        "Unidade",
+        "select",
+        "mm|cm|°C|V|A|mm/s|kPa|%"
+      ],
+      [
+        "observacao",
+        "Observação / método",
+        "textarea"
+      ]
+    ],
+    [
+      [
+        "@ocorrencias:0",
+        "2026-12-08",
+        "Abertura — ponto A",
+        "0.3",
+        "mm",
+        "Exemplo fictício"
+      ]
+    ]
+  ],
+  "vision": [
+    "PrumoVision — Mapas e plantas",
+    "Marcação em planta esquemática",
+    [
+      [
+        "ocorrencia",
+        "Ocorrência",
+        "ref",
+        "ocorrencias"
+      ],
+      [
+        "nome",
+        "Identificação da planta",
+        "text"
+      ],
+      [
+        "x",
+        "X (%)",
+        "percent"
+      ],
+      [
+        "y",
+        "Y (%)",
+        "percent"
+      ]
+    ],
+    [
+      [
+        "@ocorrencias:0",
+        "Planta demonstrativa",
+        "25",
+        "40"
+      ]
+    ]
+  ],
+  "connect": [
+    "PrumoConnect — Correlações",
+    "Vínculos e hipóteses multidisciplinares",
+    [
+      [
+        "origem",
+        "Ocorrência de origem",
+        "ref",
+        "ocorrencias"
+      ],
+      [
+        "destino",
+        "Ocorrência relacionada",
+        "ref",
+        "ocorrencias"
+      ],
+      [
+        "tipo",
+        "Relação",
+        "select",
+        "Relacionada|Possível causa|Possível consequência|Recorrência"
+      ],
+      [
+        "nome",
+        "Justificativa",
+        "textarea"
+      ]
+    ],
+    []
+  ],
+  "intervencoes": [
+    "Intervenções",
+    "Plano de ação e acompanhamento de serviços",
+    [
+      [
+        "nome",
+        "Serviço",
+        "text"
+      ],
+      [
+        "ocorrencia",
+        "Ocorrência",
+        "ref",
+        "ocorrencias"
+      ],
+      [
+        "responsavel",
+        "Responsável fictício",
+        "text"
+      ],
+      [
+        "prazo",
+        "Prazo",
+        "date"
+      ],
+      [
+        "custo",
+        "Estimativa (R$)",
+        "nonnegative"
+      ],
+      [
+        "progresso",
+        "Progresso (%)",
+        "percent"
+      ],
+      [
+        "status",
+        "Situação",
+        "select",
+        "Planejada|Em execução|Aguardando verificação|Retrabalho|Validada (demo)"
+      ]
+    ],
+    [
+      [
+        "Avaliação complementar",
+        "@ocorrencias:0",
+        "Equipe demo",
+        "2026-12-20",
+        "500",
+        "20",
+        "Em execução"
+      ]
+    ]
+  ],
+  "relatorios": [
+    "PrumoReport — Relatórios",
+    "Prévia de documentação técnica",
+    [
+      [
+        "nome",
+        "Título",
+        "text"
+      ],
+      [
+        "inspecao",
+        "Inspeção",
+        "ref",
+        "inspecoes"
+      ],
+      [
+        "tipo",
+        "Tipo",
+        "select",
+        "Relatório de inspeção|Relatório fotográfico|Relatório comparativo|Laudo — rascunho"
+      ],
+      [
+        "revisao",
+        "Revisão",
+        "nonnegative"
+      ],
+      [
+        "conclusao",
+        "Texto preliminar",
+        "textarea"
+      ]
+    ],
+    [
+      [
+        "Relatório inicial",
+        "@inspecoes:0",
+        "Relatório de inspeção",
+        "1",
+        "Documento demonstrativo, sem validade técnica."
+      ]
+    ]
+  ],
+  "ia": [
+    "PrumoAI — Assistência",
+    "Checklist de revisão local; sem modelo de IA conectado",
+    [
+      [
+        "nome",
+        "Questão para revisão",
+        "textarea"
+      ],
+      [
+        "ocorrencia",
+        "Ocorrência",
+        "ref",
+        "ocorrencias"
+      ],
+      [
+        "status",
+        "Revisão humana",
+        "select",
+        "Pendente|Revisada|Descartada"
+      ]
+    ],
+    []
+  ],
+  "configuracoes": [
+    "Configurações",
+    "Preferências demonstrativas",
+    [
+      [
+        "nome",
+        "Preferência",
+        "select",
+        "Tema|Notificações|Idioma"
+      ],
+      [
+        "valor",
+        "Valor",
+        "text"
+      ]
+    ],
+    [
+      [
+        "Idioma",
+        "Português (Brasil)"
+      ]
+    ]
+  ]
+}
