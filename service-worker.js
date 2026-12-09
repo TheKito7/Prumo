@@ -1,4 +1,45 @@
-const CACHE='prumogo-demo-v1';const FILES=["./manifest.json", "./index.html", "./css/components.css", "./css/layout.css", "./css/responsive.css", "./css/global.css", "./css/variables.css", "./pages/equipe.html", "./pages/estruturas.html", "./pages/vision.html", "./pages/recuperar-senha.html", "./pages/clientes.html", "./pages/cadastro.html", "./pages/connect.html", "./pages/ambientes.html", "./pages/ia.html", "./pages/modelos.html", "./pages/dashboard.html", "./pages/intervencoes.html", "./pages/ocorrencias.html", "./pages/sincronizacao.html", "./pages/perfil.html", "./pages/relatorios.html", "./pages/login.html", "./pages/medicoes.html", "./pages/inspecoes.html", "./pages/configuracoes.html", "./assets/logos/prumogo.svg", "./data/mock/modulos.json", "./css/pages/landing.css", "./css/pages/auth.css", "./css/pages/perfil.css", "./css/pages/modulos.css", "./css/pages/dashboard.css", "./js/components/layout.js", "./js/pages/perfil-equipe.js", "./js/pages/sincronizacao.js", "./js/pages/recuperar-senha.js", "./js/pages/landing.js", "./js/pages/modulos.js", "./js/pages/login.js", "./js/pages/dashboard.js", "./js/pages/cadastro.js", "./js/core/pwa.js", "./js/core/config.js", "./js/services/demo-store.js", "./js/services/api.js"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('prumogo-demo-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request)))});
+
+// =============================================
+// PRUMOGO! - FOURBYTE
+// Service Worker temporário para integração
+// =============================================
+
+self.addEventListener('install', event => {
+
+    event.waitUntil(
+        self.skipWaiting()
+    );
+
+});
+
+self.addEventListener('activate', event => {
+
+    event.waitUntil(
+
+        (async () => {
+
+            const keys = await caches.keys();
+
+            for (const key of keys) {
+
+                if (
+                    key.startsWith('prumogo-demo-')
+                ) {
+
+                    await caches.delete(key);
+
+                }
+
+            }
+
+            await self.clients.claim();
+
+        })()
+
+    );
+
+});
+
+// Sem interceptação de requisições.
+// Nenhuma resposta autenticada será armazenada
+// em cache por este Service Worker.
