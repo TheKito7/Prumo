@@ -1,549 +1,1036 @@
-
 // =============================================
 // PRUMOGO! - FOURBYTE
-// Layout principal e gerenciamento de sessão
+// Layout dinâmico por ambiente e permissões
 // =============================================
 
-(() => {
+window.prumogoReady = (async () => {
 
-  const KEY = 'prumogo.auth';
+    const session = await import(
+        '../core/session.js'
+    );
 
-  let session;
+    const api = await import(
+        '../services/api.js'
+    );
 
-  try {
+    // =========================================
+    // VALIDAR AUTENTICAÇÃO
+    // =========================================
 
-      session = JSON.parse(
-          sessionStorage.getItem(KEY)
-      );
+    if (!api.obterSessao()) {
 
-  } catch {
+        session.logout();
 
-      session = null;
+        return null;
 
-  }
+    }
 
-  // =========================================
-  // LOGOUT
-  // =========================================
+    document.body.style.visibility = 'hidden';
 
-  function sair() {
+    const sidebar = document.querySelector('#sidebar');
 
-      sessionStorage.removeItem(KEY);
+    const topbar = document.querySelector('#topbar');
 
-      sessionStorage.removeItem('prumogo.demo');
+    const overlay = document.querySelector('#overlay');
 
-      sessionStorage.removeItem('prumogo.environment');
+    const main = document.querySelector('#main');
 
-      location.replace('login.html');
+    const paginaAtual = location.pathname
+        .split('/')
+        .pop();
 
-  }
+    try {
 
-  // =========================================
-  // VERIFICAR SESSÃO LOCAL
-  // =========================================
+        const dados = await session.inicializarSessao();
 
-  if (
-      !session?.accessToken ||
-      !(Date.parse(session.expiraEm) > Date.now())
-  ) {
+        const usuario = dados.usuario;
 
-      sair();
+        const ambiente = dados.ambiente;
 
-      return;
+        const ambientes = dados.ambientes;
 
-  }
+        const empresa = session.isEmpresa();
 
-  document.body.style.visibility = 'hidden';
+        const autonomo = session.isAutonomo();
 
-  // =========================================
-  // ROTAS DO SISTEMA
-  // =========================================
+        const permite = session.possuiPermissao;
 
-  const routes = {
+        const permiteAlguma =
+            session.possuiAlgumaPermissao;
 
-      'Visão geral': 'dashboard.html',
+        // =====================================
+        // CONFIGURAÇÃO DO MENU
+        // =====================================
 
-      'Meu perfil': 'perfil.html',
+        const grupos = [
 
-      'Ambientes de trabalho': 'ambientes.html',
+            {
 
-      'Equipe e permissões': 'equipe.html',
+                titulo: 'GERAL',
 
-      'Clientes': 'clientes.html',
+                itens: [
 
-      'Imóveis e estruturas': 'estruturas.html',
+                    {
 
-      'Inspeções': 'inspecoes.html',
+                        nome: 'Visão geral',
 
-      'Modelos de inspeção': 'modelos.html',
+                        rota: 'dashboard.html',
 
-      'Ocorrências': 'ocorrencias.html',
+                        icone: '⌂',
 
-      'Medições': 'medicoes.html',
+                        visivel: true
 
-      'Mapas e plantas': 'vision.html',
+                    },
 
-      'Correlações': 'connect.html',
+                    {
 
-      'Intervenções': 'intervencoes.html',
+                        nome: 'Meu perfil',
 
-      'Relatórios': 'relatorios.html',
+                        rota: 'perfil.html',
 
-      'PrumoAI': 'ia.html',
+                        icone: '♙',
 
-      'Sincronização': 'sincronizacao.html',
+                        visivel: true
 
-      'Configurações': 'configuracoes.html'
+                    },
 
-  };
+                    {
 
-  const current = location.pathname
-      .split('/')
-      .pop();
+                        nome: autonomo
 
-  const groups = [
+                            ? 'Meus clientes'
 
-      [
-          'GERAL',
-          [
-              'Visão geral',
-              'Clientes',
-              'Imóveis e estruturas'
-          ]
-      ],
+                            : 'Clientes',
 
-      [
-          'OPERAÇÕES',
-          [
-              'Inspeções',
-              'Modelos de inspeção',
-              'Ocorrências',
-              'Medições',
-              'Mapas e plantas',
-              'Correlações',
-              'Intervenções',
-              'Relatórios'
-          ]
-      ],
+                        rota: 'clientes.html',
 
-      [
-          'FERRAMENTAS',
-          [
-              'PrumoAI',
-              'Sincronização',
-              'Equipe e permissões',
-              'Configurações',
-              'Meu perfil',
-              'Ambientes de trabalho'
-          ]
-      ]
+                        icone: '♧',
 
-  ];
+                        visivel: permite(
+                            'cliente.visualizar'
+                        )
 
-  // =========================================
-  // SIDEBAR
-  // =========================================
+                    },
 
-  const sidebar = document
-      .querySelector('#sidebar');
+                    {
 
-  sidebar.innerHTML = `
+                        nome: autonomo
 
-      <a class="brand-app" href="dashboard.html">
+                            ? 'Minhas estruturas'
 
-          <img src="../assets/logos/prumogo.svg"
-               alt="">
+                            : 'Estruturas',
 
-          Prumo<span>Go!</span>
+                        rota: 'estruturas.html',
 
-      </a>
+                        icone: '▥',
 
-  `;
+                        visivel: permite(
+                            'estrutura.visualizar'
+                        )
 
-  const icons = [
-      '⌂', '♙', '▥', '☷',
-      '△', '◎', '⚙', '▤',
-      '✧', '↻', '♧', '⚙',
-      '♙', '▥'
-  ];
+                    }
 
-  let idx = 0;
+                ]
 
-  for (const [group, items] of groups) {
+            },
 
-      const heading = document.createElement('p');
+            {
 
-      heading.className = 'nav-label';
+                titulo: 'OPERAÇÕES',
 
-      heading.textContent = group;
+                itens: [
 
-      sidebar.append(heading);
+                    {
 
-      for (const name of items) {
+                        nome: autonomo
 
-          const button = document
-              .createElement('button');
+                            ? 'Minhas inspeções'
 
-          button.className = 'nav-item' +
+                            : 'Inspeções',
 
-              (
-                  routes[name] === current
-                      ? ' active'
-                      : ''
-              );
+                        rota: 'inspecoes.html',
 
-          button.type = 'button';
+                        icone: '☷',
 
-          const icon = document
-              .createElement('span');
+                        visivel: permite(
+                            'inspecao.visualizar'
+                        )
 
-          icon.className = 'nav-icon';
+                    },
 
-          icon.setAttribute(
-              'aria-hidden',
-              'true'
-          );
+                    {
 
-          icon.textContent =
-              icons[idx++] || '·';
+                        nome: 'PrumoBuilder',
 
-          button.append(
-              icon,
-              document.createTextNode(name)
-          );
+                        rota: 'modelos.html',
 
-          if (routes[name] === current) {
+                        icone: '▤',
 
-              button.setAttribute(
-                  'aria-current',
-                  'page'
-              );
+                        visivel: permite(
+                            'modelo.visualizar'
+                        )
 
-          }
+                    },
 
-          button.addEventListener('click', () => {
+                    {
 
-              location.href = routes[name];
+                        nome: 'Ocorrências',
 
-          });
+                        rota: 'ocorrencias.html',
 
-          sidebar.append(button);
+                        icone: '△',
 
-      }
+                        visivel: permite(
+                            'ocorrencia.visualizar'
+                        )
 
-  }
+                    },
 
-  // =========================================
-  // CABEÇALHO
-  // =========================================
+                    {
 
-  document.querySelector('#topbar').innerHTML = `
+                        nome: 'Medições',
 
-      <button
-          class="icon-btn mobile-menu"
-          id="menu"
-          aria-controls="sidebar"
-          aria-expanded="false">
+                        rota: 'medicoes.html',
 
-          ☰ Menu
+                        icone: '⌁',
 
-      </button>
+                        visivel: permite(
+                            'medicao.cadastrar'
+                        )
 
-      <label>
+                    },
 
-          Ambiente
+                    {
 
-          <select id="environment">
+                        nome: 'Intervenções',
 
-              <option value="empresa">
+                        rota: 'intervencoes.html',
 
-                  FourByte Engenharia (demo)
+                        icone: '⚒',
 
-              </option>
+                        visivel: permite(
+                            'intervencao.visualizar'
+                        )
 
-              <option value="autonomo">
+                    },
 
-                  Meu espaço autônomo (demo)
+                    {
 
-              </option>
+                        nome: 'PrumoReport',
 
-          </select>
+                        rota: 'relatorios.html',
 
-      </label>
+                        icone: '▧',
 
-      <div class="top-actions">
+                        visivel: permite(
+                            'relatorio.visualizar'
+                        )
 
-          <span
-              id="connection"
-              class="connection"
-              role="status">
-          </span>
+                    }
 
-          <button
-              class="icon-btn"
-              data-planned="Notificações">
+                ]
 
-              Notificações
+            },
 
-          </button>
+            {
 
-          <details class="profile">
+                titulo: 'FERRAMENTAS',
 
-              <summary id="profile-name">
-                  Verificando sessão...
-              </summary>
+                itens: [
 
-              <div class="profile-menu">
+                    {
 
-                  <p>
-                      Conta autenticada
-                  </p>
+                        nome: 'PrumoVision',
 
-                  <button
-                      class="icon-btn"
-                      id="my-profile">
+                        rota: 'vision.html',
 
-                      Meu perfil
+                        icone: '◎',
 
-                  </button>
+                        visivel: permite(
+                            'ocorrencia.visualizar'
+                        )
 
-                  <button
-                      class="icon-btn"
-                      id="sair">
+                    },
 
-                      Sair
+                    {
 
-                  </button>
+                        nome: 'PrumoConnect',
 
-              </div>
+                        rota: 'connect.html',
 
-          </details>
+                        icone: '◇',
 
-      </div>
+                        visivel: permite(
+                            'ocorrencia.visualizar'
+                        )
 
-  `;
+                    },
 
-  // =========================================
-  // PERFIL
-  // =========================================
+                    {
 
-  document.querySelector('#my-profile')
-      .addEventListener('click', () => {
+                        nome: 'PrumoAI',
 
-          location.href = 'perfil.html';
+                        rota: 'ia.html',
 
-      });
+                        icone: '✧',
 
-  document.querySelector('#sair')
-      .addEventListener('click', sair);
+                        visivel: permiteAlguma([
 
-  // =========================================
-  // AMBIENTES DEMONSTRATIVOS
-  // =========================================
+                            'ia.visualizar',
 
-  const environment = document
-      .querySelector('#environment');
+                            'ia.utilizar'
 
-  const saved = sessionStorage
-      .getItem('prumogo.environment');
+                        ])
 
-  if (['empresa', 'autonomo'].includes(saved)) {
+                    },
 
-      environment.value = saved;
+                    {
 
-  }
+                        nome: 'Sincronização',
 
-  environment.addEventListener('change', () => {
+                        rota: 'sincronizacao.html',
 
-      sessionStorage.setItem(
-          'prumogo.environment',
-          environment.value
-      );
+                        icone: '↻',
 
-  });
+                        visivel: permiteAlguma([
 
-  // =========================================
-  // MENU RESPONSIVO
-  // =========================================
+                            'sincronizacao.executar',
 
-  const menu = document.querySelector('#menu');
+                            'offline.preparar'
 
-  const overlay = document
-      .querySelector('#overlay');
+                        ])
 
-  function open(value) {
+                    }
 
-      sidebar.classList.toggle('open', value);
+                ]
 
-      overlay.hidden = !value;
+            },
 
-      menu.setAttribute(
-          'aria-expanded',
-          String(value)
-      );
+            {
 
-      if (!value && window.innerWidth <= 800) {
+                titulo: 'ADMINISTRAÇÃO',
 
-          menu.focus();
+                itens: [
 
-      }
+                    {
 
-  }
+                        nome: 'Ambientes de trabalho',
 
-  menu.addEventListener('click', () => {
+                        rota: 'ambientes.html',
 
-      open(
-          !sidebar.classList.contains('open')
-      );
+                        icone: '▣',
 
-  });
+                        visivel: true
 
-  overlay.addEventListener('click', () => {
+                    },
 
-      open(false);
+                    {
 
-  });
+                        nome: 'Equipe e permissões',
 
-  document.addEventListener('keydown', e => {
+                        rota: 'equipe.html',
 
-      if (
-          e.key === 'Escape' &&
-          sidebar.classList.contains('open')
-      ) {
+                        icone: '♧',
 
-          open(false);
+                        visivel:
 
-      }
+                            empresa &&
 
-  });
+                            permiteAlguma([
 
-  window.matchMedia('(max-width:800px)')
-      .addEventListener('change', e => {
+                                'usuario.visualizar',
 
-          if (!e.matches) {
+                                'usuario.convidar'
 
-              open(false);
+                            ])
 
-          }
+                    },
 
-      });
+                    {
 
-  // =========================================
-  // STATUS DA REDE
-  // =========================================
+                        nome: empresa
 
-  function connection() {
+                            ? 'Configurações da empresa'
 
-      const el = document
-          .querySelector('#connection');
+                            : 'Configurações',
 
-      el.textContent = navigator.onLine
-          ? 'Rede disponível'
-          : 'Sem rede';
+                        rota: 'configuracoes.html',
 
-      el.classList.toggle(
-          'offline',
-          !navigator.onLine
-      );
+                        icone: '⚙',
 
-  }
+                        visivel: permiteAlguma([
 
-  window.addEventListener('online', connection);
+                            'ambiente.editar',
 
-  window.addEventListener('offline', connection);
+                            'ambiente.gerenciar'
 
-  connection();
+                        ])
 
-  // =========================================
-  // FUNCIONALIDADES PENDENTES
-  // =========================================
+                    }
 
-  document.addEventListener('click', e => {
+                ]
 
-      const button = e.target
-          .closest('[data-planned]');
+            }
 
-      if (!button) return;
+        ];
 
-      document.querySelector('#detail-title')
-          .textContent = button.dataset.planned;
+        // =====================================
+        // CONSTRUIR SIDEBAR
+        // =====================================
 
-      document.querySelector('#detail-body')
-          .textContent =
-              'Este recurso ainda será integrado à API.';
+        sidebar.innerHTML = `
 
-      document.querySelector('#detail')
-          .showModal();
+            <a class="brand-app"
+               href="dashboard.html">
 
-  });
+                <img
+                    src="../assets/logos/prumogo.svg"
+                    alt="">
 
-  // =========================================
-  // VALIDAR USUÁRIO NO BACKEND
-  // =========================================
+                Prumo<span>Go!</span>
 
-  import('../services/api.js')
+            </a>
 
-      .then(api => api.usuarioAtual())
+        `;
 
-      .then(usuario => {
+        // Identificação do ambiente selecionado
 
-          if (!usuario?.idUsuario) {
+        const ambienteCard =
+            document.createElement('div');
 
-              throw new Error('Sessão inválida.');
+        ambienteCard.className =
+            'sidebar-environment';
 
-          }
+        const tipoLabel =
+            document.createElement('small');
 
-          // Nome real do usuário
+        tipoLabel.textContent = empresa
 
-          document.querySelector('#profile-name')
-              .textContent = usuario.nome;
+            ? 'AMBIENTE EMPRESARIAL'
 
-          const welcome = document
-              .querySelector('#welcome');
+            : autonomo
 
-          if (welcome) {
+                ? 'AMBIENTE PROFISSIONAL'
 
-              welcome.textContent =
-                  `Olá, ${usuario.nome}! ` +
-                  'Acompanhe suas operações técnicas.';
+                : 'SEM AMBIENTE';
 
-          }
+        const ambienteNome =
+            document.createElement('strong');
 
-          document.body.style.visibility = '';
+        ambienteNome.textContent =
 
-          // Encerrar sessão após expiração
+            ambiente?.nome ||
 
-          const restante =
-              Date.parse(session.expiraEm) - Date.now();
+            'Nenhum ambiente vinculado';
 
-          if (restante <= 0) {
+        const perfilLabel =
+            document.createElement('small');
 
-              sair();
+        perfilLabel.textContent =
 
-          } else {
+            ambiente?.perfis
 
-              setTimeout(sair, restante);
+                ?.map(p => p.replace(/_/g, ' '))
 
-          }
+                .join(' / ') || 'Conta pessoal';
 
-      })
+        ambienteCard.append(
 
-      .catch(() => {
+            tipoLabel,
 
-          sair();
+            ambienteNome,
 
-      });
+            perfilLabel
 
-  // Revalidar páginas restauradas pelo navegador
+        );
 
-  window.addEventListener('pageshow', e => {
+        sidebar.append(ambienteCard);
 
-      if (e.persisted) {
+        // Criar grupos e itens autorizados
 
-          location.reload();
+        for (const grupo of grupos) {
 
-      }
+            const itens = grupo.itens.filter(
 
-  });
+                item => item.visivel
+
+            );
+
+            if (!itens.length) continue;
+
+            const titulo =
+                document.createElement('p');
+
+            titulo.className = 'nav-label';
+
+            titulo.textContent = grupo.titulo;
+
+            sidebar.append(titulo);
+
+            for (const item of itens) {
+
+                const link =
+                    document.createElement('button');
+
+                link.type = 'button';
+
+                link.className = 'nav-item';
+
+                if (paginaAtual === item.rota) {
+
+                    link.classList.add('active');
+
+                    link.setAttribute(
+
+                        'aria-current',
+
+                        'page'
+
+                    );
+
+                }
+
+                const icone =
+                    document.createElement('span');
+
+                icone.className = 'nav-icon';
+
+                icone.textContent = item.icone;
+
+                icone.setAttribute(
+
+                    'aria-hidden',
+
+                    'true'
+
+                );
+
+                link.append(
+
+                    icone,
+
+                    document.createTextNode(item.nome)
+
+                );
+
+                link.addEventListener('click', () => {
+
+                    location.assign(item.rota);
+
+                });
+
+                sidebar.append(link);
+
+            }
+
+        }
+
+        // =====================================
+        // PROTEGER NAVEGAÇÃO DA INTERFACE
+        // =====================================
+
+        const todasRotas = grupos.flatMap(
+
+            grupo => grupo.itens
+
+        );
+
+        const rotaAtual = todasRotas.find(
+
+            item => item.rota === paginaAtual
+
+        );
+
+        if (rotaAtual && !rotaAtual.visivel) {
+
+            location.replace('dashboard.html');
+
+            return null;
+
+        }
+
+        // =====================================
+        // CONSTRUIR CABEÇALHO
+        // =====================================
+
+        topbar.innerHTML = `
+
+            <button
+                class="icon-btn mobile-menu"
+                id="menu"
+                aria-controls="sidebar"
+                aria-expanded="false">
+
+                ☰ Menu
+
+            </button>
+
+            <label class="environment-control">
+
+                Ambiente
+
+                <select id="environment">
+
+                </select>
+
+            </label>
+
+            <div class="top-actions">
+
+                <span
+                    id="connection"
+                    class="connection"
+                    role="status">
+
+                </span>
+
+                <button
+                    class="icon-btn"
+                    id="notifications">
+
+                    Notificações
+
+                </button>
+
+                <details class="profile">
+
+                    <summary id="profile-name">
+
+                    </summary>
+
+                    <div class="profile-menu">
+
+                        <p id="profile-role">
+
+                        </p>
+
+                        <button
+                            class="icon-btn"
+                            id="my-profile">
+
+                            Meu perfil
+
+                        </button>
+
+                        <button
+                            class="icon-btn"
+                            id="my-environments">
+
+                            Meus ambientes
+
+                        </button>
+
+                        <button
+                            class="icon-btn"
+                            id="sair">
+
+                            Sair
+
+                        </button>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        `;
+
+        document.querySelector('#profile-name')
+            .textContent = usuario.nome;
+
+        document.querySelector('#profile-role')
+            .textContent = perfilLabel.textContent;
+
+        // =====================================
+        // CARREGAR AMBIENTES NO SELETOR
+        // =====================================
+
+        const seletor = document.querySelector(
+
+            '#environment'
+
+        );
+
+        if (!ambientes.length) {
+
+            const option =
+                document.createElement('option');
+
+            option.textContent =
+
+                'Nenhum ambiente disponível';
+
+            seletor.append(option);
+
+            seletor.disabled = true;
+
+        }
+
+        for (const item of ambientes) {
+
+            const option =
+                document.createElement('option');
+
+            option.value = item.idAmbiente;
+
+            option.textContent = item.nome;
+
+            option.selected =
+
+                item.idAmbiente ===
+
+                ambiente?.idAmbiente;
+
+            seletor.append(option);
+
+        }
+
+        seletor.addEventListener('change', () => {
+
+            session.selecionarAmbiente(
+
+                seletor.value
+
+            );
+
+            location.assign('dashboard.html');
+
+        });
+
+        // =====================================
+        // MENU DO USUÁRIO
+        // =====================================
+
+        document.querySelector('#my-profile')
+
+            .addEventListener('click', () => {
+
+                location.assign('perfil.html');
+
+            });
+
+        document.querySelector('#my-environments')
+
+            .addEventListener('click', () => {
+
+                location.assign('ambientes.html');
+
+            });
+
+        document.querySelector('#sair')
+
+            .addEventListener('click', session.logout);
+
+        // =====================================
+        // NOTIFICAÇÕES
+        // =====================================
+
+        const notificacoes =
+            document.querySelector('#notifications');
+
+        notificacoes.hidden = !permite(
+
+            'notificacao.visualizar'
+
+        );
+
+        notificacoes.addEventListener('click', () => {
+
+            mostrarAviso(
+
+                'Notificações',
+
+                'O módulo de notificações ainda será integrado.'
+
+            );
+
+        });
+
+        // =====================================
+        // MENU RESPONSIVO
+        // =====================================
+
+        const menu = document.querySelector('#menu');
+
+        function abrirMenu(abrir) {
+
+            sidebar.classList.toggle('open', abrir);
+
+            if (overlay) {
+
+                overlay.hidden = !abrir;
+
+            }
+
+            menu.setAttribute(
+
+                'aria-expanded',
+
+                String(abrir)
+
+            );
+
+        }
+
+        menu.addEventListener('click', () => {
+
+            abrirMenu(
+
+                !sidebar.classList.contains('open')
+
+            );
+
+        });
+
+        overlay?.addEventListener('click', () => {
+
+            abrirMenu(false);
+
+        });
+
+        document.addEventListener('keydown', e => {
+
+            if (e.key === 'Escape') {
+
+                abrirMenu(false);
+
+            }
+
+        });
+
+        window.matchMedia('(max-width:800px)')
+
+            .addEventListener('change', e => {
+
+                if (!e.matches) {
+
+                    abrirMenu(false);
+
+                }
+
+            });
+
+        // =====================================
+        // STATUS DA REDE
+        // =====================================
+
+        function atualizarConexao() {
+
+            const elemento =
+                document.querySelector('#connection');
+
+            elemento.textContent =
+
+                navigator.onLine
+
+                    ? 'Rede disponível'
+
+                    : 'Sem rede';
+
+            elemento.classList.toggle(
+
+                'offline',
+
+                !navigator.onLine
+
+            );
+
+        }
+
+        window.addEventListener(
+
+            'online',
+
+            atualizarConexao
+
+        );
+
+        window.addEventListener(
+
+            'offline',
+
+            atualizarConexao
+
+        );
+
+        atualizarConexao();
+
+        // =====================================
+        // MODAL DE FUNCIONALIDADES PENDENTES
+        // =====================================
+
+        function mostrarAviso(titulo, mensagem) {
+
+            const modal =
+                document.querySelector('#detail');
+
+            if (!modal) {
+
+                window.alert(mensagem);
+
+                return;
+
+            }
+
+            document.querySelector('#detail-title')
+                .textContent = titulo;
+
+            document.querySelector('#detail-body')
+                .textContent = mensagem;
+
+            if (!modal.open) {
+
+                modal.showModal();
+
+            }
+
+        }
+
+        document.addEventListener('click', e => {
+
+            const botao = e.target.closest(
+
+                '[data-planned]'
+
+            );
+
+            if (!botao) return;
+
+            mostrarAviso(
+
+                botao.dataset.planned,
+
+                'Esta funcionalidade ainda será integrada à API.'
+
+            );
+
+        });
+
+        // =====================================
+        // MONITORAR EXPIRAÇÃO DA SESSÃO
+        // =====================================
+
+        const sessao = api.obterSessao();
+
+        const restante = sessao
+
+            ? Date.parse(sessao.expiraEm) - Date.now()
+
+            : 0;
+
+        if (restante <= 0) {
+
+            session.logout();
+
+            return null;
+
+        }
+
+        setTimeout(session.logout, restante);
+
+        window.addEventListener('pageshow', e => {
+
+            if (e.persisted) {
+
+                location.reload();
+
+            }
+
+        });
+
+        document.body.style.visibility = '';
+
+        return dados;
+
+    } catch (erro) {
+
+        console.error(
+
+            'Erro ao inicializar o PrumoGo!:',
+
+            erro.message
+
+        );
+
+        if (
+
+            erro.status === 401 ||
+
+            !api.obterSessao()
+
+        ) {
+
+            session.logout();
+
+            return null;
+
+        }
+
+        // Falha de conexão não deve ser confundida
+        // com uma sessão inválida.
+
+        if (main) {
+
+            main.replaceChildren();
+
+            const titulo =
+                document.createElement('h1');
+
+            titulo.textContent =
+                'Não foi possível carregar o ambiente';
+
+            const mensagem =
+                document.createElement('p');
+
+            mensagem.textContent = erro.message;
+
+            const tentar =
+                document.createElement('button');
+
+            tentar.className = 'primary';
+
+            tentar.textContent = 'Tentar novamente';
+
+            tentar.addEventListener('click', () => {
+
+                location.reload();
+
+            });
+
+            const sair =
+                document.createElement('button');
+
+            sair.className = 'icon-btn';
+
+            sair.textContent = 'Sair';
+
+            sair.addEventListener(
+
+                'click',
+
+                session.logout
+
+            );
+
+            main.append(
+
+                titulo,
+
+                mensagem,
+
+                tentar,
+
+                sair
+
+            );
+
+        }
+
+        document.body.style.visibility = '';
+
+        return null;
+
+    }
 
 })();

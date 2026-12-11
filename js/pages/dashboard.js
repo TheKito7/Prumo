@@ -1,12 +1,370 @@
-// Dados fictícios isolados por ambiente, sem persistência ou API real.
-(() => {
-const datasets={empresa:{metrics:[48,126,37,84],bars:[8,12,16,13,19,23],priorities:[4,8,14,11],rows:[['INS-001','Unidade industrial','Civil','2026-12-08','Em andamento'],['INS-002','Subestação Norte','Elétrica','2026-12-07','Finalizada'],['INS-003','Sede administrativa','Climatização','2026-12-06','Finalizada'],['INS-004','Galpão Central','Mecânica','2026-12-10','Agendada']]},autonomo:{metrics:[5,18,6,11],bars:[1,2,3,2,4,5],priorities:[1,1,2,2],rows:[['INS-A01','Edifício residencial','Civil','2026-12-08','Em andamento'],['INS-A02','Loja comercial','Civil','2026-12-07','Finalizada'],['INS-A03','Condomínio Sul','Civil','2026-12-11','Agendada']]}};
-const env=document.querySelector('#environment');if(!env)return;
-const period=document.querySelector('#period'),filter=document.querySelector('#filter');
-function element(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
-function render(){const d=datasets[env.value],long=period.value==='90';const metrics=document.querySelector('#metrics');metrics.replaceChildren();['Estruturas cadastradas','Inspeções no período','Ocorrências abertas','Relatórios no período'].forEach((label,i)=>{const box=element('article','metric');box.append(element('p','',label),element('strong','',String(long&&[1,3].includes(i)?d.metrics[i]*2:d.metrics[i])),element('small','','Dados demonstrativos'));metrics.append(box);});
-const values=d.bars.map(v=>long?v*2:v),chart=document.querySelector('#chart');chart.replaceChildren();chart.setAttribute('aria-label','Inspeções por intervalo: '+values.join(', '));values.forEach((v,i)=>{const col=element('div','bar-column'),bar=element('div','bar');bar.style.height=(v/Math.max(...values)*75)+'%';col.append(element('small','',v),bar,element('small','',`${i+1}º int.`));chart.append(col);});
-const pri=document.querySelector('#priorities');pri.replaceChildren();['Crítica','Alta','Moderada','Baixa'].forEach((label,i)=>{const row=element('div','priority-row'),title=element('div','priority-title'),track=element('div','track'),fill=element('span');title.append(element('span','',label),element('strong','',d.priorities[i]));fill.style.width=(d.priorities[i]/d.priorities.reduce((a,b)=>a+b,0)*100)+'%';fill.style.background=['#dc2626','#ea580c','#eab308','#16a34a'][i];track.append(fill);row.append(title,track);pri.append(row);});
-const body=document.querySelector('#recent');body.replaceChildren();const rows=d.rows.filter(r=>!filter.value||r[4]===filter.value);for(const r of rows){const tr=element('tr');r.forEach((v,i)=>{const td=element('td');if(i===4)td.append(element('span','status '+(v==='Finalizada'?'finalizada':v==='Em andamento'?'andamento':''),v));else td.textContent=i===3?v.split('-').reverse().join('/'):v;tr.append(td);});const td=element('td'),b=element('button','text-btn','Ver');b.addEventListener('click',()=>{document.querySelector('#detail-title').textContent=r[0]+' — '+r[1];document.querySelector('#detail-body').textContent=r[2]+' · '+r[4]+' · Registro fictício, sem dados do banco.';document.querySelector('#detail').showModal();});td.append(b);tr.append(td);body.append(tr);}if(!rows.length){const tr=element('tr'),td=element('td','','Nenhuma inspeção nesta situação.');td.colSpan=6;tr.append(td);body.append(tr);}}
-[env,period,filter].forEach(el=>el.addEventListener('change',render));render();
+// =============================================
+// PRUMOGO! - FOURBYTE
+// Dashboard dinâmico
+// =============================================
+
+(async () => {
+
+    const dados = await window.prumogoReady;
+
+    if (!dados) return;
+
+    const session = await import(
+
+        '../core/session.js'
+
+    );
+
+    const usuario = dados.usuario;
+
+    const ambiente = dados.ambiente;
+
+    const empresa = session.isEmpresa();
+
+    const permite = session.possuiPermissao;
+
+    const $ = seletor =>
+
+        document.querySelector(seletor);
+
+    // =========================================
+    // CONTAS SEM AMBIENTE
+    // =========================================
+
+    if (!ambiente) {
+
+        $('#dashboard-eyebrow').textContent =
+
+            'CONTA PESSOAL';
+
+        $('#welcome').textContent =
+
+            `Olá, ${usuario.nome}!`;
+
+        $('#no-workspace').hidden = false;
+
+        return;
+
+    }
+
+    // =========================================
+    // PERSONALIZAR DASHBOARD
+    // =========================================
+
+    $('#dashboard-eyebrow').textContent = empresa
+
+        ? 'CENTRAL DE OPERAÇÕES EMPRESARIAIS'
+
+        : 'AMBIENTE PROFISSIONAL';
+
+    $('#dashboard-title').textContent = empresa
+
+        ? 'Gestão da organização'
+
+        : 'Minhas operações';
+
+    $('#welcome').textContent =
+
+        `Olá, ${usuario.nome}! ` +
+
+        'Acompanhe suas atividades técnicas.';
+
+    // =========================================
+    // IDENTIFICAÇÃO DO AMBIENTE
+    // =========================================
+
+    $('#workspace-type').textContent = empresa
+
+        ? 'EMPRESA'
+
+        : 'AUTÔNOMO';
+
+    $('#workspace-name').textContent =
+
+        ambiente.nome;
+
+    $('#workspace-role').textContent =
+
+        ambiente.perfis
+
+            .map(p => p.replace(/_/g, ' '))
+
+            .join(' / ');
+
+    $('#workspace-summary').hidden = false;
+
+    $('#dashboard-content').hidden = false;
+
+    // =========================================
+    // NOVA INSPEÇÃO
+    // =========================================
+
+    $('#nova-inspecao').hidden = !permite(
+
+        'inspecao.agendar'
+
+    );
+
+    // =========================================
+    // INDICADORES
+    // =========================================
+
+    const indicadores = [
+
+        {
+
+            nome: empresa
+
+                ? 'Clientes'
+
+                : 'Meus clientes',
+
+            permissao: 'cliente.visualizar',
+
+            rota: 'clientes.html'
+
+        },
+
+        {
+
+            nome: empresa
+
+                ? 'Estruturas'
+
+                : 'Minhas estruturas',
+
+            permissao: 'estrutura.visualizar',
+
+            rota: 'estruturas.html'
+
+        },
+
+        {
+
+            nome: empresa
+
+                ? 'Inspeções'
+
+                : 'Minhas inspeções',
+
+            permissao: 'inspecao.visualizar',
+
+            rota: 'inspecoes.html'
+
+        },
+
+        {
+
+            nome: 'Ocorrências abertas',
+
+            permissao: 'ocorrencia.visualizar',
+
+            rota: 'ocorrencias.html'
+
+        },
+
+        {
+
+            nome: 'Intervenções pendentes',
+
+            permissao: 'intervencao.visualizar',
+
+            rota: 'intervencoes.html'
+
+        },
+
+        {
+
+            nome: 'Relatórios',
+
+            permissao: 'relatorio.visualizar',
+
+            rota: 'relatorios.html'
+
+        }
+
+    ];
+
+    // Indicadores exclusivos de empresas
+
+    if (empresa) {
+
+        indicadores.unshift({
+
+            nome: 'Colaboradores',
+
+            permissao: 'usuario.visualizar',
+
+            rota: 'equipe.html'
+
+        });
+
+    }
+
+    const container = $('#metrics');
+
+    for (const item of indicadores) {
+
+        if (!permite(item.permissao)) continue;
+
+        const card = document.createElement('article');
+
+        card.className = 'panel dynamic-metric';
+
+        const nome = document.createElement('p');
+
+        nome.className = 'metric-label';
+
+        nome.textContent = item.nome;
+
+        const valor = document.createElement('strong');
+
+        valor.className = 'metric-value';
+
+        // Ainda não há endpoint de indicadores.
+
+        valor.textContent = '—';
+
+        const detalhe = document.createElement('small');
+
+        detalhe.textContent = 'Aguardando integração';
+
+        const link = document.createElement('a');
+
+        link.href = item.rota;
+
+        link.className = 'metric-link';
+
+        link.textContent = 'Consultar →';
+
+        card.append(
+
+            nome,
+
+            valor,
+
+            detalhe,
+
+            link
+
+        );
+
+        container.append(card);
+
+    }
+
+    if (!container.children.length) {
+
+        container.textContent =
+
+            'Nenhum indicador disponível para seu perfil.';
+
+    }
+
+    // =========================================
+    // ACESSOS RÁPIDOS
+    // =========================================
+
+    const acoes = [
+
+        {
+
+            nome: 'Consultar clientes',
+
+            rota: 'clientes.html',
+
+            permissao: 'cliente.visualizar'
+
+        },
+
+        {
+
+            nome: 'Consultar estruturas',
+
+            rota: 'estruturas.html',
+
+            permissao: 'estrutura.visualizar'
+
+        },
+
+        {
+
+            nome: 'Consultar inspeções',
+
+            rota: 'inspecoes.html',
+
+            permissao: 'inspecao.visualizar'
+
+        },
+
+        {
+
+            nome: 'Consultar ocorrências',
+
+            rota: 'ocorrencias.html',
+
+            permissao: 'ocorrencia.visualizar'
+
+        },
+
+        {
+
+            nome: 'Consultar relatórios',
+
+            rota: 'relatorios.html',
+
+            permissao: 'relatorio.visualizar'
+
+        }
+
+    ];
+
+    if (empresa) {
+
+        acoes.push({
+
+            nome: 'Gerenciar equipe',
+
+            rota: 'equipe.html',
+
+            permissao: 'usuario.visualizar'
+
+        });
+
+    }
+
+    for (const acao of acoes) {
+
+        if (!permite(acao.permissao)) continue;
+
+        const link = document.createElement('a');
+
+        link.className = 'quick-action';
+
+        link.href = acao.rota;
+
+        link.textContent = acao.nome + ' →';
+
+        $('#quick-actions').append(link);
+
+    }
+
+    if (!$('#quick-actions').children.length) {
+
+        $('#quick-actions').textContent =
+
+            'Nenhum acesso rápido disponível.';
+
+    }
+
+    // =========================================
+    // ATIVIDADES
+    // =========================================
+
+    $('#activity-title').textContent = empresa
+
+        ? 'Atividades da organização'
+
+        : 'Minhas atividades recentes';
+
 })();

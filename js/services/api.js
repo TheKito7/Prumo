@@ -1,7 +1,6 @@
-
 // =============================================
 // PRUMOGO! - FOURBYTE
-// Serviço de comunicação com a API
+// Serviço central de comunicação com a API
 // =============================================
 
 import { CONFIG } from '../core/config.js';
@@ -20,6 +19,8 @@ export function encerrarSessao() {
 
     sessionStorage.removeItem('prumogo.environment');
 
+    sessionStorage.removeItem('prumogo.ambienteAtivo');
+
 }
 
 // =============================================
@@ -31,15 +32,23 @@ export function obterSessao() {
     try {
 
         const sessao = JSON.parse(
+
             sessionStorage.getItem(KEY) || 'null'
+
         );
 
         if (
+
             typeof sessao?.accessToken === 'string' &&
+
             sessao.accessToken &&
+
             Date.parse(sessao.expiraEm) > Date.now()
+
         ) {
+
             return sessao;
+
         }
 
     } catch {
@@ -59,16 +68,25 @@ export function obterSessao() {
 // =============================================
 
 export async function requisicao(
+
     caminho,
+
     {
+
         method = 'GET',
+
         body,
+
         autenticado = true
+
     } = {}
+
 ) {
 
     const headers = {
+
         Accept: 'application/json'
+
     };
 
     if (body !== undefined) {
@@ -77,8 +95,6 @@ export async function requisicao(
 
     }
 
-    // Adicionar token JWT
-
     if (autenticado) {
 
         const sessao = obterSessao();
@@ -86,12 +102,15 @@ export async function requisicao(
         if (!sessao) {
 
             throw new Error(
+
                 'Sessão expirada. Entre novamente.'
+
             );
 
         }
 
         headers.Authorization =
+
             `Bearer ${sessao.accessToken}`;
 
     }
@@ -101,41 +120,53 @@ export async function requisicao(
     try {
 
         resposta = await fetch(
+
             CONFIG.apiBase + caminho,
+
             {
+
                 method,
 
                 headers,
 
                 body: body === undefined
+
                     ? undefined
+
                     : JSON.stringify(body),
 
                 cache: 'no-store',
 
                 credentials: 'omit'
+
             }
+
         );
 
     } catch {
 
         throw new Error(
+
             'Não foi possível acessar a API. ' +
-            'Confira o Visual Studio, HTTPS e CORS.'
+
+            'Confira se o backend está executando.'
+
         );
 
     }
 
     const dados = await resposta.json()
-        .catch(() => null);
 
-    // Tratamento de erros
+        .catch(() => null);
 
     if (!resposta.ok) {
 
         if (
+
             autenticado &&
+
             resposta.status === 401
+
         ) {
 
             encerrarSessao();
@@ -143,18 +174,32 @@ export async function requisicao(
         }
 
         const validacao = Object.values(
+
             dados?.errors || {}
+
         ).flat().join(' ');
 
-        const mensagem = resposta.status === 429
-            ? 'Muitas tentativas. Tente novamente em instantes.'
-            : (
-                dados?.mensagem ||
-                validacao ||
-                `Erro HTTP ${resposta.status}.`
-            );
+        const mensagem =
 
-        throw new Error(mensagem);
+            resposta.status === 429
+
+                ? 'Muitas tentativas. Tente novamente em instantes.'
+
+                : (
+
+                    dados?.mensagem ||
+
+                    validacao ||
+
+                    `Erro HTTP ${resposta.status}.`
+
+                );
+
+        const erro = new Error(mensagem);
+
+        erro.status = resposta.status;
+
+        throw erro;
 
     }
 
@@ -163,7 +208,7 @@ export async function requisicao(
 }
 
 // =============================================
-// LOGIN REAL
+// LOGIN
 // =============================================
 
 export async function login(email, senha) {
@@ -171,42 +216,57 @@ export async function login(email, senha) {
     encerrarSessao();
 
     const dados = await requisicao(
+
         '/auth/login',
+
         {
+
             method: 'POST',
 
-            body: {
-                email: email.trim(),
-                senha
-            },
+            autenticado: false,
 
-            autenticado: false
+            body: {
+
+                email: email.trim(),
+
+                senha
+
+            }
+
         }
+
     );
 
-    // Validar resposta da API
-
     if (
-        typeof dados?.accessToken !== 'string' ||
-        !dados.accessToken ||
+
+        !dados?.accessToken ||
+
         !(Date.parse(dados.expiraEm) > Date.now()) ||
+
         !dados.usuario?.idUsuario
+
     ) {
 
         throw new Error(
+
             'Resposta de autenticação inválida.'
+
         );
 
     }
 
-    // Armazenar sessão temporária
-
     sessionStorage.setItem(
+
         KEY,
+
         JSON.stringify({
+
             accessToken: dados.accessToken,
+
             expiraEm: dados.expiraEm
+
         })
+
     );
 
     try {
@@ -224,7 +284,70 @@ export async function login(email, senha) {
 }
 
 // =============================================
-// OBTER USUÁRIO AUTENTICADO
+// CADASTRO REAL
+// =============================================
+
+export async function cadastrarUsuario(usuario) {
+
+    return requisicao('/auth/cadastro', {
+
+        method: 'POST',
+
+        autenticado: false,
+
+        body: {
+
+            nome: usuario.nome.trim(),
+
+            email: usuario.email
+                .trim()
+                .toLowerCase(),
+
+            cpf: usuario.cpf,
+
+            telefone: usuario.telefone,
+
+            senha: usuario.senha,
+
+            confirmarSenha: usuario.confirmarSenha,
+
+            tipoConta: usuario.tipoConta,
+
+            nomeAmbiente: usuario.nomeAmbiente || null,
+
+            idProfissao: usuario.idProfissao || null,
+
+            idConselho: usuario.idConselho || null,
+
+            numeroRegistro:
+                usuario.numeroRegistro || null,
+
+            regional: usuario.regional || null,
+
+            ufRegistro: usuario.ufRegistro || null,
+
+            rnp: usuario.rnp || null,
+
+            declaracaoProfissional:
+                usuario.declaracaoProfissional === true,
+
+            razaoSocial: usuario.razaoSocial || null,
+
+            nomeFantasia: usuario.nomeFantasia || null,
+
+            cnpj: usuario.cnpj || null,
+
+            telefoneEmpresa:
+                usuario.telefoneEmpresa || null
+
+        }
+
+    });
+
+}
+
+// =============================================
+// USUÁRIO AUTENTICADO
 // =============================================
 
 export function usuarioAtual() {
@@ -234,35 +357,35 @@ export function usuarioAtual() {
 }
 
 // =============================================
-// CADASTRO REAL DE USUÁRIOS
+// AMBIENTES DO USUÁRIO
 // =============================================
 
-export async function cadastrarUsuario(usuario) {
+export function listarMeusAmbientes() {
 
-  return await requisicao(
-      '/auth/cadastro',
-      {
-          method: 'POST',
+    return requisicao('/ambientes/me');
 
-          autenticado: false,
+}
 
-          body: {
-              nome: usuario.nome.trim(),
+// =============================================
+// CATÁLOGOS PROFISSIONAIS
+// =============================================
 
-              email: usuario.email
-                  .trim()
-                  .toLowerCase(),
+export function listarProfissoes() {
 
-              senha: usuario.senha,
+    return requisicao('/profissoes', {
 
-              confirmarSenha:
-                  usuario.confirmarSenha,
+        autenticado: false
 
-              cpf: usuario.cpf || null,
+    });
 
-              telefone: usuario.telefone || null
-          }
-      }
-  );
+}
+
+export function listarConselhos() {
+
+    return requisicao('/conselhos', {
+
+        autenticado: false
+
+    });
 
 }

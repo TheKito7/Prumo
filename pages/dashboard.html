@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -9,13 +8,19 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>PrumoGo! | Dashboard</title>
+    <title>Dashboard | PrumoGo!</title>
+
+    <link rel="icon"
+          href="../assets/logos/prumogo.svg">
 
     <link rel="stylesheet"
           href="../css/layout.css">
 
     <link rel="stylesheet"
           href="../css/pages/dashboard.css">
+
+    <link rel="stylesheet"
+          href="../css/pages/ambientes-dinamicos.css">
 
     <script defer
             src="../js/components/layout.js"></script>
@@ -35,206 +40,185 @@
 
     </a>
 
-    <!-- SIDEBAR -->
-
     <aside id="sidebar"
            class="sidebar"
            aria-label="Menu principal">
+
     </aside>
 
     <button id="overlay"
             class="overlay"
             aria-label="Fechar menu"
             hidden>
+
     </button>
 
     <div class="workspace">
 
-        <!-- CABEÇALHO -->
-
         <header id="topbar"
                 class="topbar">
-        </header>
 
-        <!-- CONTEÚDO PRINCIPAL -->
+        </header>
 
         <main id="main" class="main">
 
-            <div class="intro">
+            <!-- APRESENTAÇÃO -->
+
+            <section class="intro">
 
                 <div>
 
-                    <p class="eyebrow">
-                        CENTRAL DE OPERAÇÕES
+                    <p id="dashboard-eyebrow"
+                       class="eyebrow">
+
+                        CARREGANDO AMBIENTE
+
                     </p>
 
-                    <h1>Visão geral</h1>
+                    <h1 id="dashboard-title">
+
+                        Visão geral
+
+                    </h1>
 
                     <p id="welcome">
+
                         Carregando usuário...
+
                     </p>
 
                 </div>
 
                 <button
+                    id="nova-inspecao"
                     class="primary"
-                    data-planned="Nova inspeção">
+                    data-planned="Agendar inspeção"
+                    hidden>
 
                     + Nova inspeção
 
                 </button>
 
-            </div>
-
-            <div class="demo-note">
-
-                Login conectado ao MySQL.
-                Indicadores e operações ainda demonstrativos.
-
-            </div>
-
-            <!-- INDICADORES -->
-
-            <div class="toolbar">
-
-                <h2>Indicadores</h2>
-
-                <label>
-
-                    Período
-
-                    <select id="period">
-
-                        <option value="30">
-                            Últimos 30 dias
-                        </option>
-
-                        <option value="90">
-                            Últimos 90 dias
-                        </option>
-
-                    </select>
-
-                </label>
-
-            </div>
-
-            <section
-                id="metrics"
-                class="metrics"
-                aria-label="Indicadores">
-
             </section>
 
-            <!-- GRÁFICOS -->
+            <!-- IDENTIFICAÇÃO DO AMBIENTE -->
 
-            <section class="charts">
+            <section id="workspace-summary"
+                     class="workspace-summary"
+                     hidden>
 
-                <article class="panel">
+                <div>
 
-                    <h2>
-                        Atividade de inspeção
-                    </h2>
+                    <small id="workspace-type">
 
-                    <p class="muted">
+                    </small>
 
-                        Inspeções realizadas no período
-
-                    </p>
-
-                    <div id="chart"
-                         class="chart">
-                    </div>
-
-                </article>
-
-                <article class="panel">
-
-                    <h2>
-
-                        Ocorrências por prioridade
+                    <h2 id="workspace-name">
 
                     </h2>
 
-                    <p class="muted">
-
-                        Ocorrências abertas no ambiente
+                    <p id="workspace-role">
 
                     </p>
 
-                    <div id="priorities"></div>
+                </div>
 
-                </article>
+                <a
+                    href="ambientes.html"
+                    class="workspace-link">
+
+                    Meus ambientes →
+
+                </a>
 
             </section>
 
-            <!-- INSPEÇÕES RECENTES -->
+            <!-- CONTAS SEM AMBIENTE -->
 
-            <section class="panel recent">
+            <section id="no-workspace"
+                     class="panel empty-workspace"
+                     hidden>
+
+                <h2>
+
+                    Nenhum ambiente vinculado
+
+                </h2>
+
+                <p>
+
+                    Sua conta está autenticada,
+                    mas ainda não possui um espaço
+                    de trabalho cadastrado.
+
+                </p>
+
+                <a href="ambientes.html"
+                   class="workspace-link">
+
+                    Consultar meus ambientes
+
+                </a>
+
+            </section>
+
+            <!-- CONTEÚDO DO DASHBOARD -->
+
+            <div id="dashboard-content" hidden>
 
                 <div class="toolbar">
 
-                    <h2>Inspeções recentes</h2>
-
-                    <label>
-
-                        Situação
-
-                        <select id="filter">
-
-                            <option value="">
-                                Todas
-                            </option>
-
-                            <option>
-                                Agendada
-                            </option>
-
-                            <option>
-                                Em andamento
-                            </option>
-
-                            <option>
-                                Finalizada
-                            </option>
-
-                        </select>
-
-                    </label>
+                    <h2>Indicadores operacionais</h2>
 
                 </div>
 
-                <div class="table-wrap">
+                <section id="metrics"
+                         class="metrics">
 
-                    <table>
+                </section>
 
-                        <thead>
+                <p class="dashboard-notice">
 
-                            <tr>
+                    Os indicadores serão preenchidos
+                    após a integração dos respectivos
+                    módulos com o banco de dados.
 
-                                <th>Código</th>
+                </p>
 
-                                <th>Estrutura</th>
+                <!-- ACESSOS RÁPIDOS -->
 
-                                <th>Especialidade</th>
+                <section class="panel">
 
-                                <th>Data</th>
+                    <h2>Acesso rápido</h2>
 
-                                <th>Situação</th>
+                    <div id="quick-actions"
+                         class="quick-actions">
 
-                                <th>Ação</th>
+                    </div>
 
-                            </tr>
+                </section>
 
-                        </thead>
+                <!-- ATIVIDADES -->
 
-                        <tbody id="recent"></tbody>
+                <section class="panel">
 
-                    </table>
+                    <h2 id="activity-title">
 
-                </div>
+                        Atividades recentes
 
-            </section>
+                    </h2>
+
+                    <p class="muted">
+
+                        A integração do histórico
+                        operacional ainda está
+                        em desenvolvimento.
+
+                    </p>
+
+                </section>
+
+            </div>
 
             <footer>
 

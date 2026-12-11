@@ -1,0 +1,471 @@
+
+/* ==========================================
+   PRUMOGO! - FOURBYTE
+   Página de cadastro
+   ========================================== */
+
+   :root {
+    --cad-primary: #12334E;
+    --cad-secondary: #10A39A;
+    --cad-background: #F4F7FA;
+    --cad-text: #334155;
+    --cad-border: #DCE3EB;
+    --cad-muted: #64748B;
+}
+
+/* ELEMENTOS OCULTOS */
+
+[hidden] {
+    display: none !important;
+}
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--cad-background);
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cad-text);
+}
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 38% 62%;
+    min-height: 100vh;
+}
+
+/* PAINEL ESQUERDO */
+
+.auth-brand {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+
+    background: linear-gradient(
+        145deg,
+        #12334E,
+        #184A65
+    );
+
+    color: #FFFFFF;
+}
+
+.brand-content {
+    max-width: 420px;
+}
+
+.brand-content h1 {
+    font-size: 52px;
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+.brand-content h1 span {
+    color: #35CBBF;
+}
+
+.brand-content h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    margin-top: 45px;
+}
+
+.brand-content p {
+    line-height: 1.7;
+    color: #DCE7F0;
+}
+
+.brand-features {
+    list-style: none;
+    padding: 0;
+    margin: 35px 0;
+}
+
+.brand-features li {
+    padding: 10px 0;
+    color: #E2E8F0;
+}
+
+/* ÁREA DO FORMULÁRIO */
+
+.auth-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 45px 35px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 700px;
+    background: #FFFFFF;
+    padding: 35px;
+    border: 1px solid var(--cad-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(18, 51, 78, .07);
+}
+
+.auth-header {
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    font-size: 30px;
+    color: var(--cad-primary);
+    margin: 0 0 10px;
+}
+
+.auth-header p {
+    color: var(--cad-muted);
+}
+
+/* TÍTULOS */
+
+.auth-card h3 {
+    font-size: 17px;
+    color: var(--cad-primary);
+    margin: 28px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+/* MODALIDADES */
+
+.account-types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.account-option {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--cad-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.account-option:has(input:checked) {
+    border-color: var(--cad-secondary);
+    background: #EAF8F6;
+}
+
+.account-option input {
+    accent-color: var(--cad-secondary);
+    align-self: flex-start;
+}
+
+.account-option strong {
+    font-size: 14px;
+    color: var(--cad-primary);
+}
+
+.account-option small {
+    color: var(--cad-muted);
+    line-height: 1.5;
+}
+
+/* FORMULÁRIOS */
+
+fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--cad-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 45px;
+    border: 1px solid var(--cad-border);
+    padding: 12px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    font: inherit;
+    color: var(--cad-text);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--cad-secondary);
+    box-shadow: 0 0 0 3px rgba(16, 163, 154, .12);
+}
+
+.form-group small {
+    color: var(--cad-muted);
+    font-size: 12px;
+}
+
+.form-group input[readonly] {
+    background: #F1F5F9;
+}
+
+/* DECLARAÇÃO PROFISSIONAL */
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.checkbox-group input {
+    accent-color: var(--cad-secondary);
+}
+
+/* SENHAS */
+
+.password-field {
+    display: flex;
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 80px;
+}
+
+.password-field button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #087E77;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.password-requirements {
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--cad-muted);
+}
+
+.password-requirements .valid {
+    color: #15803D;
+}
+
+/* BOTÕES */
+
+.auth-card .btn-primary {
+    background: #087E77;
+    color: #FFFFFF;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth-card .btn-primary:hover {
+    background: #076B66;
+}
+
+.auth-card .btn-primary:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.btn-block {
+    width: 100%;
+    display: block;
+}
+
+/* MENSAGENS */
+
+.message {
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.message:empty {
+    display: none;
+}
+
+.message.error {
+    background: #FEE2E2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* LOGIN */
+
+.switch {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #087E77;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* CADASTRO CONCLUÍDO */
+
+.success-panel {
+    padding: 35px 10px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: #DCFCE7;
+    color: #15803D;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+}
+
+.success-panel h2 {
+    color: var(--cad-primary);
+}
+
+.success-panel p {
+    line-height: 1.7;
+    color: var(--cad-muted);
+}
+
+.success-panel strong {
+    display: block;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+    color: var(--cad-primary);
+}
+
+.success-panel .btn {
+    margin-top: 25px;
+}
+
+/* RODAPÉ */
+
+.auth-footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--cad-muted);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    .auth-container {
+        grid-template-columns: 32% 68%;
+    }
+
+    .auth-brand {
+        padding: 25px;
+    }
+
+    .brand-content h2 {
+        font-size: 24px;
+    }
+
+    .auth-content {
+        padding: 25px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand {
+        position: static;
+        height: auto;
+        padding: 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 36px;
+    }
+
+    .brand-content h2,
+    .brand-features,
+    .brand-content small {
+        display: none;
+    }
+
+    .auth-content {
+        padding: 20px;
+    }
+
+    .auth-card {
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .form-grid,
+    .account-types {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-content {
+        padding: 12px;
+    }
+
+    .auth-card {
+        padding: 18px;
+    }
+
+    .auth-header h2 {
+        font-size: 25px;
+    }
+
+}
