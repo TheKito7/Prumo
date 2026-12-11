@@ -1,37 +1,30 @@
 
-/* ==========================================
+/* =============================================
    PRUMOGO! - FOURBYTE
    Página de cadastro
-   ========================================== */
+============================================= */
 
-   :root {
-    --cad-primary: #12334E;
-    --cad-secondary: #10A39A;
-    --cad-background: #F4F7FA;
-    --cad-text: #334155;
-    --cad-border: #DCE3EB;
-    --cad-muted: #64748B;
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: inherit;
+    background: #F4F7FA;
+    color: #12334E;
 }
 
-/* ELEMENTOS OCULTOS */
-
-[hidden] {
-    display: none !important;
-}
-
-/* CONFIGURAÇÃO GERAL */
-
-* {
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
     box-sizing: border-box;
 }
 
-body.auth-page {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--cad-background);
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--cad-text);
+.auth-page [hidden] {
+    display: none !important;
 }
+
+/* =============================================
+   CONTAINER PRINCIPAL
+============================================= */
 
 .auth-container {
     display: grid;
@@ -39,7 +32,9 @@ body.auth-page {
     min-height: 100vh;
 }
 
-/* PAINEL ESQUERDO */
+/* =============================================
+   IDENTIDADE VISUAL
+============================================= */
 
 .auth-brand {
     position: sticky;
@@ -49,96 +44,121 @@ body.auth-page {
     align-items: center;
     justify-content: center;
     padding: 48px;
-
+    color: #ffffff;
     background: linear-gradient(
         145deg,
         #12334E,
-        #184A65
+        #174B60
     );
-
-    color: #FFFFFF;
 }
 
 .brand-content {
+    width: 100%;
     max-width: 420px;
 }
 
 .brand-content h1 {
     font-size: 52px;
-    margin: 0;
+    font-weight: 800;
     letter-spacing: -2px;
+    margin: 0 0 8px;
+    color: #ffffff;
 }
 
 .brand-content h1 span {
     color: #35CBBF;
 }
 
+.brand-content > p:first-of-type {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #9EDBD8;
+    margin-bottom: 48px;
+}
+
 .brand-content h2 {
     font-size: 32px;
     line-height: 1.3;
-    margin-top: 45px;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
 .brand-content p {
-    line-height: 1.7;
-    color: #DCE7F0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #D5E3EA;
 }
 
 .brand-features {
     list-style: none;
     padding: 0;
-    margin: 35px 0;
+    margin: 32px 0;
 }
 
 .brand-features li {
-    padding: 10px 0;
-    color: #E2E8F0;
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #E0F2F1;
 }
 
-/* ÁREA DO FORMULÁRIO */
+.brand-content > small {
+    display: block;
+    margin-top: 40px;
+    font-size: 13px;
+    color: #9EDBD8;
+}
+
+/* =============================================
+   ÁREA DO FORMULÁRIO
+============================================= */
 
 .auth-content {
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding: 45px 35px;
+    padding: 40px;
 }
 
 .auth-card {
     width: 100%;
-    max-width: 700px;
-    background: #FFFFFF;
-    padding: 35px;
-    border: 1px solid var(--cad-border);
+    max-width: 720px;
+    padding: 36px;
     border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(18, 51, 78, .07);
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 8px 30px rgba(18, 51, 78, 0.06);
 }
 
 .auth-header {
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .auth-header h2 {
-    font-size: 30px;
-    color: var(--cad-primary);
-    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #12334E;
 }
 
 .auth-header p {
-    color: var(--cad-muted);
+    font-size: 14px;
+    color: #64748B;
+    margin: 0;
 }
-
-/* TÍTULOS */
 
 .auth-card h3 {
-    font-size: 17px;
-    color: var(--cad-primary);
-    margin: 28px 0 18px;
-    padding-bottom: 10px;
+    margin: 28px 0 20px;
+    padding-bottom: 12px;
     border-bottom: 1px solid #E2E8F0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #12334E;
 }
 
-/* MODALIDADES */
+/* =============================================
+   MODALIDADES
+============================================= */
 
 .account-types {
     display: grid;
@@ -147,39 +167,50 @@ body.auth-page {
 }
 
 .account-option {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 18px;
-    border: 1px solid var(--cad-border);
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #DCE4E8;
     border-radius: 10px;
     cursor: pointer;
-    transition: .2s;
+    transition: 0.2s ease;
+}
+
+.account-option:hover {
+    border-color: #10A39A;
 }
 
 .account-option:has(input:checked) {
-    border-color: var(--cad-secondary);
-    background: #EAF8F6;
+    border-color: #10A39A;
+    background: #F0FDF9;
+    box-shadow: 0 0 0 1px #10A39A;
 }
 
 .account-option input {
-    accent-color: var(--cad-secondary);
-    align-self: flex-start;
+    accent-color: #10A39A;
+    width: 17px;
+    height: 17px;
+    margin: 0 0 4px;
 }
 
 .account-option strong {
     font-size: 14px;
-    color: var(--cad-primary);
+    color: #12334E;
 }
 
 .account-option small {
-    color: var(--cad-muted);
+    font-size: 12px;
     line-height: 1.5;
+    color: #64748B;
 }
 
-/* FORMULÁRIOS */
+/* =============================================
+   FORMULÁRIOS
+============================================= */
 
-fieldset {
+.auth-card fieldset {
     border: 0;
     padding: 0;
     margin: 0;
@@ -188,157 +219,227 @@ fieldset {
 
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
     min-width: 0;
+    gap: 7px;
 }
 
-.full-width {
+.form-group.full-width {
     grid-column: 1 / -1;
 }
 
 .form-group label {
-    color: var(--cad-primary);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+    color: #12334E;
 }
 
-.form-group input,
-.form-group select {
+.auth-card .form-group input,
+.auth-card .form-group select {
     width: 100%;
-    min-height: 45px;
-    border: 1px solid var(--cad-border);
-    padding: 12px;
-    background: #FFFFFF;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #DCE4E8;
     border-radius: 8px;
+    background: #ffffff;
+    color: #12334E;
     font: inherit;
-    color: var(--cad-text);
+    font-size: 14px;
     outline: none;
+    transition: 0.2s ease;
 }
 
-.form-group input:focus,
-.form-group select:focus {
-    border-color: var(--cad-secondary);
-    box-shadow: 0 0 0 3px rgba(16, 163, 154, .12);
+.auth-card .form-group input::placeholder {
+    color: #94A3B8;
 }
 
-.form-group small {
-    color: var(--cad-muted);
+.auth-card .form-group input:focus,
+.auth-card .form-group select:focus {
+    border-color: #10A39A;
+    box-shadow: 0 0 0 3px rgba(16, 163, 154, 0.12);
+}
+
+.auth-card input[readonly] {
+    background: #F4F7FA;
+    cursor: default;
+}
+
+#dados-registro {
+    margin-top: 20px;
+}
+
+/* =============================================
+   VALIDAÇÃO EM TEMPO REAL
+============================================= */
+
+.field-feedback {
+    display: block;
+    min-height: 18px;
     font-size: 12px;
+    line-height: 1.5;
+    color: #64748B;
 }
 
-.form-group input[readonly] {
-    background: #F1F5F9;
+.auth-card .form-group input.campo-valido {
+    border-color: #10A39A;
+    background: #F0FDF9;
 }
 
-/* DECLARAÇÃO PROFISSIONAL */
+.auth-card .form-group input.campo-valido:focus {
+    border-color: #10A39A;
+    box-shadow: 0 0 0 3px rgba(16, 163, 154, 0.12);
+}
+
+.field-feedback.valido {
+    color: #087E77;
+}
+
+.auth-card .form-group input.campo-invalido {
+    border-color: #DC2626;
+    background: #FFF7F7;
+}
+
+.auth-card .form-group input.campo-invalido:focus {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+}
+
+.field-feedback.invalido {
+    color: #DC2626;
+}
+
+/* =============================================
+   DECLARAÇÃO PROFISSIONAL
+============================================= */
 
 .checkbox-group {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     margin-top: 22px;
+    cursor: pointer;
     font-size: 13px;
     line-height: 1.6;
+    color: #334155;
 }
 
 .checkbox-group input {
-    accent-color: var(--cad-secondary);
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: #10A39A;
 }
 
-/* SENHAS */
+/* =============================================
+   SENHAS
+============================================= */
 
 .password-field {
-    display: flex;
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
-.password-field input {
-    padding-right: 80px;
+.auth-card .password-field input {
+    padding-right: 84px;
 }
 
 .password-field button {
     position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
+    right: 12px;
+    padding: 6px;
+    border: 0;
     background: transparent;
     color: #087E77;
-    cursor: pointer;
     font-size: 12px;
+    cursor: pointer;
 }
 
 .password-requirements {
-    padding: 12px 0;
+    margin: 16px 0 24px;
+}
+
+.password-requirements p {
+    margin: 8px 0;
     font-size: 13px;
-    color: var(--cad-muted);
+    color: #64748B;
 }
 
-.password-requirements .valid {
-    color: #15803D;
+.password-requirements p.valid {
+    color: #16803C;
 }
 
-/* BOTÕES */
+/* =============================================
+   MENSAGENS
+============================================= */
 
-.auth-card .btn-primary {
-    background: #087E77;
-    color: #FFFFFF;
-    border: none;
-    padding: 14px 20px;
+.auth-card .message {
+    padding: 14px;
+    margin: 18px 0;
     border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #EFF6FF;
+    color: #1E40AF;
 }
 
-.auth-card .btn-primary:hover {
-    background: #076B66;
-}
-
-.auth-card .btn-primary:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.btn-block {
-    width: 100%;
-    display: block;
-}
-
-/* MENSAGENS */
-
-.message {
-    margin: 15px 0;
-    font-size: 14px;
-}
-
-.message:empty {
+.auth-card .message:empty {
     display: none;
 }
 
-.message.error {
-    background: #FEE2E2;
+.auth-card .message.error {
     color: #B91C1C;
+    background: #FEE2E2;
     border: 1px solid #FECACA;
-    padding: 12px;
-    border-radius: 8px;
 }
 
-/* LOGIN */
+/* =============================================
+   BOTÕES
+============================================= */
+
+.auth-card .btn-primary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #10A39A;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.auth-card .btn-primary:hover {
+    background: #087E77;
+}
+
+.auth-card .btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.auth-card .btn-block {
+    width: 100%;
+}
 
 .switch {
     text-align: center;
-    margin-top: 24px;
-    font-size: 14px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #64748B;
 }
 
 .switch a {
@@ -347,125 +448,140 @@ fieldset {
     text-decoration: none;
 }
 
-/* CADASTRO CONCLUÍDO */
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* =============================================
+   CADASTRO CONCLUÍDO
+============================================= */
 
 .success-panel {
-    padding: 35px 10px;
+    padding: 32px 0;
     text-align: center;
 }
 
 .success-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 24px;
     border-radius: 50%;
-    background: #DCFCE7;
-    color: #15803D;
-    display: grid;
-    place-items: center;
-    font-size: 38px;
+    background: #D1FAE5;
+    color: #087E77;
+    font-size: 36px;
 }
 
 .success-panel h2 {
-    color: var(--cad-primary);
+    color: #12334E;
+    font-size: 25px;
 }
 
 .success-panel p {
+    color: #64748B;
+    font-size: 14px;
     line-height: 1.7;
-    color: var(--cad-muted);
+    margin: 16px 0;
 }
 
 .success-panel strong {
     display: block;
-    margin: 20px 0;
     overflow-wrap: anywhere;
-    color: var(--cad-primary);
+    padding: 12px;
+    border-radius: 8px;
+    background: #F4F7FA;
+    color: #12334E;
 }
 
 .success-panel .btn {
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
-/* RODAPÉ */
+/* =============================================
+   RODAPÉ
+============================================= */
 
 .auth-footer {
     margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
     text-align: center;
     font-size: 12px;
-    color: var(--cad-muted);
+    color: #64748B;
 }
 
-/* RESPONSIVIDADE */
+/* =============================================
+   RESPONSIVIDADE
+============================================= */
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
 
     .auth-container {
-        grid-template-columns: 32% 68%;
+        grid-template-columns: 34% 66%;
     }
 
     .auth-brand {
-        padding: 25px;
-    }
-
-    .brand-content h2 {
-        font-size: 24px;
-    }
-
-    .auth-content {
-        padding: 25px;
-    }
-
-}
-
-@media (max-width: 768px) {
-
-    .auth-container {
-        grid-template-columns: 1fr;
-    }
-
-    .auth-brand {
-        position: static;
-        height: auto;
-        padding: 25px;
+        padding: 28px;
     }
 
     .brand-content h1 {
-        font-size: 36px;
+        font-size: 42px;
     }
 
-    .brand-content h2,
-    .brand-features,
-    .brand-content small {
+    .brand-content h2 {
+        font-size: 26px;
+    }
+
+    .auth-content {
+        padding: 24px;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .auth-container {
+        display: block;
+    }
+
+    .auth-brand {
         display: none;
     }
 
     .auth-content {
-        padding: 20px;
+        padding: 24px;
     }
 
     .auth-card {
-        padding: 24px;
+        max-width: 680px;
     }
 
 }
 
 @media (max-width: 480px) {
 
-    .form-grid,
-    .account-types {
-        grid-template-columns: 1fr;
-    }
-
     .auth-content {
         padding: 12px;
     }
 
     .auth-card {
-        padding: 18px;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .form-grid,
+    .account-types {
+        grid-template-columns: 1fr;
     }
 
     .auth-header h2 {
-        font-size: 25px;
+        font-size: 24px;
+    }
+
+    .account-option {
+        padding: 16px;
     }
 
 }

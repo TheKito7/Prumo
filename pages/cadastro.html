@@ -1,4 +1,4 @@
-
+=
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -91,7 +91,9 @@
 
                     <!-- MODALIDADE -->
 
-                    <h3>Como deseja utilizar a plataforma?</h3>
+                    <h3>
+                        Como deseja utilizar a plataforma?
+                    </h3>
 
                     <div class="account-types">
 
@@ -173,9 +175,13 @@
 
                         </div>
 
+                        <!-- CPF -->
+
                         <div class="form-group">
 
-                            <label for="cpf">CPF *</label>
+                            <label for="cpf">
+                                CPF *
+                            </label>
 
                             <input
                                 type="text"
@@ -183,10 +189,22 @@
                                 maxlength="14"
                                 inputmode="numeric"
                                 placeholder="000.000.000-00"
+                                aria-describedby="cpf-feedback"
                                 required
                             >
 
+                            <small
+                                id="cpf-feedback"
+                                class="field-feedback"
+                                aria-live="polite">
+
+                                Informe os 11 dígitos do CPF.
+
+                            </small>
+
                         </div>
+
+                        <!-- TELEFONE -->
 
                         <div class="form-group">
 
@@ -198,6 +216,7 @@
                                 type="tel"
                                 id="telefone"
                                 maxlength="15"
+                                autocomplete="tel-national"
                                 placeholder="(00) 00000-0000"
                                 required
                             >
@@ -217,9 +236,7 @@
                             <div class="form-group full-width">
 
                                 <label for="nomeAmbiente">
-
                                     Nome do ambiente de trabalho *
-
                                 </label>
 
                                 <input
@@ -235,12 +252,12 @@
                             <div class="form-group full-width">
 
                                 <label for="profissao">
-
                                     Profissão *
-
                                 </label>
 
-                                <select id="profissao" required>
+                                <select
+                                    id="profissao"
+                                    required>
 
                                     <option value="">
                                         Carregando profissões...
@@ -254,21 +271,22 @@
 
                         <!-- REGISTRO PROFISSIONAL -->
 
-                        <fieldset id="dados-registro"
-                                  hidden
-                                  disabled>
+                        <fieldset
+                            id="dados-registro"
+                            hidden
+                            disabled>
 
                             <div class="form-grid">
 
                                 <div class="form-group">
 
                                     <label for="conselho">
-
                                         Conselho profissional *
-
                                     </label>
 
-                                    <select id="conselho" required>
+                                    <select
+                                        id="conselho"
+                                        required>
                                     </select>
 
                                 </div>
@@ -276,12 +294,12 @@
                                 <div class="form-group">
 
                                     <label for="ufRegistro">
-
                                         UF do registro *
-
                                     </label>
 
-                                    <select id="ufRegistro" required>
+                                    <select
+                                        id="ufRegistro"
+                                        required>
 
                                         <option value="">
                                             Selecione
@@ -308,9 +326,14 @@
                                         required
                                     >
 
-                                    <small id="registro-ajuda"></small>
+                                    <small
+                                        id="registro-ajuda"
+                                        class="field-feedback">
+                                    </small>
 
                                 </div>
+
+                                <!-- RNP -->
 
                                 <div
                                     class="form-group full-width"
@@ -318,9 +341,7 @@
                                     hidden>
 
                                     <label for="rnp">
-
                                         Registro Nacional Profissional *
-
                                     </label>
 
                                     <input
@@ -328,8 +349,19 @@
                                         id="rnp"
                                         maxlength="10"
                                         inputmode="numeric"
+                                        placeholder="0000000000"
+                                        aria-describedby="rnp-feedback"
                                         disabled
                                     >
+
+                                    <small
+                                        id="rnp-feedback"
+                                        class="field-feedback"
+                                        aria-live="polite">
+
+                                        Informe os 10 dígitos do RNP.
+
+                                    </small>
 
                                 </div>
 
@@ -359,9 +391,10 @@
 
                     <!-- DADOS EMPRESARIAIS -->
 
-                    <fieldset id="dados-empresa"
-                              hidden
-                              disabled>
+                    <fieldset
+                        id="dados-empresa"
+                        hidden
+                        disabled>
 
                         <h3>Dados empresariais</h3>
 
@@ -370,9 +403,7 @@
                             <div class="form-group full-width">
 
                                 <label for="razaoSocial">
-
                                     Razão social *
-
                                 </label>
 
                                 <input
@@ -387,9 +418,7 @@
                             <div class="form-group full-width">
 
                                 <label for="nomeFantasia">
-
                                     Nome fantasia *
-
                                 </label>
 
                                 <input
@@ -403,12 +432,15 @@
 
                             <div class="form-group">
 
-                                <label for="cnpj">CNPJ *</label>
+                                <label for="cnpj">
+                                    CNPJ *
+                                </label>
 
                                 <input
                                     type="text"
                                     id="cnpj"
                                     maxlength="18"
+                                    placeholder="00.000.000/0000-00"
                                     required
                                 >
 
@@ -417,9 +449,7 @@
                             <div class="form-group">
 
                                 <label for="telefoneEmpresa">
-
                                     Telefone da empresa
-
                                 </label>
 
                                 <input
@@ -434,7 +464,7 @@
 
                     </fieldset>
 
-                    <!-- SENHAS -->
+                    <!-- SEGURANÇA -->
 
                     <h3>Segurança da conta</h3>
 
@@ -442,7 +472,9 @@
 
                         <div class="form-group full-width">
 
-                            <label for="senha">Senha *</label>
+                            <label for="senha">
+                                Senha *
+                            </label>
 
                             <div class="password-field">
 
@@ -457,7 +489,8 @@
 
                                 <button
                                     type="button"
-                                    data-toggle="senha">
+                                    data-toggle="senha"
+                                    aria-pressed="false">
 
                                     Mostrar
 
@@ -470,9 +503,7 @@
                         <div class="form-group full-width">
 
                             <label for="confirmarSenha">
-
                                 Confirmar senha *
-
                             </label>
 
                             <div class="password-field">
@@ -488,7 +519,8 @@
 
                                 <button
                                     type="button"
-                                    data-toggle="confirmarSenha">
+                                    data-toggle="confirmarSenha"
+                                    aria-pressed="false">
 
                                     Mostrar
 
@@ -505,25 +537,22 @@
                     <div class="password-requirements">
 
                         <p id="req-length">
-
                             ○ Pelo menos 4 caracteres
-
                         </p>
 
                         <p id="req-match">
-
                             ○ As senhas devem coincidir
-
                         </p>
 
                     </div>
 
                     <!-- MENSAGENS -->
 
-                    <div id="message"
-                         class="message"
-                         role="status"
-                         aria-live="polite">
+                    <div
+                        id="message"
+                        class="message"
+                        role="status"
+                        aria-live="polite">
                     </div>
 
                     <!-- BOTÃO -->
@@ -567,10 +596,8 @@
                     <strong id="email-cadastrado"></strong>
 
                     <p>
-
                         Seu ambiente de trabalho está pronto.
                         Você já pode acessar a plataforma.
-
                     </p>
 
                     <a

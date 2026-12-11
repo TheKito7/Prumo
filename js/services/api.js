@@ -389,3 +389,75 @@ export function listarConselhos() {
     });
 
 }
+
+
+// =============================================
+// PRUMOGO! - FOURBYTE
+// Endpoints do módulo Meu Perfil
+// =============================================
+
+// CONSULTAR PERFIL PESSOAL
+
+export async function obterMeuPerfil() {
+
+    return requisicao(
+        "/usuarios/me/perfil"
+    );
+
+}
+
+
+// ATUALIZAR DADOS PESSOAIS
+
+export async function atualizarMeuPerfil(dados) {
+
+    return requisicao(
+        "/usuarios/me",
+        {
+            method: "PUT",
+            body: dados
+        }
+    );
+
+}
+
+
+// CONSULTAR PERFIL PROFISSIONAL
+
+export async function obterMeuPerfilProfissional() {
+
+    return requisicao(
+        "/usuarios/me/profissional"
+    );
+
+}
+
+
+// ATUALIZAR PERFIL PROFISSIONAL
+
+export async function atualizarMeuPerfilProfissional(dados) {
+
+    return requisicao(
+        "/usuarios/me/profissional",
+        {
+            method: "PUT",
+            body: dados
+        }
+    );
+
+}
+
+
+// ALTERAR SENHA
+
+export async function alterarMinhaSenha(dados) {
+
+    return requisicao(
+        "/usuarios/me/senha",
+        {
+            method: "PUT",
+            body: dados
+        }
+    );
+
+}

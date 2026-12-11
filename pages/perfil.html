@@ -1,1 +1,618 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrumoGo! | Meu perfil</title><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/pages/perfil.css"><script defer src="../js/components/layout.js"></script><script type="module" src="../js/pages/gestao.js"></script><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#12334e"><script type="module" src="../js/core/pwa.js"></script></head><body class="app" data-page="perfil"><a class="skip" href="#main">Pular para conteúdo</a><aside id="sidebar" class="sidebar" aria-label="Menu principal"></aside><button id="overlay" class="overlay" aria-label="Fechar menu" hidden></button><div class="workspace"><header id="topbar" class="topbar"></header><main id="main" class="main"><h1>Meu perfil</h1><p id="feedback" role="status"></p><section class="panel"><h2>Dados pessoais</h2><p id="conta"></p></section><section class="panel"><h2>Identificação profissional</h2><form id="profile-form"><div class="fields"><label>Profissão<select name="idProfissao" required></select></label><label>Instituição<input name="instituicaoFormacao" maxlength="200"></label><label>Ano de formação<input name="anoFormacao" type="number" min="1900" max="2100"></label><label>Cidade<input name="cidade" maxlength="120"></label><label>UF<input name="uf" maxlength="2" pattern="[A-Za-z]{2}"></label><label>Apresentação<textarea name="apresentacao" maxlength="2000"></textarea></label></div><label><input type="checkbox" name="atendeAutonomo"> Atuação autônoma</label><fieldset><legend>Especialidades</legend><div class="checks" id="especialidades"></div></fieldset><button class="primary">Salvar perfil</button></form></section><section class="panel"><h2>Registros profissionais</h2><p>Cadastro declaratório, sem verificação oficial.</p><form id="registro-form"><div class="fields"><label>Conselho<select name="idConselho" required></select></label><label>Número<input name="numero" required maxlength="50"></label><label>Regional<input name="regional" required maxlength="30"></label></div><button class="primary">Adicionar registro</button></form><div id="registros"></div></section><footer>PrumoGo! · Uma solução FourByte</footer></main></div><dialog id="detail"><h2 id="detail-title"></h2><p id="detail-body"></p><form method="dialog"><button class="primary">Fechar</button></form></dialog></body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#12334E">
+
+    <title>PrumoGo! | Meu Perfil</title>
+
+    <link rel="stylesheet"
+          href="../css/layout.css">
+
+    <link rel="stylesheet"
+          href="../css/pages/perfil.css">
+
+    <link rel="manifest"
+          href="../manifest.json">
+
+    <script defer
+            src="../js/components/layout.js"></script>
+
+    <script type="module"
+            src="../js/pages/perfil.js"></script>
+
+    <script type="module"
+            src="../js/core/pwa.js"></script>
+
+</head>
+
+<body class="app" data-page="perfil">
+
+    <a class="skip" href="#main">
+        Pular para conteúdo
+    </a>
+
+    <aside id="sidebar"
+           class="sidebar"
+           aria-label="Menu principal">
+    </aside>
+
+    <button id="overlay"
+            class="overlay"
+            aria-label="Fechar menu"
+            hidden>
+    </button>
+
+    <div class="workspace">
+
+        <header id="topbar"
+                class="topbar">
+        </header>
+
+        <main id="main" class="main">
+
+            <div class="perfil-page">
+
+                <!-- CABEÇALHO -->
+
+                <div class="perfil-heading">
+
+                    <span class="perfil-breadcrumb">
+                        Início / Meu Perfil
+                    </span>
+
+                    <h1>Meu Perfil</h1>
+
+                    <p>
+                        Gerencie suas informações pessoais,
+                        profissionais e de segurança.
+                    </p>
+
+                </div>
+
+                <!-- MENSAGENS -->
+
+                <div id="feedback"
+                     class="perfil-feedback"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+                <div id="perfil-loading"
+                     class="perfil-card">
+
+                    Carregando informações do perfil...
+
+                </div>
+
+                <button id="btn-recarregar"
+                        class="perfil-btn perfil-btn-secondary"
+                        type="button"
+                        hidden>
+
+                    Tentar novamente
+
+                </button>
+
+                <div id="perfil-conteudo" hidden>
+
+                    <!-- RESUMO DO USUÁRIO -->
+
+                    <section class="perfil-banner">
+
+                        <div id="perfil-avatar"
+                             class="perfil-avatar">
+
+                            --
+
+                        </div>
+
+                        <div class="perfil-identidade">
+
+                            <h2 id="perfil-nome">
+                                Usuário
+                            </h2>
+
+                            <p id="perfil-profissao">
+                                Carregando...
+                            </p>
+
+                            <p id="perfil-local"></p>
+
+                            <span id="perfil-status"
+                                  class="perfil-status">
+
+                                Conta ativa
+
+                            </span>
+
+                        </div>
+
+                    </section>
+
+                    <!-- ABAS -->
+
+                    <nav class="perfil-tabs"
+                         aria-label="Seções do perfil">
+
+                        <button type="button"
+                                class="perfil-tab active"
+                                data-tab="pessoal"
+                                aria-controls="tab-pessoal"
+                                aria-pressed="true">
+
+                            Dados pessoais
+
+                        </button>
+
+                        <button type="button"
+                                class="perfil-tab"
+                                data-tab="profissional"
+                                aria-controls="tab-profissional"
+                                aria-pressed="false">
+
+                            Perfil profissional
+
+                        </button>
+
+                        <button type="button"
+                                class="perfil-tab"
+                                data-tab="seguranca"
+                                aria-controls="tab-seguranca"
+                                aria-pressed="false">
+
+                            Segurança
+
+                        </button>
+
+                    </nav>
+
+                    <!-- DADOS PESSOAIS -->
+
+                    <section id="tab-pessoal"
+                             class="perfil-card perfil-tab-panel">
+
+                        <div class="perfil-section-heading">
+
+                            <h2>Dados pessoais</h2>
+
+                            <p>
+                                Atualize suas informações de contato.
+                            </p>
+
+                        </div>
+
+                        <form id="form-pessoal">
+
+                            <div class="perfil-fields">
+
+                                <label class="perfil-field">
+
+                                    Nome completo
+
+                                    <input id="nome"
+                                           name="nome"
+                                           type="text"
+                                           minlength="3"
+                                           maxlength="150"
+                                           autocomplete="name"
+                                           required>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    Telefone
+
+                                    <input id="telefone"
+                                           name="telefone"
+                                           type="tel"
+                                           maxlength="15"
+                                           autocomplete="tel-national"
+                                           placeholder="(79) 99999-9999"
+                                           required>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    E-mail
+
+                                    <input id="email"
+                                           type="email"
+                                           readonly>
+
+                                    <small>
+                                        Alteração direta indisponível.
+                                    </small>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    CPF
+
+                                    <input id="cpf"
+                                           type="text"
+                                           readonly>
+
+                                    <small>
+                                        Informação protegida.
+                                    </small>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    Data de cadastro
+
+                                    <input id="data-cadastro"
+                                           type="text"
+                                           readonly>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    Status da conta
+
+                                    <input id="status-conta"
+                                           type="text"
+                                           readonly>
+
+                                </label>
+
+                            </div>
+
+                            <div class="perfil-actions">
+
+                                <button type="button"
+                                        id="cancelar-pessoal"
+                                        class="perfil-btn perfil-btn-secondary">
+
+                                    Cancelar
+
+                                </button>
+
+                                <button type="submit"
+                                        class="perfil-btn perfil-btn-primary">
+
+                                    Salvar alterações
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <!-- PERFIL PROFISSIONAL -->
+
+                    <section id="tab-profissional"
+                             class="perfil-tab-panel"
+                             hidden>
+
+                        <div id="sem-perfil-profissional"
+                             class="perfil-card"
+                             hidden>
+
+                            <h2>Perfil profissional</h2>
+
+                            <p>
+                                Esta conta não possui um perfil
+                                profissional cadastrado.
+                            </p>
+
+                        </div>
+
+                        <div id="dados-profissionais">
+
+                            <div class="perfil-card">
+
+                                <div class="perfil-section-heading">
+
+                                    <h2>Informações profissionais</h2>
+
+                                    <p>
+                                        Atualize sua formação e apresentação.
+                                    </p>
+
+                                </div>
+
+                                <form id="form-profissional">
+
+                                    <div class="perfil-fields">
+
+                                        <label class="perfil-field">
+
+                                            Profissão
+
+                                            <input id="profissao"
+                                                   type="text"
+                                                   readonly>
+
+                                        </label>
+
+                                        <label class="perfil-field">
+
+                                            Instituição de formação
+
+                                            <input id="instituicao"
+                                                   type="text"
+                                                   maxlength="200">
+
+                                        </label>
+
+                                        <label class="perfil-field">
+
+                                            Ano de formação
+
+                                            <input id="ano-formacao"
+                                                   type="number"
+                                                   min="1900"
+                                                   step="1">
+
+                                        </label>
+
+                                        <label class="perfil-field">
+
+                                            Cidade
+
+                                            <input id="cidade"
+                                                   type="text"
+                                                   maxlength="120">
+
+                                        </label>
+
+                                        <label class="perfil-field">
+
+                                            Estado
+
+                                            <select id="uf">
+
+                                                <option value="">
+                                                    Selecione
+                                                </option>
+
+                                            </select>
+
+                                        </label>
+
+                                        <label class="perfil-field">
+
+                                            Visibilidade do perfil
+
+                                            <input id="visibilidade"
+                                                   type="text"
+                                                   readonly>
+
+                                        </label>
+
+                                        <label class="perfil-field perfil-field-full">
+
+                                            Apresentação profissional
+
+                                            <textarea id="apresentacao"
+                                                      rows="5"
+                                                      maxlength="2000"
+                                                      placeholder="Descreva sua experiência profissional..."></textarea>
+
+                                            <small id="contador-apresentacao">
+                                                0 / 2000 caracteres
+                                            </small>
+
+                                        </label>
+
+                                    </div>
+
+                                    <label class="perfil-check">
+
+                                        <input id="atende-autonomo"
+                                               type="checkbox">
+
+                                        Atuação como profissional autônomo
+
+                                    </label>
+
+                                    <div class="perfil-actions">
+
+                                        <button type="button"
+                                                id="cancelar-profissional"
+                                                class="perfil-btn perfil-btn-secondary">
+
+                                            Cancelar
+
+                                        </button>
+
+                                        <button type="submit"
+                                                class="perfil-btn perfil-btn-primary">
+
+                                            Salvar perfil profissional
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                            <!-- REGISTROS PROFISSIONAIS -->
+
+                            <div class="perfil-card">
+
+                                <div class="perfil-section-heading">
+
+                                    <h2>Registros profissionais</h2>
+
+                                    <p>
+                                        Registros declarados e vinculados
+                                        à sua conta.
+                                    </p>
+
+                                </div>
+
+                                <div class="perfil-notice">
+
+                                    O cadastro de um registro não representa
+                                    validação oficial pelo conselho profissional.
+
+                                </div>
+
+                                <div id="registros-profissionais"></div>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- SEGURANÇA -->
+
+                    <section id="tab-seguranca"
+                             class="perfil-card perfil-tab-panel"
+                             hidden>
+
+                        <div class="perfil-section-heading">
+
+                            <h2>Alterar senha</h2>
+
+                            <p>
+                                Proteja o acesso à sua conta.
+                            </p>
+
+                        </div>
+
+                        <form id="form-senha">
+
+                            <div class="perfil-password-fields">
+
+                                <label class="perfil-field">
+
+                                    Senha atual
+
+                                    <div class="perfil-password">
+
+                                        <input id="senha-atual"
+                                               type="password"
+                                               autocomplete="current-password"
+                                               maxlength="128"
+                                               required>
+
+                                        <button type="button"
+                                                class="toggle-password"
+                                                data-target="senha-atual">
+
+                                            Mostrar
+
+                                        </button>
+
+                                    </div>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    Nova senha
+
+                                    <div class="perfil-password">
+
+                                        <input id="nova-senha"
+                                               type="password"
+                                               autocomplete="new-password"
+                                               minlength="4"
+                                               maxlength="128"
+                                               required>
+
+                                        <button type="button"
+                                                class="toggle-password"
+                                                data-target="nova-senha">
+
+                                            Mostrar
+
+                                        </button>
+
+                                    </div>
+
+                                </label>
+
+                                <label class="perfil-field">
+
+                                    Confirmar nova senha
+
+                                    <div class="perfil-password">
+
+                                        <input id="confirmar-senha"
+                                               type="password"
+                                               autocomplete="new-password"
+                                               minlength="4"
+                                               maxlength="128"
+                                               required>
+
+                                        <button type="button"
+                                                class="toggle-password"
+                                                data-target="confirmar-senha">
+
+                                            Mostrar
+
+                                        </button>
+
+                                    </div>
+
+                                </label>
+
+                            </div>
+
+                            <div class="perfil-notice">
+
+                                Recomendamos uma senha exclusiva
+                                com pelo menos 12 caracteres.
+
+                            </div>
+
+                            <div class="perfil-actions">
+
+                                <button type="reset"
+                                        class="perfil-btn perfil-btn-secondary">
+
+                                    Limpar
+
+                                </button>
+
+                                <button type="submit"
+                                        class="perfil-btn perfil-btn-primary">
+
+                                    Alterar senha
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+            <footer>
+                PrumoGo! · Uma solução FourByte
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
