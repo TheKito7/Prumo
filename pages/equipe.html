@@ -1,1 +1,705 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrumoGo! | Equipe e permissões</title><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/pages/perfil.css"><script defer src="../js/components/layout.js"></script><script type="module" src="../js/pages/gestao.js"></script><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#12334e"><script type="module" src="../js/core/pwa.js"></script></head><body class="app" data-page="equipe"><a class="skip" href="#main">Pular para conteúdo</a><aside id="sidebar" class="sidebar" aria-label="Menu principal"></aside><button id="overlay" class="overlay" aria-label="Fechar menu" hidden></button><div class="workspace"><header id="topbar" class="topbar"></header><main id="main" class="main"><h1>Equipe e permissões</h1><p id="feedback" role="status"></p><section class="panel"><h2>Equipe real</h2><p>Consulta disponível para proprietários e administradores.</p><label>Ambiente<select id="equipe-ambiente"></select></label><div class="table-wrap"><table><thead><tr><th>Nome</th><th>Perfil</th><th>Situação</th></tr></thead><tbody id="membros"></tbody></table></div><p>Convites e edição de permissões ainda não disponíveis.</p></section><footer>PrumoGo! · Uma solução FourByte</footer></main></div><dialog id="detail"><h2 id="detail-title"></h2><p id="detail-body"></p><form method="dialog"><button class="primary">Fechar</button></form></dialog></body></html>
+
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>PrumoGo! | Equipe e permissões</title>
+
+    <link rel="stylesheet" href="../css/layout.css">
+
+    <link rel="stylesheet"
+          href="../css/pages/equipe.css">
+
+    <link rel="manifest" href="../manifest.json">
+
+    <meta name="theme-color" content="#12334e">
+
+    <script defer
+            src="../js/components/layout.js"></script>
+
+    <script type="module"
+            src="../js/pages/equipe.js"></script>
+
+    <script type="module"
+            src="../js/core/pwa.js"></script>
+
+</head>
+
+<body class="app" data-page="equipe">
+
+    <a class="skip" href="#main">
+        Pular para conteúdo
+    </a>
+
+    <aside id="sidebar"
+           class="sidebar"
+           aria-label="Menu principal">
+    </aside>
+
+    <button id="overlay"
+            class="overlay"
+            aria-label="Fechar menu"
+            hidden>
+    </button>
+
+    <div class="workspace">
+
+        <header id="topbar" class="topbar"></header>
+
+        <main id="main" class="main equipe-page">
+
+            <!-- CABEÇALHO -->
+
+            <section class="equipe-header">
+
+                <div>
+
+                    <span class="equipe-breadcrumb">
+                        Administração / Equipe
+                    </span>
+
+                    <h1>Equipe e permissões</h1>
+
+                    <p>
+                        Gerencie os colaboradores e os
+                        acessos do seu ambiente de trabalho.
+                    </p>
+
+                    <span id="nome-ambiente"
+                          class="ambiente-label">
+                        Carregando ambiente...
+                    </span>
+
+                </div>
+
+                <div class="equipe-actions">
+
+                    <button type="button"
+                            class="eq-btn eq-secondary"
+                            id="btn-atualizar">
+
+                        Atualizar
+
+                    </button>
+
+                    <button type="button"
+                            class="eq-btn eq-primary"
+                            id="btn-convidar"
+                            hidden>
+
+                        + Convidar colaborador
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- FEEDBACK -->
+
+            <div id="feedback"
+                 class="equipe-feedback"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- INDICADORES -->
+
+            <section class="equipe-indicadores">
+
+                <article class="indicador">
+
+                    <span class="indicador-label">
+                        Colaboradores
+                    </span>
+
+                    <strong id="total-colaboradores">
+                        —
+                    </strong>
+
+                    <small>
+                        Usuários vinculados
+                    </small>
+
+                </article>
+
+                <article class="indicador">
+
+                    <span class="indicador-label">
+                        Ativos
+                    </span>
+
+                    <strong id="total-ativos">—</strong>
+
+                    <small>
+                        Com acesso ao ambiente
+                    </small>
+
+                </article>
+
+                <article class="indicador">
+
+                    <span class="indicador-label">
+                        Sem acesso ativo
+                    </span>
+
+                    <strong id="total-inativos">—</strong>
+
+                    <small>
+                        Sem vínculo ativo disponível
+                    </small>
+
+                </article>
+
+                <article class="indicador">
+
+                    <span class="indicador-label">
+                        Convites pendentes
+                    </span>
+
+                    <strong id="total-convites">—</strong>
+
+                    <small>
+                        Aguardando resposta
+                    </small>
+
+                </article>
+
+            </section>
+
+            <!-- PAINEL PRINCIPAL -->
+
+            <section class="equipe-panel">
+
+                <nav class="equipe-tabs"
+                     aria-label="Seções da equipe">
+
+                    <button type="button"
+                            class="equipe-tab active"
+                            data-tab="colaboradores"
+                            aria-pressed="true">
+
+                        Colaboradores
+
+                    </button>
+
+                    <button type="button"
+                            class="equipe-tab"
+                            data-tab="convites"
+                            aria-pressed="false">
+
+                        Convites
+
+                    </button>
+
+                </nav>
+
+                <!-- COLABORADORES -->
+
+                <div id="painel-colaboradores">
+
+                    <div class="equipe-filtros">
+
+                        <input type="search"
+                               id="busca-colaborador"
+                               aria-label="Buscar colaborador"
+                               placeholder="Buscar nome, e-mail ou perfil...">
+
+                        <select id="filtro-status"
+                                aria-label="Filtrar situação">
+
+                            <option value="">
+                                Todos os status
+                            </option>
+
+                            <option value="ATIVO">
+                                Ativos
+                            </option>
+
+                            <option value="SEM_ACESSO">
+                                Sem acesso ativo
+                            </option>
+
+                        </select>
+
+                        <select id="filtro-perfil"
+                                aria-label="Filtrar perfil">
+
+                            <option value="">
+                                Todos os perfis
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="equipe-table-wrap">
+
+                        <table class="equipe-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Colaborador</th>
+                                    <th>Perfis ativos</th>
+                                    <th>Cargo / Setor</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="lista-colaboradores">
+
+                                <tr>
+                                    <td colspan="5">
+                                        Carregando...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="resultado-colaboradores"
+                       class="equipe-resultado">
+                    </p>
+
+                </div>
+
+                <!-- CONVITES -->
+
+                <div id="painel-convites" hidden>
+
+                    <div class="equipe-filtros">
+
+                        <input type="search"
+                               id="busca-convite"
+                               aria-label="Buscar convite"
+                               placeholder="Buscar e-mail ou perfil...">
+
+                        <select id="filtro-convite"
+                                aria-label="Situação do convite">
+
+                            <option value="">
+                                Todos os status
+                            </option>
+
+                            <option value="PENDENTE">
+                                Pendentes
+                            </option>
+
+                            <option value="ACEITO">
+                                Aceitos
+                            </option>
+
+                            <option value="RECUSADO">
+                                Recusados
+                            </option>
+
+                            <option value="CANCELADO">
+                                Cancelados
+                            </option>
+
+                            <option value="EXPIRADO">
+                                Expirados
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="equipe-table-wrap">
+
+                        <table class="equipe-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>E-mail</th>
+                                    <th>Perfil</th>
+                                    <th>Data de envio</th>
+                                    <th>Expiração</th>
+                                    <th>Situação</th>
+                                    <th>Ações</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="lista-convites">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p id="resultado-convites"
+                       class="equipe-resultado">
+                    </p>
+
+                </div>
+
+            </section>
+
+            <footer>
+                PrumoGo! · Uma solução FourByte
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL DE CONVITE -->
+
+    <dialog id="modal-convite" class="eq-modal">
+
+        <div class="eq-modal-header">
+
+            <div>
+
+                <h2>Convidar colaborador</h2>
+
+                <p>
+                    Envie um convite para integrar
+                    um novo profissional.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="eq-close"
+                    data-fechar="modal-convite"
+                    aria-label="Fechar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="form-convite">
+
+            <label for="convite-email">
+                E-mail do convidado
+            </label>
+
+            <input type="email"
+                   id="convite-email"
+                   maxlength="254"
+                   placeholder="profissional@exemplo.com"
+                   required>
+
+            <label for="convite-perfil">
+                Perfil de acesso
+            </label>
+
+            <select id="convite-perfil" required>
+            </select>
+
+            <p class="eq-help">
+
+                O convite possui validade de sete dias.
+                Compartilhe o link apenas com o destinatário.
+
+            </p>
+
+            <p id="erro-convite"
+               class="eq-error"
+               role="alert">
+            </p>
+
+            <div class="eq-modal-actions">
+
+                <button type="button"
+                        class="eq-btn eq-secondary"
+                        data-fechar="modal-convite">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="eq-btn eq-primary"
+                        id="btn-criar-convite">
+
+                    Gerar convite
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <section id="convite-gerado" hidden>
+
+            <div class="eq-success">
+
+                <h3>Convite criado com sucesso!</h3>
+
+                <p>
+                    Copie o link agora. Por segurança,
+                    ele não será exibido novamente.
+                </p>
+
+            </div>
+
+            <label for="link-convite">
+                Link de acesso
+            </label>
+
+            <input id="link-convite" readonly>
+
+            <p id="feedback-copia" role="status"></p>
+
+            <div class="eq-modal-actions">
+
+                <button type="button"
+                        class="eq-btn eq-secondary"
+                        data-fechar="modal-convite">
+
+                    Concluir
+
+                </button>
+
+                <button type="button"
+                        class="eq-btn eq-primary"
+                        id="btn-copiar-convite">
+
+                    Copiar link
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </dialog>
+
+    <!-- MODAL DE COLABORADOR -->
+
+    <dialog id="modal-colaborador"
+            class="eq-modal eq-modal-large">
+
+        <div class="eq-modal-header">
+
+            <div>
+
+                <h2 id="colaborador-nome">
+                    Colaborador
+                </h2>
+
+                <p id="colaborador-email"></p>
+
+            </div>
+
+            <button type="button"
+                    class="eq-close"
+                    data-fechar="modal-colaborador"
+                    aria-label="Fechar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="colaborador-resumo"></div>
+
+        <h3>Perfis e vínculos</h3>
+
+        <div id="colaborador-vinculos"></div>
+
+        <form id="form-atribuir-perfil" hidden>
+
+            <label for="novo-perfil">
+                Adicionar perfil
+            </label>
+
+            <div class="eq-inline">
+
+                <select id="novo-perfil" required>
+                </select>
+
+                <button type="submit"
+                        class="eq-btn eq-primary">
+
+                    Adicionar
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="erro-colaborador"
+           class="eq-error"
+           role="alert">
+        </p>
+
+        <div class="eq-modal-actions"
+             id="colaborador-acoes">
+        </div>
+
+    </dialog>
+
+    <!-- MODAL DE EDIÇÃO DE VÍNCULO -->
+
+    <dialog id="modal-vinculo" class="eq-modal">
+
+        <div class="eq-modal-header">
+
+            <div>
+
+                <h2>Editar vínculo</h2>
+
+                <p id="vinculo-perfil"></p>
+
+            </div>
+
+            <button type="button"
+                    class="eq-close"
+                    data-fechar="modal-vinculo"
+                    aria-label="Fechar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="form-vinculo">
+
+            <label for="vinculo-cargo">
+                Cargo
+            </label>
+
+            <input id="vinculo-cargo"
+                   maxlength="120"
+                   placeholder="Ex.: Engenheiro Civil">
+
+            <label for="vinculo-setor">
+                Setor
+            </label>
+
+            <input id="vinculo-setor"
+                   maxlength="120"
+                   placeholder="Ex.: Engenharia">
+
+            <p id="erro-vinculo"
+               class="eq-error"
+               role="alert">
+            </p>
+
+            <div class="eq-modal-actions">
+
+                <button type="button"
+                        class="eq-btn eq-secondary"
+                        data-fechar="modal-vinculo">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="eq-btn eq-primary">
+
+                    Salvar alterações
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE REATIVAÇÃO -->
+
+    <dialog id="modal-reativacao" class="eq-modal">
+
+        <div class="eq-modal-header">
+
+            <div>
+
+                <h2>Reativar colaborador</h2>
+
+                <p>
+                    Selecione os perfis que deseja
+                    restabelecer.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="eq-close"
+                    data-fechar="modal-reativacao"
+                    aria-label="Fechar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="form-reativacao">
+
+            <div id="perfis-reativacao"></div>
+
+            <p id="erro-reativacao"
+               class="eq-error"
+               role="alert">
+            </p>
+
+            <div class="eq-modal-actions">
+
+                <button type="button"
+                        class="eq-btn eq-secondary"
+                        data-fechar="modal-reativacao">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="eq-btn eq-primary">
+
+                    Reativar selecionados
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL PADRÃO DO LAYOUT -->
+
+    <dialog id="detail">
+
+        <h2 id="detail-title"></h2>
+
+        <p id="detail-body"></p>
+
+        <form method="dialog">
+
+            <button class="primary">
+                Fechar
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

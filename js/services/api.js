@@ -1,3 +1,4 @@
+
 // =============================================
 // PRUMOGO! - FOURBYTE
 // Serviço central de comunicação com a API
@@ -32,9 +33,7 @@ export function obterSessao() {
     try {
 
         const sessao = JSON.parse(
-
             sessionStorage.getItem(KEY) || 'null'
-
         );
 
         if (
@@ -72,13 +71,9 @@ export async function requisicao(
     caminho,
 
     {
-
         method = 'GET',
-
         body,
-
         autenticado = true
-
     } = {}
 
 ) {
@@ -101,16 +96,17 @@ export async function requisicao(
 
         if (!sessao) {
 
-            throw new Error(
-
+            const erro = new Error(
                 'Sessão expirada. Entre novamente.'
-
             );
+
+            erro.status = 401;
+
+            throw erro;
 
         }
 
         headers.Authorization =
-
             `Bearer ${sessao.accessToken}`;
 
     }
@@ -124,15 +120,11 @@ export async function requisicao(
             CONFIG.apiBase + caminho,
 
             {
-
                 method,
-
                 headers,
 
                 body: body === undefined
-
                     ? undefined
-
                     : JSON.stringify(body),
 
                 cache: 'no-store',
@@ -156,7 +148,6 @@ export async function requisicao(
     }
 
     const dados = await resposta.json()
-
         .catch(() => null);
 
     if (!resposta.ok) {
@@ -174,9 +165,7 @@ export async function requisicao(
         }
 
         const validacao = Object.values(
-
             dados?.errors || {}
-
         ).flat().join(' ');
 
         const mensagem =
@@ -248,9 +237,7 @@ export async function login(email, senha) {
     ) {
 
         throw new Error(
-
             'Resposta de autenticação inválida.'
-
         );
 
     }
@@ -309,33 +296,43 @@ export async function cadastrarUsuario(usuario) {
 
             senha: usuario.senha,
 
-            confirmarSenha: usuario.confirmarSenha,
+            confirmarSenha:
+                usuario.confirmarSenha,
 
             tipoConta: usuario.tipoConta,
 
-            nomeAmbiente: usuario.nomeAmbiente || null,
+            nomeAmbiente:
+                usuario.nomeAmbiente || null,
 
-            idProfissao: usuario.idProfissao || null,
+            idProfissao:
+                usuario.idProfissao || null,
 
-            idConselho: usuario.idConselho || null,
+            idConselho:
+                usuario.idConselho || null,
 
             numeroRegistro:
                 usuario.numeroRegistro || null,
 
-            regional: usuario.regional || null,
+            regional:
+                usuario.regional || null,
 
-            ufRegistro: usuario.ufRegistro || null,
+            ufRegistro:
+                usuario.ufRegistro || null,
 
-            rnp: usuario.rnp || null,
+            rnp:
+                usuario.rnp || null,
 
             declaracaoProfissional:
                 usuario.declaracaoProfissional === true,
 
-            razaoSocial: usuario.razaoSocial || null,
+            razaoSocial:
+                usuario.razaoSocial || null,
 
-            nomeFantasia: usuario.nomeFantasia || null,
+            nomeFantasia:
+                usuario.nomeFantasia || null,
 
-            cnpj: usuario.cnpj || null,
+            cnpj:
+                usuario.cnpj || null,
 
             telefoneEmpresa:
                 usuario.telefoneEmpresa || null
@@ -390,10 +387,8 @@ export function listarConselhos() {
 
 }
 
-
 // =============================================
-// PRUMOGO! - FOURBYTE
-// Endpoints do módulo Meu Perfil
+// MÓDULO MEU PERFIL
 // =============================================
 
 // CONSULTAR PERFIL PESSOAL
@@ -401,63 +396,597 @@ export function listarConselhos() {
 export async function obterMeuPerfil() {
 
     return requisicao(
-        "/usuarios/me/perfil"
+        '/usuarios/me/perfil'
     );
 
 }
-
 
 // ATUALIZAR DADOS PESSOAIS
 
 export async function atualizarMeuPerfil(dados) {
 
     return requisicao(
-        "/usuarios/me",
+
+        '/usuarios/me',
+
         {
-            method: "PUT",
+
+            method: 'PUT',
+
             body: dados
+
         }
+
     );
 
 }
-
 
 // CONSULTAR PERFIL PROFISSIONAL
 
 export async function obterMeuPerfilProfissional() {
 
     return requisicao(
-        "/usuarios/me/profissional"
+        '/usuarios/me/profissional'
     );
 
 }
-
 
 // ATUALIZAR PERFIL PROFISSIONAL
 
-export async function atualizarMeuPerfilProfissional(dados) {
+export async function atualizarMeuPerfilProfissional(
+    dados
+) {
 
     return requisicao(
-        "/usuarios/me/profissional",
+
+        '/usuarios/me/profissional',
+
         {
-            method: "PUT",
+
+            method: 'PUT',
+
             body: dados
+
         }
+
     );
 
 }
-
 
 // ALTERAR SENHA
 
 export async function alterarMinhaSenha(dados) {
 
     return requisicao(
-        "/usuarios/me/senha",
+
+        '/usuarios/me/senha',
+
         {
-            method: "PUT",
+
+            method: 'PUT',
+
             body: dados
+
         }
+
+    );
+
+}
+
+// =============================================
+// GESTÃO DE AMBIENTES
+// =============================================
+
+export function listarAmbientesInativos() {
+
+    return requisicao('/ambientes/inativos');
+
+}
+
+export function obterDetalhesAmbiente(id) {
+
+    return requisicao(
+        `/ambientes/${encodeURIComponent(id)}`
+    );
+
+}
+
+export function criarAmbiente(dados) {
+
+    return requisicao('/ambientes', {
+
+        method: 'POST',
+
+        body: dados
+
+    });
+
+}
+
+export function atualizarAmbiente(id, dados) {
+
+    return requisicao(
+
+        `/ambientes/${encodeURIComponent(id)}`,
+
+        {
+
+            method: 'PUT',
+
+            body: dados
+
+        }
+
+    );
+
+}
+
+// =============================================
+// GESTÃO DE EMPRESAS
+// =============================================
+
+export function obterEmpresa(id) {
+
+    return requisicao(
+        `/ambientes/${encodeURIComponent(id)}/empresa`
+    );
+
+}
+
+export function atualizarEmpresa(id, dados) {
+
+    return requisicao(
+
+        `/ambientes/${encodeURIComponent(id)}/empresa`,
+
+        {
+
+            method: 'PUT',
+
+            body: dados
+
+        }
+
+    );
+
+}
+
+// =============================================
+// DESATIVAR AMBIENTE
+// =============================================
+
+export function desativarAmbiente(id, versao) {
+
+    return requisicao(
+
+        `/ambientes/${encodeURIComponent(id)}/desativar`,
+
+        {
+
+            method: 'PATCH',
+
+            body: { versao }
+
+        }
+
+    );
+
+}
+
+// =============================================
+// REATIVAR AMBIENTE
+// =============================================
+
+export function reativarAmbiente(id, versao) {
+
+    return requisicao(
+
+        `/ambientes/${encodeURIComponent(id)}/reativar`,
+
+        {
+
+            method: 'PATCH',
+
+            body: { versao }
+
+        }
+
+    );
+
+}
+
+// =============================================
+// GESTÃO DE COLABORADORES
+// =============================================
+
+export function listarColaboradores(idAmbiente) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/colaboradores`
+    );
+
+}
+
+export function obterColaborador(
+    idAmbiente,
+    idUsuario
+) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/colaboradores/${idUsuario}`
+    );
+
+}
+
+// =============================================
+// CATÁLOGO DE PERFIS DE ACESSO
+// =============================================
+
+export function listarPerfisAcesso(idAmbiente) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/perfis-acesso`
+    );
+
+}
+
+// =============================================
+// GESTÃO DE CONVITES
+// =============================================
+
+// LISTAR CONVITES
+
+export function listarConvites(idAmbiente) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/convites`
+    );
+
+}
+
+// CONSULTAR CONVITE
+
+export function obterConvite(
+    idAmbiente,
+    idConvite
+) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/convites/${idConvite}`
+    );
+
+}
+
+// CRIAR CONVITE
+
+export function criarConvite(
+    idAmbiente,
+    dados
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/convites`,
+
+        {
+
+            method: 'POST',
+
+            body: dados
+
+        }
+
+    );
+
+}
+
+// CANCELAR CONVITE
+
+export function cancelarConvite(
+    idAmbiente,
+    idConvite
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/convites/${idConvite}/cancelar`,
+
+        {
+
+            method: 'PATCH'
+
+        }
+
+    );
+
+}
+
+// =============================================
+// RECEBIMENTO DE CONVITES
+// =============================================
+
+// CONSULTAR CONVITE RECEBIDO
+
+export function consultarConviteRecebido(token) {
+
+    return requisicao(
+
+        '/convites/consultar',
+
+        {
+
+            method: 'POST',
+
+            body: { token }
+
+        }
+
+    );
+
+}
+
+// ACEITAR CONVITE
+
+export function aceitarConvite(token) {
+
+    return requisicao(
+
+        '/convites/aceitar',
+
+        {
+
+            method: 'POST',
+
+            body: { token }
+
+        }
+
+    );
+
+}
+
+// RECUSAR CONVITE
+
+export function recusarConvite(token) {
+
+    return requisicao(
+
+        '/convites/recusar',
+
+        {
+
+            method: 'POST',
+
+            body: { token }
+
+        }
+
+    );
+
+}
+
+// =============================================
+// GERENCIAMENTO DE PERFIS
+// =============================================
+
+// LISTAR PERFIS DO COLABORADOR
+
+export function listarPerfisColaborador(
+
+    idAmbiente,
+
+    idUsuario
+
+) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/colaboradores/${idUsuario}/perfis`
+    );
+
+}
+
+// ATRIBUIR NOVO PERFIL
+
+export function atribuirPerfilColaborador(
+
+    idAmbiente,
+
+    idUsuario,
+
+    idPerfilAcesso
+
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/colaboradores/${idUsuario}/perfis`,
+
+        {
+
+            method: 'POST',
+
+            body: {
+
+                idPerfilAcesso:
+                    Number(idPerfilAcesso)
+
+            }
+
+        }
+
+    );
+
+}
+
+// REMOVER PERFIL
+
+export function removerPerfilColaborador(
+
+    idAmbiente,
+
+    idUsuario,
+
+    idPerfil,
+
+    versao
+
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/colaboradores/${idUsuario}/perfis/${idPerfil}/remover`,
+
+        {
+
+            method: 'PATCH',
+
+            body: {
+
+                versao: Number(versao)
+
+            }
+
+        }
+
+    );
+
+}
+
+// =============================================
+// GERENCIAMENTO DE VÍNCULOS
+// =============================================
+
+// CONSULTAR VÍNCULO
+
+export function obterVinculo(
+
+    idAmbiente,
+
+    idMembro
+
+) {
+
+    return requisicao(
+        `/ambientes/${idAmbiente}/vinculos/${idMembro}`
+    );
+
+}
+
+// ATUALIZAR CARGO E SETOR
+
+export function atualizarVinculo(
+
+    idAmbiente,
+
+    idMembro,
+
+    dados
+
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/vinculos/${idMembro}`,
+
+        {
+
+            method: 'PUT',
+
+            body: {
+
+                cargo:
+                    dados.cargo?.trim() || null,
+
+                setor:
+                    dados.setor?.trim() || null,
+
+                versao:
+                    Number(dados.versao)
+
+            }
+
+        }
+
+    );
+
+}
+
+// =============================================
+// STATUS DOS COLABORADORES
+// =============================================
+
+// DESATIVAR COLABORADOR
+
+export function desativarColaborador(
+
+    idAmbiente,
+
+    idUsuario,
+
+    vinculos
+
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/colaboradores/${idUsuario}/desativar`,
+
+        {
+
+            method: 'PATCH',
+
+            body: {
+
+                vinculos: vinculos.map(v => ({
+
+                    idMembro: v.idMembro,
+
+                    versao: Number(v.versao)
+
+                }))
+
+            }
+
+        }
+
+    );
+
+}
+
+// REATIVAR COLABORADOR
+
+export function reativarColaborador(
+
+    idAmbiente,
+
+    idUsuario,
+
+    vinculos
+
+) {
+
+    return requisicao(
+
+        `/ambientes/${idAmbiente}/colaboradores/${idUsuario}/reativar`,
+
+        {
+
+            method: 'PATCH',
+
+            body: {
+
+                vinculos: vinculos.map(v => ({
+
+                    idMembro: v.idMembro,
+
+                    versao: Number(v.versao)
+
+                }))
+
+            }
+
+        }
+
     );
 
 }

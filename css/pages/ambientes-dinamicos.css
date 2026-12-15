@@ -462,3 +462,597 @@
     }
 
 }
+
+/* =============================================
+   PRUMOGO! - FOURBYTE
+   Gestão completa de ambientes
+   Etapa 06.6
+   ============================================= */
+
+   .ambientes-page {
+
+    --amb-primary: #12334e;
+    --amb-accent: #10a39a;
+    --amb-muted: #64748b;
+    --amb-border: #dce5eb;
+    --amb-danger: #b91c1c;
+
+}
+
+/* INDICADORES */
+
+.ambiente-metrics {
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+
+}
+
+.ambiente-metric {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    background: #fff;
+    border: 1px solid #dce5eb;
+    border-radius: 12px;
+
+    padding: 22px;
+
+}
+
+.ambiente-metric span {
+
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.ambiente-metric strong {
+
+    color: #12334e;
+    font-size: 32px;
+
+}
+
+.ambiente-metric small {
+
+    color: #64748b;
+    font-size: 12px;
+
+}
+
+/* ABAS */
+
+.ambiente-tabs {
+
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #dce5eb;
+    margin-top: 30px;
+
+}
+
+.ambiente-tab {
+
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+
+    color: #64748b;
+    font-weight: 600;
+
+    padding: 14px 18px;
+    cursor: pointer;
+
+}
+
+.ambiente-tab.active {
+
+    color: #087e77;
+    border-bottom-color: #10a39a;
+
+}
+
+/* CARDS */
+
+.ambientes-page .environment-list {
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+
+}
+
+.ambientes-page .environment-card {
+
+    position: relative;
+    gap: 16px;
+    min-height: 240px;
+
+}
+
+.environment-card.inactive {
+
+    background: #f8fafc;
+
+}
+
+.environment-status.inactive {
+
+    background: #fff3d9;
+    color: #946200;
+
+}
+
+.environment-card-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+
+}
+
+.environment-card-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 10px;
+    background: #e5f7f5;
+    color: #087e77;
+
+    font-size: 24px;
+
+}
+
+.environment-card-actions {
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    width: 100%;
+    padding-top: 16px;
+    margin-top: auto;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+.ambientes-page .environment-card-actions .primary {
+
+    width: auto;
+    flex: 1;
+    margin: 0;
+
+}
+
+/* BOTÕES */
+
+.ambiente-secondary,
+.ambiente-danger {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    background: #fff;
+    color: #12334e;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+.ambiente-secondary:hover {
+
+    color: #087e77;
+    border-color: #10a39a;
+
+}
+
+.ambiente-danger {
+
+    color: #b91c1c;
+    border-color: #fecaca;
+
+}
+
+.ambiente-danger:hover {
+
+    background: #fef2f2;
+
+}
+
+.ambiente-dialog button:disabled,
+.ambientes-page button:disabled {
+
+    opacity: .55;
+    cursor: not-allowed;
+
+}
+
+/* MODAIS */
+
+dialog.ambiente-dialog {
+
+    box-sizing: border-box;
+
+    width: min(720px, calc(100% - 32px));
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 28px;
+
+    border: 1px solid #dce5eb;
+    border-radius: 16px;
+
+    background: #fff;
+    color: #12334e;
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(18, 51, 78, .18);
+
+}
+
+dialog.ambiente-dialog-small {
+
+    width: min(480px, calc(100% - 32px));
+
+}
+
+.ambiente-dialog::backdrop {
+
+    background: rgba(15, 23, 42, .55);
+
+}
+
+.ambiente-dialog-header {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 24px;
+
+}
+
+.ambiente-dialog-header h2 {
+
+    margin: 6px 0;
+    color: #12334e;
+    overflow-wrap: anywhere;
+
+}
+
+.ambiente-close {
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: #f1f5f9;
+    color: #12334e;
+
+    font-size: 22px;
+    cursor: pointer;
+
+}
+
+/* FORMULÁRIOS */
+
+.ambiente-form-grid {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+
+}
+
+.ambiente-field {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #12334e;
+
+}
+
+.ambiente-field.full {
+
+    grid-column: 1 / -1;
+
+}
+
+.ambiente-field input,
+.ambiente-field select,
+.ambiente-field textarea {
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 11px 12px;
+
+    border: 1px solid #d1dbe3;
+    border-radius: 8px;
+
+    background: #fff;
+    color: #12334e;
+
+    font: inherit;
+    font-weight: 400;
+
+}
+
+.ambiente-field textarea {
+
+    resize: vertical;
+
+}
+
+.ambiente-field input:focus,
+.ambiente-field select:focus,
+.ambiente-field textarea:focus {
+
+    outline: 2px solid rgba(16, 163, 154, .25);
+    border-color: #10a39a;
+
+}
+
+.ambiente-field input:read-only {
+
+    background: #f4f7fa;
+    color: #64748b;
+
+}
+
+.ambiente-fieldset {
+
+    min-width: 0;
+
+    margin: 24px 0 0;
+    padding: 20px;
+
+    border: 1px solid #dce5eb;
+    border-radius: 10px;
+
+}
+
+.ambiente-fieldset legend {
+
+    color: #12334e;
+    font-weight: 600;
+    padding: 0 8px;
+
+}
+
+.ambiente-dialog-actions {
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+.ambiente-dialog-actions.wrap {
+
+    flex-wrap: wrap;
+
+}
+
+/* MENSAGENS */
+
+.ambiente-message {
+
+    padding: 14px 16px;
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+    border: 1px solid #b9e5df;
+
+    background: #eaf8f5;
+    color: #08665f;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.ambiente-message.error {
+
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+
+}
+
+/* DETALHES */
+
+.ambiente-info {
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+    margin: 20px 0;
+
+}
+
+.ambiente-info div {
+
+    padding: 14px;
+
+    background: #f4f7fa;
+    border-radius: 8px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ambiente-info dt {
+
+    font-size: 12px;
+    color: #64748b;
+
+}
+
+.ambiente-info dd {
+
+    margin: 8px 0 0;
+
+    color: #12334e;
+    font-size: 14px;
+    font-weight: 600;
+
+}
+
+.ambiente-tags {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin: 14px 0;
+
+}
+
+.ambiente-tag {
+
+    padding: 7px 10px;
+
+    border: 1px solid #dce5eb;
+    border-radius: 6px;
+
+    background: #f4f7fa;
+    color: #12334e;
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.ambiente-permissions {
+
+    margin-top: 20px;
+    padding: 15px;
+
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+
+}
+
+.ambiente-permissions summary {
+
+    cursor: pointer;
+    font-weight: 600;
+
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    .ambiente-metrics {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .ambiente-metrics {
+
+        gap: 10px;
+
+    }
+
+    .ambiente-metric {
+
+        padding: 15px;
+
+    }
+
+    .ambiente-metric strong {
+
+        font-size: 26px;
+
+    }
+
+    .ambiente-form-grid,
+    .ambiente-info {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    dialog.ambiente-dialog {
+
+        padding: 18px;
+
+    }
+
+    .ambiente-dialog-actions {
+
+        flex-wrap: wrap;
+
+    }
+
+    .ambiente-dialog-actions > button {
+
+        flex: 1;
+
+    }
+
+    .ambiente-tab {
+
+        flex: 1;
+        padding: 12px 8px;
+        font-size: 12px;
+
+    }
+
+}

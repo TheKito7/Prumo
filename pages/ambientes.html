@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -29,50 +30,42 @@
     <aside id="sidebar"
            class="sidebar"
            aria-label="Menu principal">
-
     </aside>
 
     <button id="overlay"
             class="overlay"
             aria-label="Fechar menu"
             hidden>
-
     </button>
 
     <div class="workspace">
 
-        <header id="topbar"
-                class="topbar">
+        <header id="topbar" class="topbar"></header>
 
-        </header>
+        <main id="main" class="main ambientes-page">
 
-        <main id="main" class="main">
+            <!-- CABEÇALHO -->
 
             <section class="intro">
 
                 <div>
 
                     <p class="eyebrow">
-
                         GESTÃO DE AMBIENTES
-
                     </p>
 
                     <h1>Ambientes de trabalho</h1>
 
                     <p>
-
-                        Consulte e alterne entre
-                        seus espaços profissionais
-                        e empresariais.
-
+                        Gerencie seus espaços profissionais
+                        e empresariais em um único lugar.
                     </p>
 
                 </div>
 
-                <button
-                    class="primary"
-                    data-planned="Criar ambiente">
+                <button type="button"
+                        class="primary"
+                        id="btn-novo-ambiente">
 
                     + Novo ambiente
 
@@ -80,43 +73,468 @@
 
             </section>
 
-            <section id="environment-list"
-                     class="environment-list">
+            <!-- MENSAGENS -->
+
+            <div id="ambiente-message"
+                 class="ambiente-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <!-- INDICADORES -->
+
+            <section class="ambiente-metrics">
+
+                <article class="ambiente-metric">
+                    <span>Ambientes ativos</span>
+                    <strong id="total-ativos">0</strong>
+                    <small>Espaços disponíveis</small>
+                </article>
+
+                <article class="ambiente-metric">
+                    <span>Autônomos</span>
+                    <strong id="total-autonomos">0</strong>
+                    <small>Atuação profissional</small>
+                </article>
+
+                <article class="ambiente-metric">
+                    <span>Empresariais</span>
+                    <strong id="total-empresas">0</strong>
+                    <small>Organizações vinculadas</small>
+                </article>
+
+                <article class="ambiente-metric">
+                    <span>Inativos</span>
+                    <strong id="total-inativos">—</strong>
+                    <small>Disponíveis para reativação</small>
+                </article>
 
             </section>
+
+            <!-- ABAS -->
+
+            <div class="ambiente-tabs"
+                 aria-label="Filtrar ambientes">
+
+                <button type="button"
+                        class="ambiente-tab active"
+                        data-tab="ativos"
+                        aria-pressed="true">
+                    Ambientes ativos
+                </button>
+
+                <button type="button"
+                        class="ambiente-tab"
+                        data-tab="inativos"
+                        aria-pressed="false">
+                    Ambientes inativos
+                </button>
+
+            </div>
+
+            <!-- LISTAGEM -->
+
+            <p id="environment-loading"
+               role="status"
+               hidden>
+                Carregando ambientes...
+            </p>
+
+            <section id="environment-list"
+                     class="environment-list">
+            </section>
+
+            <!-- ESTADO VAZIO -->
 
             <section id="empty-environments"
                      class="panel empty-workspace"
                      hidden>
 
-                <h2>
-
+                <h2 id="empty-title">
                     Nenhum ambiente disponível
-
                 </h2>
 
-                <p>
+                <p id="empty-description"></p>
 
-                    Sua conta ainda não possui
-                    espaços de trabalho vinculados.
+                <button type="button"
+                        class="primary"
+                        id="btn-empty-create">
 
-                    A criação de novos ambientes
-                    para contas existentes será
-                    disponibilizada posteriormente.
+                    Criar ambiente
 
-                </p>
+                </button>
 
             </section>
 
             <footer>
-
                 PrumoGo! · Uma solução FourByte
-
             </footer>
 
         </main>
 
     </div>
+
+    <!-- MODAL DE CRIAÇÃO E EDIÇÃO -->
+
+    <dialog id="ambiente-modal"
+            class="ambiente-dialog"
+            aria-labelledby="ambiente-modal-title">
+
+        <div class="ambiente-dialog-header">
+
+            <div>
+                <p class="eyebrow">ESPAÇO DE TRABALHO</p>
+                <h2 id="ambiente-modal-title">
+                    Novo ambiente
+                </h2>
+            </div>
+
+            <button type="button"
+                    class="ambiente-close"
+                    data-close="ambiente-modal"
+                    aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <form id="ambiente-form">
+
+            <div id="ambiente-form-message"
+                 class="ambiente-message"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <div class="ambiente-form-grid">
+
+                <label class="ambiente-field full"
+                       id="campo-tipo">
+
+                    Tipo de ambiente
+
+                    <select id="ambiente-tipo"
+                            name="tipo"
+                            required>
+
+                        <option value="AUTONOMO">
+                            Profissional autônomo
+                        </option>
+
+                        <option value="EMPRESA">
+                            Ambiente empresarial
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <label class="ambiente-field full">
+
+                    Nome do ambiente *
+
+                    <input id="ambiente-nome"
+                           name="nome"
+                           minlength="3"
+                           maxlength="150"
+                           required>
+
+                </label>
+
+                <label class="ambiente-field full">
+
+                    Descrição
+
+                    <textarea id="ambiente-descricao"
+                              name="descricao"
+                              maxlength="2000"
+                              rows="3"></textarea>
+
+                </label>
+
+                <label class="ambiente-field full">
+
+                    Fuso horário *
+
+                    <select id="ambiente-fuso"
+                            name="fusoHorario"
+                            required>
+                    </select>
+
+                </label>
+
+            </div>
+
+            <!-- DADOS EMPRESARIAIS NA CRIAÇÃO -->
+
+            <fieldset id="nova-empresa"
+                      class="ambiente-fieldset"
+                      hidden
+                      disabled>
+
+                <legend>Dados empresariais</legend>
+
+                <div class="ambiente-form-grid">
+
+                    <label class="ambiente-field full">
+
+                        Razão social *
+
+                        <input name="razaoSocial"
+                               maxlength="200"
+                               minlength="3"
+                               required>
+
+                    </label>
+
+                    <label class="ambiente-field full">
+
+                        Nome fantasia *
+
+                        <input name="nomeFantasia"
+                               maxlength="200"
+                               required>
+
+                    </label>
+
+                    <label class="ambiente-field">
+
+                        CNPJ *
+
+                        <input name="cnpj"
+                               maxlength="18"
+                               placeholder="00.000.000/0000-00"
+                               required>
+
+                    </label>
+
+                    <label class="ambiente-field">
+
+                        Telefone empresarial
+
+                        <input name="telefoneEmpresa"
+                               type="tel"
+                               maxlength="20"
+                               placeholder="(79) 0000-0000">
+
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <div class="ambiente-dialog-actions">
+
+                <button type="button"
+                        class="ambiente-secondary"
+                        data-close="ambiente-modal">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="primary"
+                        id="btn-salvar-ambiente">
+
+                    Salvar ambiente
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE GERENCIAMENTO -->
+
+    <dialog id="gerenciar-modal"
+            class="ambiente-dialog"
+            aria-labelledby="gerenciar-nome">
+
+        <div class="ambiente-dialog-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    GERENCIAMENTO
+                </p>
+
+                <h2 id="gerenciar-nome"></h2>
+
+            </div>
+
+            <button type="button"
+                    class="ambiente-close"
+                    data-close="gerenciar-modal"
+                    aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <div id="gerenciar-message"
+             class="ambiente-message"
+             role="alert"
+             hidden>
+        </div>
+
+        <dl id="gerenciar-info"
+            class="ambiente-info">
+        </dl>
+
+        <h3>Perfis de acesso</h3>
+
+        <div id="gerenciar-perfis"
+             class="ambiente-tags">
+        </div>
+
+        <details class="ambiente-permissions">
+
+            <summary>Permissões disponíveis</summary>
+
+            <div id="gerenciar-permissoes"
+                 class="ambiente-tags">
+            </div>
+
+        </details>
+
+        <div class="ambiente-dialog-actions wrap">
+
+            <button type="button"
+                    class="ambiente-secondary"
+                    id="btn-editar-ambiente"
+                    hidden>
+                Editar informações
+            </button>
+
+            <button type="button"
+                    class="ambiente-secondary"
+                    id="btn-dados-empresa"
+                    hidden>
+                Dados empresariais
+            </button>
+
+            <button type="button"
+                    class="ambiente-danger"
+                    id="btn-desativar-ambiente"
+                    hidden>
+                Desativar ambiente
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- MODAL DE DADOS EMPRESARIAIS -->
+
+    <dialog id="empresa-modal"
+            class="ambiente-dialog"
+            aria-labelledby="empresa-modal-title">
+
+        <div class="ambiente-dialog-header">
+
+            <div>
+
+                <p class="eyebrow">
+                    ORGANIZAÇÃO
+                </p>
+
+                <h2 id="empresa-modal-title">
+                    Dados empresariais
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="ambiente-close"
+                    data-close="empresa-modal"
+                    aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <form id="empresa-form">
+
+            <div id="empresa-message"
+                 class="ambiente-message"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <div id="empresa-fields"
+                 class="ambiente-form-grid">
+            </div>
+
+            <div class="ambiente-dialog-actions">
+
+                <button type="button"
+                        class="ambiente-secondary"
+                        data-close="empresa-modal">
+                    Fechar
+                </button>
+
+                <button type="submit"
+                        class="primary"
+                        id="btn-salvar-empresa">
+                    Salvar alterações
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE CONFIRMAÇÃO DE STATUS -->
+
+    <dialog id="status-modal"
+            class="ambiente-dialog ambiente-dialog-small"
+            aria-labelledby="status-title">
+
+        <div class="ambiente-dialog-header">
+
+            <h2 id="status-title"></h2>
+
+            <button type="button"
+                    class="ambiente-close"
+                    data-close="status-modal"
+                    aria-label="Fechar">
+                ×
+            </button>
+
+        </div>
+
+        <p id="status-description"></p>
+
+        <div id="status-message"
+             class="ambiente-message"
+             role="alert"
+             hidden>
+        </div>
+
+        <div class="ambiente-dialog-actions">
+
+            <button type="button"
+                    class="ambiente-secondary"
+                    data-close="status-modal">
+                Cancelar
+            </button>
+
+            <button type="button"
+                    class="primary"
+                    id="btn-confirmar-status">
+                Confirmar
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <!-- MODAL ORIGINAL DO LAYOUT -->
 
     <dialog id="detail">
 
@@ -127,9 +545,7 @@
         <form method="dialog">
 
             <button class="primary">
-
                 Fechar
-
             </button>
 
         </form>
