@@ -1,1 +1,288 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrumoBuilder — Inspeções | PrumoGo!</title><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/pages/modulos.css"><script defer src="../js/components/layout.js"></script><script type="module" src="../js/pages/modulos.js"></script><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#12334e"><script type="module" src="../js/core/pwa.js"></script></head><body class="app" data-module="inspecoes"><a class="skip" href="#main">Pular para conteúdo</a><aside id="sidebar" class="sidebar" aria-label="Menu principal"></aside><button id="overlay" class="overlay" aria-label="Fechar menu" hidden></button><div class="workspace"><header id="topbar" class="topbar"></header><main id="main" class="main"><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>PrumoBuilder — Inspeções</h1><p class="muted">Planejamento e coleta técnica</p><p class="demo-note">Protótipo local · Utilize somente dados fictícios · Sem validação técnica ou conexão MySQL</p><p id="feedback" role="status"></p><section class="panel"><h2 id="form-title">Novo registro</h2><form id="record-form"><div class="fields" id="fields"></div><div class="actions"><button class="primary">Salvar registro</button><button type="button" id="cancel" class="icon-btn" hidden>Cancelar edição</button></div></form></section><section class="panel"><div class="section-head"><h2>Registros</h2><input id="search" type="search" placeholder="Buscar registros" aria-label="Buscar registros"></div><div id="records"></div></section><section class="panel" id="extra" hidden></section><footer>PrumoGo! · FourByte</footer></main></div><dialog id="detail"><h2 id="detail-title"></h2><p id="detail-body"></p><form method="dialog"><button class="primary">Fechar</button></form></dialog></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Inspeções | PrumoGo!</title>
+
+    <link rel="icon"
+          href="../assets/logos/prumogo.svg">
+
+    <link rel="stylesheet"
+          href="../css/layout.css">
+
+    <link rel="stylesheet"
+          href="../css/pages/inspecoes.css">
+
+    <script defer
+            src="../js/components/layout.js"></script>
+
+    <script type="module"
+            src="../js/pages/inspecoes.js"></script>
+
+</head>
+
+<body class="app" data-page="inspecoes">
+
+    <aside id="sidebar"
+           class="sidebar"
+           aria-label="Menu principal"></aside>
+
+    <button id="overlay"
+            class="overlay"
+            aria-label="Fechar menu"
+            hidden></button>
+
+    <div class="workspace">
+
+        <header id="topbar" class="topbar"></header>
+
+        <main id="main" class="main">
+
+            <section class="inspecoes-hero">
+
+                <div>
+
+                    <small>CENTRAL DE OPERAÇÕES</small>
+
+                    <h1>Inspeções técnicas</h1>
+
+                    <p>
+
+                        Planeje, execute e acompanhe
+                        suas avaliações técnicas.
+
+                    </p>
+
+                </div>
+
+                <button id="nova-inspecao"
+                        class="primary"
+                        hidden>
+
+                    + Nova inspeção
+
+                </button>
+
+            </section>
+
+            <p id="feedback" role="status"></p>
+
+            <section id="painel-inspecoes">
+
+                <div class="inspecoes-metricas">
+
+                    <article>
+
+                        <span>Total</span>
+
+                        <strong id="total-inspecoes">—</strong>
+
+                    </article>
+
+                    <article>
+
+                        <span>Agendadas</span>
+
+                        <strong id="total-agendadas">—</strong>
+
+                    </article>
+
+                    <article>
+
+                        <span>Em andamento</span>
+
+                        <strong id="total-andamento">—</strong>
+
+                    </article>
+
+                    <article>
+
+                        <span>Finalizadas</span>
+
+                        <strong id="total-finalizadas">—</strong>
+
+                    </article>
+
+                </div>
+
+                <div class="inspecoes-toolbar">
+
+                    <h2>Planejamento de inspeções</h2>
+
+                    <input id="busca-inspecao"
+                           type="search"
+                           placeholder="Buscar inspeção..."
+                           aria-label="Buscar inspeção">
+
+                    <select id="modo-exibicao">
+
+                        <option value="quadro">Kanban</option>
+
+                        <option value="lista">Lista</option>
+
+                    </select>
+
+                </div>
+
+                <div id="inspecoes-registros"></div>
+
+            </section>
+
+            <!-- EXECUÇÃO -->
+
+            <section id="execucao"
+                     class="inspecoes-execucao"
+                     hidden>
+
+                <header class="execucao-header">
+
+                    <div>
+
+                        <small id="execucao-status"></small>
+
+                        <h2 id="execucao-titulo"></h2>
+
+                        <p id="execucao-estrutura"></p>
+
+                        <p id="execucao-modelo"></p>
+
+                    </div>
+
+                    <button id="voltar-inspecoes"
+                            class="icon-btn">
+
+                        Voltar às inspeções
+
+                    </button>
+
+                </header>
+
+                <div class="inspecao-progresso">
+
+                    <strong id="progresso-texto"></strong>
+
+                    <div class="progresso-trilha">
+
+                        <span id="progresso-barra"></span>
+
+                    </div>
+
+                </div>
+
+                <div id="acoes-inspecao"
+                     class="inspecoes-acoes"></div>
+
+                <div class="execucao-tabs">
+
+                    <button class="icon-btn"
+                            id="tab-checklist">
+
+                        Checklist
+
+                    </button>
+
+                    <button class="icon-btn"
+                            id="tab-historico">
+
+                        Histórico
+
+                    </button>
+
+                    <a class="icon-btn"
+                       href="normas.html">
+
+                        Consultar normas
+
+                    </a>
+
+                </div>
+
+                <div id="checklist"></div>
+
+                <div id="historico"
+                     hidden></div>
+
+            </section>
+
+            <footer>PrumoGo! · FourByte</footer>
+
+        </main>
+
+    </div>
+
+    <!-- FORMULÁRIO DE PLANEJAMENTO -->
+
+    <dialog id="inspecao-dialog"
+            class="inspecao-dialog">
+
+        <div class="dialog-topo">
+
+            <h2 id="dialog-titulo">Nova inspeção</h2>
+
+            <button id="fechar-inspecao"
+                    class="icon-btn"
+                    type="button">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="inspecao-form">
+
+            <div id="inspecao-campos"
+                 class="inspecoes-campos">
+
+            </div>
+
+            <p id="form-feedback"
+               role="status"></p>
+
+            <div class="inspecoes-acoes">
+
+                <button id="cancelar-inspecao"
+                        class="icon-btn"
+                        type="button">
+
+                    Cancelar
+
+                </button>
+
+                <button id="salvar-inspecao"
+                        class="primary"
+                        type="submit">
+
+                    Salvar inspeção
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <dialog id="detail">
+
+        <h2 id="detail-title"></h2>
+
+        <p id="detail-body"></p>
+
+        <form method="dialog">
+
+            <button class="primary">Fechar</button>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

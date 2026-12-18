@@ -1,0 +1,258 @@
+/* =============================================
+   PRUMOGO! - FOURBYTE
+   Patrimônio técnico
+   ============================================= */
+
+   .patrimonio-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px;
+    color: #fff;
+    background: #12334e;
+    border-radius: 16px;
+    background-image: linear-gradient(
+        100deg,
+        #12334e,
+        #246477
+    );
+}
+
+.patrimonio-hero small {
+    color: #8ce5dc;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.patrimonio-hero h1 {
+    margin: 8px 0;
+    font-size: 32px;
+}
+
+.patrimonio-hero p {
+    color: #d7e8ee;
+    margin-bottom: 0;
+}
+
+.patrimonio-metricas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.patrimonio-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.patrimonio-toolbar h2,
+.patrimonio-toolbar h3 {
+    margin-right: auto;
+    color: #12334e;
+}
+
+.patrimonio-toolbar input {
+    min-height: 40px;
+    padding: 10px 14px;
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.patrimonio-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(280px, 100%), 1fr)
+    );
+    gap: 18px;
+}
+
+.estrutura-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.estrutura-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+    background: #e8f1f5;
+}
+
+.estrutura-simbolo {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    font-size: 28px;
+    color: #12334e;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.estrutura-status {
+    background: #fff;
+    color: #087e77;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.estrutura-card-body {
+    padding: 22px;
+}
+
+.estrutura-card h3 {
+    margin: 8px 0;
+    color: #12334e;
+    font-size: 20px;
+}
+
+.estrutura-card p {
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+.estrutura-dados {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    border-top: 1px solid #e2e8f0;
+    padding: 18px 0;
+}
+
+.estrutura-dados strong {
+    display: block;
+    font-size: 20px;
+    color: #12334e;
+}
+
+.estrutura-dados small {
+    color: #64748b;
+}
+
+.estrutura-acoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.estrutura-acoes .primary {
+    flex: 1;
+}
+
+.prontuario {
+    margin-top: 30px;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.prontuario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.prontuario-header small {
+    color: #087e77;
+    font-weight: 700;
+}
+
+.prontuario-header h2 {
+    color: #12334e;
+    margin: 8px 0;
+}
+
+.prontuario-header p {
+    color: #64748b;
+}
+
+.patrimonio-tabs {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.patrimonio-tabs button.active {
+    color: #fff;
+    background: #087e77;
+    border-color: #087e77;
+}
+
+.patrimonio-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    background: #f4f7fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.patrimonio-item h4 {
+    margin: 0 0 6px;
+    color: #12334e;
+}
+
+.patrimonio-item p {
+    margin: 0;
+    color: #64748b;
+}
+
+.patrimonio-vazio {
+    padding: 30px;
+    color: #64748b;
+    text-align: center;
+}
+
+#editor-campos {
+    margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+
+    .patrimonio-metricas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .patrimonio-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .prontuario {
+        padding: 16px;
+    }
+
+    .patrimonio-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .patrimonio-toolbar input {
+        width: 100%;
+    }
+
+}

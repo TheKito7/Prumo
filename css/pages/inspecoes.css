@@ -1,0 +1,482 @@
+/* =============================================
+   PRUMOGO! - FOURBYTE
+   Central de inspeções
+   ============================================= */
+
+   .inspecoes-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+    background: linear-gradient(120deg, #12334e, #087e77);
+    color: #ffffff;
+    border-radius: 16px;
+}
+
+.inspecoes-hero small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #b5f5ed;
+}
+
+.inspecoes-hero h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.inspecoes-hero p {
+    color: #e0f2f1;
+    margin: 0;
+}
+
+.inspecoes-metricas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.inspecoes-metricas article {
+    background: #fff;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.inspecoes-metricas span {
+    color: #64748b;
+}
+
+.inspecoes-metricas strong {
+    display: block;
+    font-size: 32px;
+    color: #12334e;
+    margin-top: 8px;
+}
+
+.inspecoes-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.inspecoes-toolbar h2 {
+    color: #12334e;
+    margin-right: auto;
+}
+
+.inspecoes-toolbar input {
+    padding: 12px;
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.inspecoes-quadro {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(260px, 1fr);
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+}
+
+.inspecoes-coluna {
+    background: #eaf0f5;
+    border-radius: 12px;
+    padding: 14px;
+    min-height: 250px;
+}
+
+.inspecoes-coluna h3 {
+    color: #12334e;
+    font-size: 14px;
+    margin: 4px 0 16px;
+}
+
+.inspecao-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.inspecao-card h3 {
+    color: #12334e;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.inspecao-card p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.inspecao-card .primary {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.inspecao-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #087e77;
+    background: #e5f7f5;
+    font-weight: 700;
+}
+
+.inspecao-badge.ALTA,
+.inspecao-badge.URGENTE {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.inspecoes-lista {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(290px, 100%), 1fr)
+    );
+    gap: 16px;
+}
+
+.inspecoes-execucao {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 24px;
+}
+
+.execucao-header,
+.dialog-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.execucao-header small {
+    color: #087e77;
+    font-weight: 700;
+}
+
+.execucao-header h2 {
+    color: #12334e;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.execucao-header p {
+    color: #64748b;
+}
+
+.inspecao-progresso {
+    padding: 20px;
+    margin: 20px 0;
+    background: #f4f7fa;
+    border-radius: 12px;
+}
+
+.progresso-trilha {
+    background: #dce5eb;
+    height: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progresso-trilha span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: #10a39a;
+    transition: width 0.2s;
+}
+
+.inspecoes-acoes,
+.execucao-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.execucao-tabs {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 18px;
+}
+
+.execucao-tabs .active {
+    background: #087e77;
+    color: #fff;
+}
+
+.checklist-secao {
+    margin-bottom: 24px;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #10a39a;
+    border-radius: 12px;
+    background: #f4f7fa;
+}
+
+.checklist-secao h3 {
+    color: #12334e;
+}
+
+.checklist-pergunta {
+    background: #fff;
+    border: 1px solid #dce5eb;
+    border-radius: 10px;
+    padding: 18px;
+    margin: 16px 0;
+}
+
+.checklist-pergunta h4 {
+    color: #12334e;
+    margin-top: 0;
+}
+
+.checklist-pergunta p {
+    color: #64748b;
+}
+
+.checklist-pergunta .primary {
+    margin-top: 12px;
+}
+
+.inspecoes-execucao label,
+.inspecao-dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: #12334e;
+    font-weight: 600;
+}
+
+.inspecoes-execucao input:not([type=checkbox]):not([type=radio]),
+.inspecoes-execucao select,
+.inspecoes-execucao textarea,
+.inspecao-dialog input,
+.inspecao-dialog select,
+.inspecao-dialog textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #dce5eb;
+    padding: 12px;
+    border-radius: 8px;
+    color: #12334e;
+    background: #fff;
+    font: inherit;
+}
+
+.checklist-opcao {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.checklist-opcao input {
+    accent-color: #087e77;
+}
+
+.app dialog.inspecao-dialog {
+    width: min(760px, 94vw);
+    max-width: 760px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+}
+
+.inspecoes-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.inspecao-historico {
+    border-left: 3px solid #10a39a;
+    padding: 16px 20px;
+    background: #f4f7fa;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.inspecao-historico small {
+    color: #64748b;
+}
+
+.inspecoes-vazio {
+    padding: 20px;
+    text-align: center;
+    color: #64748b;
+}
+
+#feedback,
+#form-feedback {
+    color: #087e77;
+    font-weight: 600;
+}
+
+#feedback.error,
+#form-feedback.error {
+    color: #b91c1c;
+}
+
+@media(max-width: 800px) {
+
+    .inspecoes-metricas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inspecoes-hero,
+    .execucao-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .inspecoes-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .inspecoes-execucao,
+    .checklist-secao {
+        padding: 16px;
+    }
+
+}
+/* =============================================
+   PRUMOGO! - FOURBYTE
+   Equipe técnica da inspeção
+   ============================================= */
+
+   .equipe-inspecao-dialog {
+
+    width: min(760px, 94vw);
+
+    max-height: 92dvh;
+
+    overflow-y: auto;
+
+}
+
+.equipe-inspecao-lista {
+
+    display: grid;
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+}
+
+.equipe-inspecao-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    background: #f5f8fa;
+
+    border: 1px solid #dce5eb;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+}
+
+.equipe-inspecao-card strong {
+
+    color: #12334e;
+
+    font-size: 16px;
+
+}
+
+.equipe-inspecao-card p {
+
+    font-size: 14px;
+
+    color: #64748b;
+
+    margin: 0;
+
+}
+
+.equipe-inspecao-card small {
+
+    align-self: flex-start;
+
+    padding: 6px 10px;
+
+    background: #e3f3f0;
+
+    color: #087e77;
+
+    font-size: 12px;
+
+    border-radius: 6px;
+
+    font-weight: 600;
+
+}
+
+.equipe-inspecao-form {
+
+    border-top: 1px solid #dce5eb;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+}
+
+.equipe-inspecao-form h3 {
+
+    margin-bottom: 20px;
+
+}
+
+.equipe-inspecao-form > .primary {
+
+    margin-top: 18px;
+
+}
+
+@media (max-width: 650px) {
+
+    .equipe-inspecao-card {
+
+        padding: 14px;
+
+    }
+
+    .equipe-inspecao-form > .primary {
+
+        width: 100%;
+
+    }
+
+}

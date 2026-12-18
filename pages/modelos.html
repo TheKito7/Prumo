@@ -1,1 +1,302 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrumoBuilder — Modelos | PrumoGo!</title><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/pages/modulos.css"><script defer src="../js/components/layout.js"></script><script type="module" src="../js/pages/modulos.js"></script><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#12334e"><script type="module" src="../js/core/pwa.js"></script></head><body class="app" data-module="modelos"><a class="skip" href="#main">Pular para conteúdo</a><aside id="sidebar" class="sidebar" aria-label="Menu principal"></aside><button id="overlay" class="overlay" aria-label="Fechar menu" hidden></button><div class="workspace"><header id="topbar" class="topbar"></header><main id="main" class="main"><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>PrumoBuilder — Modelos</h1><p class="muted">Formulários personalizados (uma pergunta por registro)</p><p class="demo-note">Protótipo local · Utilize somente dados fictícios · Sem validação técnica ou conexão MySQL</p><p id="feedback" role="status"></p><section class="panel"><h2 id="form-title">Novo registro</h2><form id="record-form"><div class="fields" id="fields"></div><div class="actions"><button class="primary">Salvar registro</button><button type="button" id="cancel" class="icon-btn" hidden>Cancelar edição</button></div></form></section><section class="panel"><div class="section-head"><h2>Registros</h2><input id="search" type="search" placeholder="Buscar registros" aria-label="Buscar registros"></div><div id="records"></div></section><section class="panel" id="extra" hidden></section><footer>PrumoGo! · FourByte</footer></main></div><dialog id="detail"><h2 id="detail-title"></h2><p id="detail-body"></p><form method="dialog"><button class="primary">Fechar</button></form></dialog></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>PrumoBuilder | PrumoGo!</title>
+
+    <link rel="icon"
+          href="../assets/logos/prumogo.svg">
+
+    <link rel="stylesheet"
+          href="../css/layout.css">
+
+    <link rel="stylesheet"
+          href="../css/pages/modelos.css">
+
+    <script defer
+            src="../js/components/layout.js"></script>
+
+    <script type="module"
+            src="../js/pages/modelos.js"></script>
+
+    <meta name="theme-color"
+          content="#12334e">
+
+</head>
+
+<body class="app" data-page="modelos">
+
+    <aside id="sidebar"
+           class="sidebar"
+           aria-label="Menu principal">
+
+    </aside>
+
+    <button id="overlay"
+            class="overlay"
+            aria-label="Fechar menu"
+            hidden>
+
+    </button>
+
+    <div class="workspace">
+
+        <header id="topbar"
+                class="topbar">
+
+        </header>
+
+        <main id="main" class="main">
+
+            <!-- APRESENTAÇÃO -->
+
+            <section class="builder-hero">
+
+                <div>
+
+                    <small>
+                        FORMULÁRIOS INTELIGENTES
+                    </small>
+
+                    <h1>PrumoBuilder</h1>
+
+                    <p>
+
+                        Crie modelos de inspeção
+                        personalizados para suas atividades.
+
+                    </p>
+
+                </div>
+
+                <button class="primary"
+                        id="novo-modelo"
+                        type="button"
+                        hidden>
+
+                    + Novo modelo
+
+                </button>
+
+            </section>
+
+            <!-- MENSAGENS -->
+
+            <p id="feedback"
+               role="status">
+
+            </p>
+
+            <!-- BIBLIOTECA DE MODELOS -->
+
+            <section id="biblioteca">
+
+                <div class="builder-indicadores">
+
+                    <article class="builder-metrica">
+
+                        <span>Total de modelos</span>
+
+                        <strong id="total-modelos">
+                            —
+                        </strong>
+
+                    </article>
+
+                    <article class="builder-metrica">
+
+                        <span>Última versão publicada</span>
+
+                        <strong id="modelos-publicados">
+                            —
+                        </strong>
+
+                    </article>
+
+                    <article class="builder-metrica">
+
+                        <span>Rascunhos atuais</span>
+
+                        <strong id="modelos-rascunhos">
+                            —
+                        </strong>
+
+                    </article>
+
+                </div>
+
+                <!-- PESQUISA -->
+
+                <div class="builder-toolbar">
+
+                    <h2>Biblioteca de modelos</h2>
+
+                    <input id="busca-modelo"
+                           type="search"
+                           placeholder="Buscar modelo..."
+                           aria-label="Buscar modelo">
+
+                </div>
+
+                <!-- LISTAGEM -->
+
+                <section id="modelos"
+                         class="builder-grid">
+
+                </section>
+
+            </section>
+
+            <!-- EDITOR DE FORMULÁRIOS -->
+
+            <section id="editor"
+                     class="builder-editor"
+                     hidden>
+
+                <header class="editor-topo">
+
+                    <div>
+
+                        <small id="editor-status">
+                            NOVO MODELO
+                        </small>
+
+                        <h2 id="editor-titulo">
+
+                            Novo modelo de inspeção
+
+                        </h2>
+
+                    </div>
+
+                    <button id="voltar"
+                            type="button"
+                            class="icon-btn">
+
+                        Voltar à biblioteca
+
+                    </button>
+
+                </header>
+
+                <!-- HISTÓRICO E PUBLICAÇÃO -->
+
+                <div class="editor-acoes">
+
+                    <label id="historico-label"
+                           hidden>
+
+                        Versão do formulário
+
+                        <select id="historico-versoes">
+
+                        </select>
+
+                    </label>
+
+                    <button id="publicar"
+                            type="button"
+                            class="primary"
+                            hidden>
+
+                        Publicar versão salva
+
+                    </button>
+
+                </div>
+
+                <!-- FORMULÁRIO PRINCIPAL -->
+
+                <form id="modelo-form">
+
+                    <!-- IDENTIFICAÇÃO -->
+
+                    <div id="editor-identificacao"
+                         class="builder-campos">
+
+                    </div>
+
+                    <!-- SEÇÕES E PERGUNTAS -->
+
+                    <section class="builder-secoes-header">
+
+                        <h2>Seções e perguntas</h2>
+
+                        <button id="nova-secao"
+                                class="icon-btn"
+                                type="button">
+
+                            + Adicionar seção
+
+                        </button>
+
+                    </section>
+
+                    <div id="secoes">
+
+                    </div>
+
+                    <!-- MENSAGENS DO EDITOR -->
+
+                    <p id="editor-feedback"
+                       role="status">
+
+                    </p>
+
+                    <!-- SALVAR -->
+
+                    <div class="editor-rodape">
+
+                        <button id="salvar-modelo"
+                                class="primary"
+                                type="submit">
+
+                            Salvar rascunho
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <footer>
+
+                PrumoGo! · Uma solução FourByte
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- DIÁLOGO COMPARTILHADO -->
+
+    <dialog id="detail">
+
+        <h2 id="detail-title"></h2>
+
+        <p id="detail-body"></p>
+
+        <form method="dialog">
+
+            <button class="primary">
+
+                Fechar
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+</body>
+
+</html>

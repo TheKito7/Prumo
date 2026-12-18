@@ -7,19 +7,18 @@
 .auth-page {
     margin: 0;
     min-height: 100vh;
-    font-family: inherit;
+    font-family: var(--font-family, Inter, Arial, sans-serif);
     background: #F4F7FA;
-    color: #12334E;
+    color: #172B3D;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
 }
 
-.auth-page *,
-.auth-page *::before,
-.auth-page *::after {
-    box-sizing: border-box;
-}
-
-.auth-page [hidden] {
-    display: none !important;
+.auth-page input,
+.auth-page select,
+.auth-page textarea,
+.auth-page button {
+    font-family: inherit;
 }
 
 /* =============================================
@@ -584,4 +583,24 @@
         padding: 16px;
     }
 
+}
+.auth-page .cadastro-brand {
+    display: inline-flex;
+    align-items: center;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #FFFFFF;
+    text-decoration: none;
+    margin-bottom: 18px;
+}
+
+.cadastro-brand img {
+    width: 48px;
+    height: 48px;
+    margin-right: 12px;
+}
+
+.cadastro-brand span {
+    color: #30CDBA;
 }
