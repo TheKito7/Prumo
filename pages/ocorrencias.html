@@ -1,1 +1,280 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrumoTimeline — Ocorrências | PrumoGo!</title><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/pages/modulos.css"><script defer src="../js/components/layout.js"></script><script type="module" src="../js/pages/modulos.js"></script><link rel="manifest" href="../manifest.json"><meta name="theme-color" content="#12334e"><script type="module" src="../js/core/pwa.js"></script></head><body class="app" data-module="ocorrencias"><a class="skip" href="#main">Pular para conteúdo</a><aside id="sidebar" class="sidebar" aria-label="Menu principal"></aside><button id="overlay" class="overlay" aria-label="Fechar menu" hidden></button><div class="workspace"><header id="topbar" class="topbar"></header><main id="main" class="main"><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>PrumoTimeline — Ocorrências</h1><p class="muted">Prontuário técnico e evolução histórica</p><p class="demo-note">Protótipo local · Utilize somente dados fictícios · Sem validação técnica ou conexão MySQL</p><p id="feedback" role="status"></p><section class="panel"><h2 id="form-title">Novo registro</h2><form id="record-form"><div class="fields" id="fields"></div><div class="actions"><button class="primary">Salvar registro</button><button type="button" id="cancel" class="icon-btn" hidden>Cancelar edição</button></div></form></section><section class="panel"><div class="section-head"><h2>Registros</h2><input id="search" type="search" placeholder="Buscar registros" aria-label="Buscar registros"></div><div id="records"></div></section><section class="panel" id="extra" hidden></section><footer>PrumoGo! · FourByte</footer></main></div><dialog id="detail"><h2 id="detail-title"></h2><p id="detail-body"></p><form method="dialog"><button class="primary">Fechar</button></form></dialog></body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#12334E">
+
+    <title>Ocorrências | PrumoGo!</title>
+
+    <link rel="manifest" href="../manifest.json">
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/pages/ocorrencias.css">
+
+    <script defer src="../js/components/layout.js"></script>
+
+    <script type="module"
+            src="../js/pages/ocorrencias.js"></script>
+</head>
+
+<body data-page="ocorrencias">
+
+    <div class="app-layout">
+
+        <aside id="sidebar" class="sidebar"></aside>
+
+        <div class="app-main">
+
+            <header id="cabecalho" class="topbar"></header>
+
+            <main class="main-content ocorrencias-page">
+
+                <!-- CABEÇALHO -->
+
+                <section class="ocr-hero">
+
+                    <div>
+                        <span class="ocr-eyebrow">
+                            PRUMOGO! · PRONTUÁRIO DIGITAL
+                        </span>
+
+                        <h1>Central de ocorrências</h1>
+
+                        <p>
+                            Identifique, classifique e acompanhe
+                            a evolução das ocorrências técnicas.
+                        </p>
+                    </div>
+
+                    <button type="button"
+                            id="nova-ocorrencia"
+                            class="ocr-btn ocr-btn-primary"
+                            hidden>
+                        + Nova ocorrência
+                    </button>
+
+                </section>
+
+                <div id="ocr-feedback"
+                     role="status"
+                     class="ocr-feedback"
+                     hidden></div>
+
+                <!-- INDICADORES -->
+
+                <section class="ocr-metricas">
+
+                    <article class="ocr-metrica">
+                        <span>Total de ocorrências</span>
+                        <strong id="ocr-total">—</strong>
+                        <small>Registros identificados</small>
+                    </article>
+
+                    <article class="ocr-metrica">
+                        <span>Em aberto</span>
+                        <strong id="ocr-abertas">—</strong>
+                        <small>Ocorrências não encerradas</small>
+                    </article>
+
+                    <article class="ocr-metrica ocr-metrica-critica">
+                        <span>Prioridade crítica</span>
+                        <strong id="ocr-criticas">—</strong>
+                        <small>Demandam avaliação imediata</small>
+                    </article>
+
+                    <article class="ocr-metrica ocr-metrica-sucesso">
+                        <span>Encerradas</span>
+                        <strong id="ocr-encerradas">—</strong>
+                        <small>Ocorrências concluídas</small>
+                    </article>
+
+                </section>
+
+                <!-- LISTAGEM -->
+
+                <section class="ocr-painel">
+
+                    <div class="ocr-painel-header">
+
+                        <div>
+                            <h2>Ocorrências registradas</h2>
+                            <p id="ocr-quantidade">
+                                Carregando registros...
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                id="ocr-atualizar"
+                                class="ocr-btn">
+                            Atualizar
+                        </button>
+
+                    </div>
+
+                    <div class="ocr-filtros">
+
+                        <input id="ocr-busca"
+                               type="search"
+                               placeholder="Buscar código, título ou estrutura">
+
+                        <select id="ocr-filtro-status">
+                            <option value="">Todos os status</option>
+                        </select>
+
+                        <select id="ocr-filtro-prioridade">
+                            <option value="">Todas as prioridades</option>
+                        </select>
+
+                        <select id="ocr-filtro-especialidade">
+                            <option value="">Todas as especialidades</option>
+                        </select>
+
+                    </div>
+
+                    <div id="ocr-lista"
+                         class="ocr-lista"></div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CADASTRO E EDIÇÃO -->
+
+    <dialog id="ocr-form-dialog" class="ocr-dialog">
+
+        <div class="ocr-dialog-header">
+
+            <div>
+                <span class="ocr-eyebrow">REGISTRO TÉCNICO</span>
+                <h2 id="ocr-form-titulo">Nova ocorrência</h2>
+            </div>
+
+            <button type="button"
+                    class="ocr-btn"
+                    data-fechar="ocr-form-dialog">
+                Fechar
+            </button>
+
+        </div>
+
+        <form id="ocr-form">
+
+            <div id="ocr-form-campos"
+                 class="ocr-form-grid"></div>
+
+            <div id="ocr-form-feedback"
+                 class="ocr-feedback"
+                 role="status"
+                 hidden></div>
+
+            <div class="ocr-dialog-footer">
+
+                <button type="button"
+                        class="ocr-btn"
+                        data-fechar="ocr-form-dialog">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="ocr-btn ocr-btn-primary">
+                    Salvar ocorrência
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE DETALHES -->
+
+    <dialog id="ocr-detalhes-dialog"
+            class="ocr-dialog ocr-dialog-wide">
+
+        <div class="ocr-dialog-header">
+
+            <div>
+                <span id="ocr-detalhes-codigo"
+                      class="ocr-eyebrow"></span>
+
+                <h2 id="ocr-detalhes-titulo">
+                    Detalhes da ocorrência
+                </h2>
+            </div>
+
+            <button type="button"
+                    class="ocr-btn"
+                    data-fechar="ocr-detalhes-dialog">
+                Fechar
+            </button>
+
+        </div>
+
+        <div id="ocr-detalhes-acoes"
+             class="ocr-acoes"></div>
+
+        <div id="ocr-detalhes-conteudo"></div>
+
+    </dialog>
+
+    <!-- MODAL DE AÇÕES -->
+
+    <dialog id="ocr-acao-dialog" class="ocr-dialog">
+
+        <div class="ocr-dialog-header">
+
+            <h2 id="ocr-acao-titulo"></h2>
+
+            <button type="button"
+                    class="ocr-btn"
+                    data-fechar="ocr-acao-dialog">
+                Fechar
+            </button>
+
+        </div>
+
+        <form id="ocr-acao-form">
+
+            <div id="ocr-acao-campos"
+                 class="ocr-form-grid"></div>
+
+            <div id="ocr-acao-feedback"
+                 class="ocr-feedback"
+                 role="status"
+                 hidden></div>
+
+            <div class="ocr-dialog-footer">
+
+                <button type="button"
+                        class="ocr-btn"
+                        data-fechar="ocr-acao-dialog">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="ocr-btn ocr-btn-primary">
+                    Confirmar
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+</body>
+</html>

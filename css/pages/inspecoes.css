@@ -480,3 +480,134 @@
     }
 
 }
+/* =========================================
+   PRUMOGO - EVIDÊNCIAS DA INSPEÇÃO
+   ========================================= */
+
+   .pg-evidencias {
+
+    margin-top: 20px;
+    padding: 20px;
+
+    background: #f3f7f9;
+
+    border: 1px solid #dde6eb;
+    border-left: 4px solid #339b93;
+    border-radius: 10px;
+
+}
+
+.pg-evidencias h4 {
+
+    margin: 0 0 12px;
+
+    color: #18354c;
+    font-size: 15px;
+
+}
+
+.pg-evidencias p {
+
+    margin: 8px 0;
+
+    color: #64748b;
+    font-size: 13px;
+
+}
+
+.pg-evidencias-controles {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 15px;
+
+}
+
+.pg-evidencias input[type="file"] {
+
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+
+    background: white;
+
+    border: 1px solid #dbe3e8;
+    border-radius: 8px;
+
+    font: inherit;
+
+}
+
+.pg-evidencias-lista {
+
+    display: grid;
+    gap: 10px;
+
+    margin-top: 15px;
+
+}
+
+.pg-evidencias-item {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 15px;
+
+    background: white;
+
+    border: 1px solid #dbe3e8;
+    border-radius: 8px;
+
+}
+
+.pg-evidencias-item strong {
+
+    overflow-wrap: anywhere;
+
+    color: #18354c;
+    font-size: 14px;
+
+}
+
+.pg-evidencias.evidencia-pendente {
+
+    border-left-color: #d97706;
+
+}
+
+.pg-evidencias [hidden] {
+
+    display: none !important;
+
+}
+
+@media (max-width: 600px) {
+
+    .pg-evidencias {
+
+        padding: 12px;
+
+    }
+
+    .pg-evidencias-controles {
+
+        align-items: stretch;
+        flex-direction: column;
+
+    }
+
+    .pg-evidencias-controles button {
+
+        width: 100%;
+
+    }
+
+}

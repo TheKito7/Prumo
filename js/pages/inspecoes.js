@@ -17,6 +17,11 @@ import {
 } from '../services/inspecoes-api.js';
 
 import {
+
+    criarPainelEvidencias
+
+} from '../components/inspecoes-evidencias.js';
+import {
     abrirEquipeInspecao
 } from './equipe-inspecao.js';
 
@@ -233,7 +238,40 @@ function renderizar() {
     const container = $('#inspecoes-registros');
 
     container.replaceChildren();
+// =============================================
+// CENTRAL DE OCORRÊNCIAS
+// =============================================
 
+container.append(
+    botao('Ocorrências da inspeção', () => {
+
+        const parametros = new URLSearchParams({
+            idInspecao: atual.idInspecao
+        });
+
+        window.location.href =
+            `ocorrencias.html?${parametros}`;
+
+    })
+);
+
+if (atual.status === 'EM_ANDAMENTO') {
+
+    container.append(
+        botao('+ Registrar ocorrência', () => {
+
+            const parametros = new URLSearchParams({
+                idInspecao: atual.idInspecao,
+                acao: 'nova'
+            });
+
+            window.location.href =
+                `ocorrencias.html?${parametros}`;
+
+        })
+    );
+
+}
     const busca = $('#busca-inspecao').value.toLowerCase();
 
     const registros = inspecoes.filter(i =>
@@ -1001,6 +1039,13 @@ function renderizarChecklist() {
 // COMPONENTES DE RESPOSTA
 // =========================================
 
+async function executarEvidencia(acao) {
+    if (ocupado) throw new Error('Aguarde a operação atual.');
+    ocupado = true;
+    try { return await acao(); }
+    finally { ocupado = false; }
+}
+
 function criarResposta(p) {
 
     const bloco = el('article', null, 'checklist-pergunta');
@@ -1016,6 +1061,23 @@ function criarResposta(p) {
         el('p', p.textoAjuda || '')
 
     );
+
+    async function sincronizarPergunta() {
+        atual = await obterInspecao(ambiente, atual.idInspecao);
+        atualizarProgresso();
+        const pergunta = atual.secoes.flatMap(s => s.perguntas)
+            .find(q => q.idPergunta === p.idPergunta);
+        bloco.querySelector('small').textContent = pergunta?.respondida
+            ? 'Respondida' : 'Pendente';
+        return pergunta;
+    }
+
+    const painel = () => criarPainelEvidencias(p.idPergunta, {
+        ambiente,
+        obterAtual: () => atual,
+        aoAtualizar: sincronizarPergunta,
+        executar: executarEvidencia
+    });
 
     const r = p.resposta || {};
 
@@ -1227,11 +1289,7 @@ function criarResposta(p) {
 
         case 'ARQUIVO':
 
-            bloco.append(
-
-                el('p', 'Evidência pendente. Upload será integrado no módulo de anexos.')
-
-            );
+            bloco.append(painel());
 
             return bloco;
 
@@ -1389,21 +1447,8 @@ function criarResposta(p) {
 
                 );
 
-                const atualizado = await obterInspecao(
-
-                    ambiente,
-
-                    atual.idInspecao
-
-                );
-
-                atual = atualizado;
-
-                atualizarProgresso();
-
+                await sincronizarPergunta();
                 mensagem.textContent = 'Resposta salva.';
-
-                bloco.querySelector('small').textContent = 'Registrada';
 
             } catch (erro) {
 
@@ -1421,7 +1466,7 @@ function criarResposta(p) {
 
     }
 
-    bloco.append(form);
+    bloco.append(form, painel());
 
     return bloco;
 
