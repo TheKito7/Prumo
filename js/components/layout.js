@@ -23,7 +23,6 @@ window.prumogoReady = (async () => {
         session.logout();
 
         return null;
-
     }
 
     document.body.style.visibility = 'hidden';
@@ -43,6 +42,25 @@ window.prumogoReady = (async () => {
     const paginaAtual = location.pathname
         .split('/')
         .pop();
+
+    // =========================================
+    // MÓDULOS FORA DO ESCOPO ATUAL
+    // =========================================
+
+    const rotasDesativadas = [
+
+        'vision.html',
+
+        'ia.html'
+
+    ];
+
+    if (rotasDesativadas.includes(paginaAtual)) {
+
+        location.replace('dashboard.html');
+
+        return null;
+    }
 
     try {
 
@@ -263,20 +281,6 @@ window.prumogoReady = (async () => {
 
                     {
 
-                        nome: 'PrumoVision',
-
-                        rota: 'vision.html',
-
-                        icone: '◎',
-
-                        visivel: permite(
-                            'ocorrencia.visualizar'
-                        )
-
-                    },
-
-                    {
-
                         nome: 'PrumoConnect',
 
                         rota: 'connect.html',
@@ -286,24 +290,6 @@ window.prumogoReady = (async () => {
                         visivel: permite(
                             'ocorrencia.visualizar'
                         )
-
-                    },
-
-                    {
-
-                        nome: 'PrumoAI',
-
-                        rota: 'ia.html',
-
-                        icone: '✧',
-
-                        visivel: permiteAlguma([
-
-                            'ia.visualizar',
-
-                            'ia.utilizar'
-
-                        ])
 
                     },
 
