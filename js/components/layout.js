@@ -22,7 +22,6 @@ window.prumogoReady = (async () => {
         session.logout();
 
         return null;
-
     }
 
     document.body.style.visibility = 'hidden';
@@ -42,7 +41,7 @@ window.prumogoReady = (async () => {
         .pop();
 
     // =========================================
-    // MÓDULOS FORA DO ESCOPO
+    // MÓDULOS FORA DO ESCOPO ATUAL
     // =========================================
 
     const rotasDesativadas = [
@@ -58,7 +57,6 @@ window.prumogoReady = (async () => {
         location.replace('dashboard.html');
 
         return null;
-
     }
 
     try {
