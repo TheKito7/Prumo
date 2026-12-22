@@ -1,4 +1,3 @@
-
 // =============================================
 // PRUMOGO! - FOURBYTE
 // Layout dinâmico por ambiente e permissões
@@ -28,21 +27,39 @@ window.prumogoReady = (async () => {
 
     document.body.style.visibility = 'hidden';
 
-    const sidebar =
-        document.querySelector('#sidebar');
+    const sidebar = document.querySelector('#sidebar');
 
-    const topbar =
-        document.querySelector('#topbar');
+    const topbar = document.querySelector('#topbar');
 
-    const overlay =
-        document.querySelector('#overlay');
+    const overlay = document.querySelector('#overlay');
 
-    const main =
-        document.querySelector('#main');
+    const main = document.querySelector('#main');
 
     const paginaAtual = location.pathname
+
         .split('/')
+
         .pop();
+
+    // =========================================
+    // MÓDULOS FORA DO ESCOPO
+    // =========================================
+
+    const rotasDesativadas = [
+
+        'vision.html',
+
+        'ia.html'
+
+    ];
+
+    if (rotasDesativadas.includes(paginaAtual)) {
+
+        location.replace('dashboard.html');
+
+        return null;
+
+    }
 
     try {
 
@@ -50,8 +67,7 @@ window.prumogoReady = (async () => {
         // INICIALIZAR SESSÃO
         // =====================================
 
-        const dados =
-            await session.inicializarSessao();
+        const dados = await session.inicializarSessao();
 
         const usuario = dados.usuario;
 
@@ -63,11 +79,9 @@ window.prumogoReady = (async () => {
 
         const autonomo = session.isAutonomo();
 
-        const permite =
-            session.possuiPermissao;
+        const permite = session.possuiPermissao;
 
-        const permiteAlguma =
-            session.possuiAlgumaPermissao;
+        const permiteAlguma = session.possuiAlgumaPermissao;
 
         // =====================================
         // CONFIGURAÇÃO DO MENU
@@ -75,9 +89,7 @@ window.prumogoReady = (async () => {
 
         const grupos = [
 
-            // =================================
             // GERAL
-            // =================================
 
             {
 
@@ -149,9 +161,7 @@ window.prumogoReady = (async () => {
 
             },
 
-            // =================================
             // OPERAÇÕES
-            // =================================
 
             {
 
@@ -251,29 +261,13 @@ window.prumogoReady = (async () => {
 
             },
 
-            // =================================
             // FERRAMENTAS
-            // =================================
 
             {
 
                 titulo: 'FERRAMENTAS',
 
                 itens: [
-
-                    {
-
-                        nome: 'PrumoVision',
-
-                        rota: 'vision.html',
-
-                        icone: '◎',
-
-                        visivel: permite(
-                            'ocorrencia.visualizar'
-                        )
-
-                    },
 
                     {
 
@@ -286,24 +280,6 @@ window.prumogoReady = (async () => {
                         visivel: permite(
                             'ocorrencia.visualizar'
                         )
-
-                    },
-
-                    {
-
-                        nome: 'PrumoAI',
-
-                        rota: 'ia.html',
-
-                        icone: '✧',
-
-                        visivel: permiteAlguma([
-
-                            'ia.visualizar',
-
-                            'ia.utilizar'
-
-                        ])
 
                     },
 
@@ -329,9 +305,7 @@ window.prumogoReady = (async () => {
 
             },
 
-            // =================================
             // ADMINISTRAÇÃO
-            // =================================
 
             {
 
@@ -358,10 +332,6 @@ window.prumogoReady = (async () => {
                         rota: 'equipe.html',
 
                         icone: '♧',
-
-                        // Disponível em ambientes
-                        // autônomos e empresariais.
-                        // A permissão determina o acesso.
 
                         visivel: permite(
                             'usuario.visualizar'
@@ -420,14 +390,15 @@ window.prumogoReady = (async () => {
         // IDENTIFICAÇÃO DO AMBIENTE
         // =====================================
 
-        const ambienteCard =
-            document.createElement('div');
+        const ambienteCard = document.createElement(
+            'div'
+        );
 
-        ambienteCard.className =
-            'sidebar-environment';
+        ambienteCard.className = 'sidebar-environment';
 
-        const tipoLabel =
-            document.createElement('small');
+        const tipoLabel = document.createElement(
+            'small'
+        );
 
         tipoLabel.textContent = empresa
 
@@ -439,8 +410,9 @@ window.prumogoReady = (async () => {
 
                 : 'SEM AMBIENTE';
 
-        const ambienteNome =
-            document.createElement('strong');
+        const ambienteNome = document.createElement(
+            'strong'
+        );
 
         ambienteNome.textContent =
 
@@ -448,8 +420,9 @@ window.prumogoReady = (async () => {
 
             'Nenhum ambiente vinculado';
 
-        const perfilLabel =
-            document.createElement('small');
+        const perfilLabel = document.createElement(
+            'small'
+        );
 
         perfilLabel.textContent =
 
@@ -474,21 +447,45 @@ window.prumogoReady = (async () => {
         sidebar.append(ambienteCard);
 
         // =====================================
-        // CRIAR GRUPOS E ITENS AUTORIZADOS
+        // CRIAR GRUPOS AUTORIZADOS
         // =====================================
 
         for (const grupo of grupos) {
 
-            const itens = grupo.itens.filter(
+            
+            const itens = grupo.itens.filter(item =>
 
-                item => item.visivel
-
+                item.visivel &&
+            
+                ![
+            
+                    'intervencoes.html',
+            
+                    'relatorios.html'
+            
+                ].includes(item.rota) &&
+            
+                !(
+            
+                    permite('estrutura.visualizar') &&
+            
+                    [
+            
+                        'inspecoes.html',
+            
+                        'ocorrencias.html'
+            
+                    ].includes(item.rota)
+            
+                )
+            
             );
 
-            if (!itens.length) continue;
+            if (!itens.length) {
+                continue;
+            }
 
-            const titulo =
-                document.createElement('p');
+            const titulo = document.createElement('p');
 
             titulo.className = 'nav-label';
 
@@ -498,14 +495,33 @@ window.prumogoReady = (async () => {
 
             for (const item of itens) {
 
-                const link =
-                    document.createElement('button');
+                const link = document.createElement(
+                    'button'
+                );
 
                 link.type = 'button';
 
                 link.className = 'nav-item';
 
-                if (paginaAtual === item.rota) {
+                const paginaVinculada =
+
+                    item.rota === 'estruturas.html' &&
+
+                    [
+
+                        'inspecoes.html',
+
+                        'ocorrencias.html'
+
+                    ].includes(paginaAtual);
+
+                if (
+
+                    paginaAtual === item.rota ||
+
+                    paginaVinculada
+
+                ) {
 
                     link.classList.add('active');
 
@@ -519,8 +535,9 @@ window.prumogoReady = (async () => {
 
                 }
 
-                const icone =
-                    document.createElement('span');
+                const icone = document.createElement(
+                    'span'
+                );
 
                 icone.className = 'nav-icon';
 
@@ -570,6 +587,34 @@ window.prumogoReady = (async () => {
 
         );
 
+        // Intervenções agora ficam no prontuário.
+
+        if (
+
+            [
+        
+                'intervencoes.html',
+        
+                'relatorios.html'
+        
+            ].includes(paginaAtual)
+        
+        ) {
+        
+            location.replace(
+        
+                permite('estrutura.visualizar')
+        
+                    ? 'estruturas.html'
+        
+                    : 'dashboard.html'
+        
+            );
+        
+            return null;
+        
+        }
+
         if (rotaAtual && !rotaAtual.visivel) {
 
             location.replace('dashboard.html');
@@ -579,7 +624,7 @@ window.prumogoReady = (async () => {
         }
 
         // =====================================
-        // CONSTRUIR CABEÇALHO
+        // CONSTRUIR TOPBAR
         // =====================================
 
         topbar.innerHTML = `
@@ -668,22 +713,30 @@ window.prumogoReady = (async () => {
         `;
 
         document.querySelector('#profile-name')
+
             .textContent = usuario.nome;
 
         document.querySelector('#profile-role')
+
             .textContent = perfilLabel.textContent;
 
         // =====================================
-        // CARREGAR AMBIENTES NO SELETOR
+        // SELETOR DE AMBIENTES
         // =====================================
 
-        const seletor =
-            document.querySelector('#environment');
+        const seletor = document.querySelector(
+
+            '#environment'
+
+        );
 
         if (!ambientes.length) {
 
-            const option =
-                document.createElement('option');
+            const option = document.createElement(
+
+                'option'
+
+            );
 
             option.textContent =
 
@@ -697,8 +750,11 @@ window.prumogoReady = (async () => {
 
         for (const item of ambientes) {
 
-            const option =
-                document.createElement('option');
+            const option = document.createElement(
+
+                'option'
+
+            );
 
             option.value = item.idAmbiente;
 
@@ -715,7 +771,7 @@ window.prumogoReady = (async () => {
         }
 
         // =====================================
-        // ALTERAR AMBIENTE ATIVO
+        // ALTERAR AMBIENTE
         // =====================================
 
         seletor.addEventListener('change', () => {
@@ -764,8 +820,11 @@ window.prumogoReady = (async () => {
         // NOTIFICAÇÕES
         // =====================================
 
-        const notificacoes =
-            document.querySelector('#notifications');
+        const notificacoes = document.querySelector(
+
+            '#notifications'
+
+        );
 
         notificacoes.hidden = !permite(
 
@@ -789,8 +848,7 @@ window.prumogoReady = (async () => {
         // MENU RESPONSIVO
         // =====================================
 
-        const menu =
-            document.querySelector('#menu');
+        const menu = document.querySelector('#menu');
 
         function abrirMenu(abrir) {
 
@@ -862,8 +920,11 @@ window.prumogoReady = (async () => {
 
         function atualizarConexao() {
 
-            const elemento =
-                document.querySelector('#connection');
+            const elemento = document.querySelector(
+
+                '#connection'
+
+            );
 
             elemento.textContent =
 
@@ -902,23 +963,38 @@ window.prumogoReady = (async () => {
         atualizarConexao();
 
         // =====================================
-        // MODAL DE FUNCIONALIDADES PENDENTES
+        // MODAL DE INFORMAÇÕES
         // =====================================
 
         function mostrarAviso(titulo, mensagem) {
 
-            const modal =
-                document.querySelector('#detail');
+            const modal = document.querySelector(
 
-            const tituloModal =
-                document.querySelector('#detail-title');
+                '#detail'
 
-            const corpoModal =
-                document.querySelector('#detail-body');
+            );
 
-            if (!modal ||
+            const tituloModal = document.querySelector(
+
+                '#detail-title'
+
+            );
+
+            const corpoModal = document.querySelector(
+
+                '#detail-body'
+
+            );
+
+            if (
+
+                !modal ||
+
                 !tituloModal ||
-                !corpoModal) {
+
+                !corpoModal
+
+            ) {
 
                 window.alert(mensagem);
 
@@ -946,7 +1022,9 @@ window.prumogoReady = (async () => {
 
             );
 
-            if (!botao) return;
+            if (!botao) {
+                return;
+            }
 
             mostrarAviso(
 
@@ -959,7 +1037,7 @@ window.prumogoReady = (async () => {
         });
 
         // =====================================
-        // MONITORAR EXPIRAÇÃO DA SESSÃO
+        // EXPIRAÇÃO DA SESSÃO
         // =====================================
 
         const sessao = api.obterSessao();
@@ -987,7 +1065,7 @@ window.prumogoReady = (async () => {
         );
 
         // =====================================
-        // VERIFICAR RETORNO PELO NAVEGADOR
+        // RETORNO PELO NAVEGADOR
         // =====================================
 
         window.addEventListener('pageshow', e => {
@@ -1037,29 +1115,36 @@ window.prumogoReady = (async () => {
         }
 
         // =====================================
-        // FALHA DE CONEXÃO OU CARREGAMENTO
+        // FALHA DE CARREGAMENTO
         // =====================================
 
         if (main) {
 
             main.replaceChildren();
 
-            const titulo =
-                document.createElement('h1');
+            const titulo = document.createElement(
+
+                'h1'
+
+            );
 
             titulo.textContent =
 
                 'Não foi possível carregar o ambiente';
 
-            const mensagem =
-                document.createElement('p');
+            const mensagem = document.createElement(
+
+                'p'
+
+            );
 
             mensagem.textContent = erro.message;
 
-            const tentar =
-                document.createElement('button');
+            const tentar = document.createElement(
 
-            tentar.type = 'button';
+                'button'
+
+            );
 
             tentar.className = 'primary';
 
@@ -1071,10 +1156,11 @@ window.prumogoReady = (async () => {
 
             });
 
-            const sair =
-                document.createElement('button');
+            const sair = document.createElement(
 
-            sair.type = 'button';
+                'button'
+
+            );
 
             sair.className = 'icon-btn';
 

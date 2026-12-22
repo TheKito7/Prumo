@@ -1,39 +1,36 @@
 /* =============================================
    PRUMOGO! - FOURBYTE
-   Patrimônio técnico
+   Patrimônio e prontuário técnico
    ============================================= */
 
-   .patrimonio-hero {
+/* CABEÇALHO */
+
+.patrimonio-hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     padding: 32px;
     color: #fff;
-    background: #12334e;
     border-radius: 16px;
-    background-image: linear-gradient(
-        100deg,
+    background: linear-gradient(
+        110deg,
         #12334e,
         #246477
     );
 }
 
-.patrimonio-hero small {
-    color: #8ce5dc;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
 .patrimonio-hero h1 {
-    margin: 8px 0;
+    margin: 0 0 8px;
     font-size: 32px;
 }
 
 .patrimonio-hero p {
     color: #d7e8ee;
-    margin-bottom: 0;
+    margin: 0;
 }
+
+/* INDICADORES */
 
 .patrimonio-metricas {
     display: grid;
@@ -41,6 +38,27 @@
     gap: 16px;
     margin: 24px 0;
 }
+
+.patrimonio-metricas .metrica {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.patrimonio-metricas .metrica span {
+    color: #64748b;
+    display: block;
+}
+
+.patrimonio-metricas .metrica strong {
+    color: #12334e;
+    font-size: 28px;
+    display: block;
+    margin-top: 8px;
+}
+
+/* FERRAMENTAS */
 
 .patrimonio-toolbar {
     display: flex;
@@ -52,8 +70,9 @@
 
 .patrimonio-toolbar h2,
 .patrimonio-toolbar h3 {
-    margin-right: auto;
+    margin: 0 auto 0 0;
     color: #12334e;
+    font-size: 20px;
 }
 
 .patrimonio-toolbar input {
@@ -64,16 +83,20 @@
     font: inherit;
 }
 
+/* BIBLIOTECA DE ESTRUTURAS */
+
 .patrimonio-grid {
     display: grid;
     grid-template-columns: repeat(
-        auto-fit,
-        minmax(min(280px, 100%), 1fr)
+        auto-fill,
+        minmax(min(300px, 100%), 1fr)
     );
     gap: 18px;
 }
 
 .estrutura-card {
+    display: flex;
+    flex-direction: column;
     background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
@@ -84,23 +107,26 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 24px;
+    padding: 22px;
     background: #e8f1f5;
 }
 
 .estrutura-simbolo {
     display: grid;
     place-items: center;
-    width: 58px;
-    height: 58px;
+    width: 54px;
+    height: 54px;
     font-size: 28px;
     color: #12334e;
     background: #fff;
     border-radius: 12px;
 }
 
+/* STATUS */
+
 .estrutura-status {
-    background: #fff;
+    display: inline-block;
+    background: #e6f4f1;
     color: #087e77;
     padding: 6px 10px;
     font-size: 11px;
@@ -108,19 +134,41 @@
     border-radius: 8px;
 }
 
+.estrutura-status[data-status="INATIVO"],
+.estrutura-status[data-status="DESATIVADO"] {
+    background: #eef2f6;
+    color: #526477;
+}
+
+.estrutura-status[data-status="EM_MANUTENCAO"] {
+    background: #fff4df;
+    color: #855510;
+}
+
+/* CONTEÚDO DOS CARDS */
+
 .estrutura-card-body {
     padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .estrutura-card h3 {
     margin: 8px 0;
     color: #12334e;
     font-size: 20px;
+    overflow-wrap: anywhere;
 }
 
 .estrutura-card p {
     color: #64748b;
     overflow-wrap: anywhere;
+    margin: 3px 0;
+}
+
+.estrutura-card-body > small {
+    color: #64748b;
 }
 
 .estrutura-dados {
@@ -129,6 +177,7 @@
     gap: 14px;
     border-top: 1px solid #e2e8f0;
     padding: 18px 0;
+    margin-top: 16px;
 }
 
 .estrutura-dados strong {
@@ -145,45 +194,75 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
-.estrutura-acoes .primary {
+.estrutura-card .estrutura-acoes {
+    margin-top: auto;
+}
+
+.estrutura-card .estrutura-acoes .primary {
     flex: 1;
 }
 
+/* =============================================
+   PRONTUÁRIO TÉCNICO
+   ============================================= */
+
 .prontuario {
-    margin-top: 30px;
-    padding: 28px;
+    padding: 26px;
     background: #fff;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
+}
+
+.prontuario-voltar {
+    margin-bottom: 18px;
 }
 
 .prontuario-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
+    padding: 24px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        #12334e,
+        #246477
+    );
 }
 
 .prontuario-header small {
-    color: #087e77;
+    color: #a4e6df;
     font-weight: 700;
+    letter-spacing: .09em;
 }
 
-.prontuario-header h2 {
-    color: #12334e;
+.prontuario-header h1 {
     margin: 8px 0;
+    font-size: 28px;
+    overflow-wrap: anywhere;
 }
 
 .prontuario-header p {
-    color: #64748b;
+    color: #d7e8ee;
+    margin: 0;
+    overflow-wrap: anywhere;
 }
+
+.prontuario-header .estrutura-acoes {
+    justify-content: flex-end;
+}
+
+/* ABAS */
 
 .patrimonio-tabs {
     display: flex;
-    gap: 10px;
-    padding-bottom: 18px;
+    gap: 8px;
+    padding: 20px 0 14px;
     border-bottom: 1px solid #e2e8f0;
     flex-wrap: wrap;
 }
@@ -193,6 +272,44 @@
     background: #087e77;
     border-color: #087e77;
 }
+
+/* RESUMO */
+
+.patrimonio-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 20px;
+}
+
+.patrimonio-dado {
+    background: #f4f7fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+.patrimonio-dado small {
+    color: #64748b;
+    display: block;
+}
+
+.patrimonio-dado strong {
+    display: block;
+    color: #12334e;
+    margin-top: 5px;
+    font-size: 17px;
+}
+
+.patrimonio-texto {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #526477;
+    margin-bottom: 20px;
+}
+
+/* LISTAGENS */
 
 .patrimonio-item {
     display: flex;
@@ -209,22 +326,130 @@
 .patrimonio-item h4 {
     margin: 0 0 6px;
     color: #12334e;
+    overflow-wrap: anywhere;
 }
 
 .patrimonio-item p {
     margin: 0;
     color: #64748b;
+    overflow-wrap: anywhere;
 }
+
+.patrimonio-item .estrutura-acoes {
+    flex-shrink: 0;
+}
+
+/* ESTADOS DA INTERFACE */
 
 .patrimonio-vazio {
     padding: 30px;
     color: #64748b;
     text-align: center;
+    grid-column: 1 / -1;
+}
+
+.patrimonio-erro {
+    padding: 16px;
+    color: #9b2424;
+    background: #fff0f0;
+    border-radius: 8px;
 }
 
 #editor-campos {
     margin-top: 24px;
 }
+
+/* =============================================
+   INTERVENÇÕES
+   ============================================= */
+
+.int-metricas {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(145px, 1fr)
+    );
+    gap: 12px;
+    margin: 14px 0 20px;
+}
+
+.int-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.int-subtitulo,
+.int-feedback {
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+
+/* FORMULÁRIOS */
+
+.int-form {
+    margin: 18px 0;
+}
+
+.int-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.int-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #12334e;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.int-campo:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.int-campo input,
+.int-campo select,
+.int-campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 400;
+    background: #fff;
+    color: #172b3d;
+}
+
+/* HISTÓRICO DA EXECUÇÃO */
+
+.int-registro {
+    padding: 12px 16px;
+    border-left: 3px solid #267b75;
+    background: #f4f7fa;
+    border-radius: 6px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.int-registro p {
+    margin: 4px 0;
+    white-space: pre-wrap;
+}
+
+#prontuario-registros h3,
+#prontuario-registros h4 {
+    color: #12334e;
+}
+
+/* =============================================
+   RESPONSIVIDADE
+   ============================================= */
 
 @media (max-width: 1000px) {
 
@@ -236,14 +461,23 @@
 
 @media (max-width: 600px) {
 
-    .patrimonio-hero {
-        align-items: flex-start;
+    .patrimonio-hero,
+    .prontuario-header {
         flex-direction: column;
+        align-items: flex-start;
         padding: 20px;
     }
 
+    .patrimonio-hero h1 {
+        font-size: 26px;
+    }
+
+    .prontuario-header h1 {
+        font-size: 24px;
+    }
+
     .prontuario {
-        padding: 16px;
+        padding: 14px;
     }
 
     .patrimonio-item {
@@ -253,6 +487,22 @@
 
     .patrimonio-toolbar input {
         width: 100%;
+    }
+
+    .patrimonio-metricas .metrica {
+        padding: 14px;
+    }
+
+    .patrimonio-resumo {
+        grid-template-columns: 1fr;
+    }
+
+    .prontuario-header .estrutura-acoes {
+        justify-content: flex-start;
+    }
+
+    .int-campos {
+        grid-template-columns: 1fr;
     }
 
 }

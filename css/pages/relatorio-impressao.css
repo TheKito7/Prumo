@@ -1,0 +1,317 @@
+/* =============================================
+   PRUMOGO! - FOURBYTE
+   PRUMOREPORT
+   Interface e impressão de relatórios
+   ============================================= */
+
+   .rpt-corpo {
+    min-width: 0;
+}
+
+.rpt-metricas {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(145px, 1fr)
+    );
+    gap: 14px;
+    margin: 16px 0 22px;
+}
+
+.rpt-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.rpt-subtitulo {
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.rpt-status {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-top: 8px;
+    border-radius: 7px;
+    background: #e6f4f1;
+    color: #087e77;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rpt-feedback {
+    color: #64748b;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.rpt-feedback.patrimonio-erro {
+    color: #9b2424;
+    background: #fff0f0;
+}
+
+/* =============================================
+   FORMULÁRIOS
+   ============================================= */
+
+.rpt-form {
+    margin-top: 20px;
+}
+
+.rpt-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rpt-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: #12334e;
+    font-weight: 600;
+}
+
+.rpt-completo {
+    grid-column: 1 / -1;
+}
+
+.rpt-campo input,
+.rpt-campo select,
+.rpt-campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #172b3d;
+    font: inherit;
+    font-weight: 400;
+}
+
+.rpt-campo textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.rpt-campo input:focus,
+.rpt-campo textarea:focus,
+.rpt-campo select:focus {
+    outline: 2px solid #247b77;
+    outline-offset: 2px;
+}
+
+/* =============================================
+   SEÇÕES DO RELATÓRIO
+   ============================================= */
+
+.rpt-secao {
+    padding: 20px;
+    background: #f4f7fa;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin: 14px 0;
+}
+
+.rpt-secao h3,
+.rpt-secao h4 {
+    color: #12334e;
+    margin: 0 0 10px;
+}
+
+.rpt-secao button {
+    margin: 8px 8px 0 0;
+}
+
+.rpt-texto {
+    color: #334155;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+}
+
+.rpt-hash {
+    display: block;
+    color: #64748b;
+    font-family: monospace;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* =============================================
+   DOCUMENTO TÉCNICO
+   ============================================= */
+
+.rpt-documento {
+    max-width: 210mm;
+    margin: 20px auto;
+    padding: 35px;
+    box-sizing: border-box;
+    color: #172b3d;
+    background: #fff;
+    border: 1px solid #dce5eb;
+    border-radius: 8px;
+}
+
+.rpt-documento-cabecalho {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #247b77;
+}
+
+.rpt-documento-cabecalho h1 {
+    color: #12334e;
+    font-size: 26px;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.rpt-documento-cabecalho h2 {
+    color: #12334e;
+    font-size: 20px;
+    margin: 0;
+}
+
+.rpt-documento-cabecalho p {
+    color: #64748b;
+}
+
+.rpt-documento-aviso {
+    padding: 10px;
+    margin: 15px 0 25px;
+    border: 1px solid #e4bb78;
+    border-radius: 6px;
+    background: #fffbeb;
+    color: #92400e;
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.rpt-documento-secao {
+    margin: 22px 0;
+}
+
+.rpt-documento h2 {
+    color: #12334e;
+    font-size: 17px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.rpt-documento p {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.rpt-documento-rodape {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid #dce5eb;
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* =============================================
+   RAIZ EXCLUSIVA PARA IMPRESSÃO
+   ============================================= */
+
+.rpt-print-root {
+    display: none;
+}
+
+/* =============================================
+   RESPONSIVIDADE
+   ============================================= */
+
+@media (max-width: 600px) {
+
+    .rpt-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .rpt-documento {
+        padding: 18px;
+    }
+
+    .rpt-documento-cabecalho h1 {
+        font-size: 22px;
+    }
+
+    .rpt-secao {
+        padding: 14px;
+    }
+
+}
+
+/* =============================================
+   IMPRESSÃO / PDF
+   ============================================= */
+
+@page {
+    size: A4;
+    margin: 20mm 18mm;
+}
+
+@media print {
+
+    body.rpt-imprimindo {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    body.rpt-imprimindo > *:not(#rpt-print-root) {
+        display: none !important;
+    }
+
+    body.rpt-imprimindo #rpt-print-root {
+        display: block !important;
+        position: static;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+    }
+
+    #rpt-print-root .rpt-documento {
+        display: block;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    #rpt-print-root h1,
+    #rpt-print-root h2,
+    #rpt-print-root h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    #rpt-print-root p {
+        font-size: 11pt;
+        orphans: 3;
+        widows: 3;
+    }
+
+    #rpt-print-root .rpt-documento-cabecalho,
+    #rpt-print-root .rpt-documento-aviso {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}

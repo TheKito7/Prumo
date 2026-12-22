@@ -10,21 +10,33 @@
 
     <title>Estruturas | PrumoGo!</title>
 
-    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="icon"
+          href="../assets/logos/prumogo.svg">
 
-    <link rel="stylesheet" href="../css/pages/clientes.css">
+    <link rel="stylesheet"
+          href="../css/layout.css">
 
-    <link rel="stylesheet" href="../css/pages/estruturas.css">
+    <link rel="stylesheet"
+          href="../css/pages/clientes.css">
 
-    <script defer src="../js/components/layout.js"></script>
+    <link rel="stylesheet"
+          href="../css/pages/estruturas.css">
 
-    <script type="module" src="../js/pages/estruturas.js"></script>
+<link rel="stylesheet"
+      href="../css/pages/relatorio-impressao.css">
+    <script defer
+            src="../js/components/layout.js"></script>
+
+    <script type="module"
+            src="../js/pages/estruturas.js"></script>
 
 </head>
 
-<body class="app">
+<body class="app" data-page="estruturas">
 
-    <aside id="sidebar" class="sidebar"></aside>
+    <aside id="sidebar"
+           class="sidebar"
+           aria-label="Menu principal"></aside>
 
     <button id="overlay"
             class="overlay"
@@ -33,145 +45,280 @@
 
     <div class="workspace">
 
-        <header id="topbar" class="topbar"></header>
+        <header id="topbar"
+                class="topbar"></header>
 
         <main id="main" class="main">
 
-            <section class="patrimonio-hero">
+            <p id="feedback"
+               role="status"
+               aria-live="polite"></p>
 
-                <div>
+            <!-- BIBLIOTECA DE ESTRUTURAS -->
 
-                    <small>PATRIMÔNIO TÉCNICO</small>
+            <section id="biblioteca-estruturas">
 
-                    <h1>Estruturas</h1>
+                <section class="patrimonio-hero">
 
-                    <p>Gerencie imóveis, instalações e componentes.</p>
+                    <div>
+
+                        <h1>Estruturas e ativos</h1>
+
+                        <p>
+                            Acesse o prontuário técnico de cada
+                            imóvel, instalação ou equipamento.
+                        </p>
+
+                    </div>
+
+                    <button class="primary"
+                            id="nova-estrutura"
+                            type="button"
+                            hidden>
+
+                        + Nova estrutura
+
+                    </button>
+
+                </section>
+
+                <!-- INDICADORES -->
+
+                <section class="patrimonio-metricas"
+                         aria-label="Indicadores">
+
+                    <article class="metrica">
+
+                        <span>Estruturas cadastradas</span>
+
+                        <strong id="total-estruturas">—</strong>
+
+                    </article>
+
+                    <article class="metrica">
+
+                        <span>Estruturas ativas</span>
+
+                        <strong id="total-ativas">—</strong>
+
+                    </article>
+
+                    <article class="metrica">
+
+                        <span>Locais cadastrados</span>
+
+                        <strong id="total-locais">—</strong>
+
+                    </article>
+
+                    <article class="metrica">
+
+                        <span>Componentes cadastrados</span>
+
+                        <strong id="total-componentes">—</strong>
+
+                    </article>
+
+                </section>
+
+                <!-- BUSCA E FILTROS -->
+
+                <div class="patrimonio-toolbar">
+
+                    <h2>Minhas estruturas</h2>
+
+                    <input id="busca"
+                           type="search"
+                           placeholder="Buscar estrutura..."
+                           aria-label="Buscar estrutura">
+
+                    <select id="filtro"
+                            aria-label="Situação da estrutura">
+
+                        <option value="">
+                            Todas as situações
+                        </option>
+
+                        <option value="ATIVO">
+                            Ativo
+                        </option>
+
+                        <option value="INATIVO">
+                            Inativo
+                        </option>
+
+                        <option value="EM_MANUTENCAO">
+                            Em manutenção
+                        </option>
+
+                        <option value="DESATIVADO">
+                            Desativado
+                        </option>
+
+                    </select>
 
                 </div>
 
-                <button class="primary"
-                        id="nova-estrutura"
-                        hidden>
-
-                    + Nova estrutura
-
-                </button>
+                <section id="estruturas"
+                         class="patrimonio-grid"
+                         aria-label="Estruturas"></section>
 
             </section>
 
-            <section class="patrimonio-metricas">
-
-                <article class="metrica">
-
-                    <span>Estruturas cadastradas</span>
-
-                    <strong id="total-estruturas">—</strong>
-
-                </article>
-
-                <article class="metrica">
-
-                    <span>Estruturas ativas</span>
-
-                    <strong id="total-ativas">—</strong>
-
-                </article>
-
-                <article class="metrica">
-
-                    <span>Locais cadastrados</span>
-
-                    <strong id="total-locais">—</strong>
-
-                </article>
-
-                <article class="metrica">
-
-                    <span>Componentes cadastrados</span>
-
-                    <strong id="total-componentes">—</strong>
-
-                </article>
-
-            </section>
-
-            <p id="feedback" role="status"></p>
-
-            <div class="patrimonio-toolbar">
-
-                <h2>Minhas estruturas</h2>
-
-                <input id="busca"
-                       type="search"
-                       placeholder="Buscar estrutura..."
-                       aria-label="Buscar estrutura">
-
-                <select id="filtro">
-
-                    <option value="">Todas as situações</option>
-
-                    <option value="ATIVO">Ativo</option>
-
-                    <option value="INATIVO">Inativo</option>
-
-                    <option value="EM_MANUTENCAO">Em manutenção</option>
-
-                    <option value="DESATIVADO">Desativado</option>
-
-                </select>
-
-            </div>
-
-            <section id="estruturas"
-                     class="patrimonio-grid"></section>
+            <!-- PRONTUÁRIO TÉCNICO -->
 
             <section id="prontuario"
                      class="prontuario"
                      hidden>
 
-                <div class="prontuario-header">
+                <button id="fechar-prontuario"
+                        class="icon-btn prontuario-voltar"
+                        type="button">
+
+                    ← Voltar às estruturas
+
+                </button>
+
+                <header class="prontuario-header">
 
                     <div>
 
-                        <small>PRONTUÁRIO DA ESTRUTURA</small>
+                        <small>PRONTUÁRIO TÉCNICO</small>
 
-                        <h2 id="estrutura-nome"></h2>
+                        <h1 id="estrutura-nome"
+                            tabindex="-1"></h1>
 
                         <p id="estrutura-descricao"></p>
 
                     </div>
 
-                    <button id="fechar-prontuario"
-                            class="icon-btn">
+                    <div class="estrutura-acoes">
 
-                        Fechar
+                        <button id="editar-estrutura-prontuario"
+                                type="button"
+                                class="icon-btn"
+                                hidden>
+
+                            Editar estrutura
+
+                        </button>
+
+                        <span id="estrutura-situacao"
+                              class="estrutura-status"></span>
+
+                    </div>
+
+                </header>
+
+                <!-- ABAS DO PRONTUÁRIO -->
+
+                <nav class="patrimonio-tabs"
+                     aria-label="Seções do prontuário">
+
+                    <button id="tab-resumo"
+                            data-aba="resumo"
+                            type="button"
+                            class="icon-btn"
+                            aria-pressed="true">
+<button id="tab-equipe"
+data-aba="equipe"
+type="button"
+class="icon-btn"
+aria-pressed="false"
+hidden>
+
+Equipe e acessos
+
+</button>
+                        Resumo
 
                     </button>
 
-                </div>
+                    <button id="tab-inspecoes"
+                            data-aba="inspecoes"
+                            type="button"
+                            class="icon-btn"
+                            aria-pressed="false"
+                            hidden>
 
-                <div class="patrimonio-tabs">
+                        Inspeções
 
-                    <button id="tab-locais" class="icon-btn">
+                    </button>
+
+                    <button id="tab-ocorrencias"
+                            data-aba="ocorrencias"
+                            type="button"
+                            class="icon-btn"
+                            aria-pressed="false"
+                            hidden>
+
+                        Ocorrências
+
+                    </button>
+
+                    <button id="tab-intervencoes"
+                            data-aba="intervencoes"
+                            type="button"
+                            class="icon-btn"
+                            aria-pressed="false"
+                            hidden>
+
+                        Intervenções
+
+                    </button>
+
+                    <button id="tab-relatorios"
+        data-aba="relatorios"
+        type="button"
+        class="icon-btn"
+        aria-pressed="false"
+        hidden>
+
+    Relatórios
+
+</button>
+
+                    <button id="tab-locais"
+                            data-aba="locais"
+                            type="button"
+                            class="icon-btn"
+                            aria-pressed="false">
 
                         Locais e pavimentos
 
                     </button>
 
-                    <button id="tab-componentes" class="icon-btn">
+                    <button id="tab-componentes"
+                            data-aba="componentes"
+                            type="button"
+                            class="icon-btn"
+                            aria-pressed="false">
 
                         Componentes técnicos
 
                     </button>
 
-                </div>
+                </nav>
+
+                <!-- FERRAMENTAS DA ABA -->
 
                 <div class="patrimonio-toolbar">
 
-                    <h3 id="prontuario-titulo">Locais</h3>
+                    <h2 id="prontuario-titulo">
+                        Resumo
+                    </h2>
+
+                    <button id="atualizar-prontuario"
+                            class="icon-btn"
+                            type="button">
+
+                        Atualizar
+
+                    </button>
 
                     <button id="novo-item"
                             class="primary"
+                            type="button"
                             hidden>
 
                         + Adicionar
@@ -180,7 +327,8 @@
 
                 </div>
 
-                <div id="prontuario-registros"></div>
+                <div id="prontuario-registros"
+                     aria-live="polite"></div>
 
             </section>
 
@@ -190,7 +338,10 @@
 
     </div>
 
-    <dialog id="editor" class="cliente-dialog">
+    <!-- EDITOR DE REGISTROS -->
+
+    <dialog id="editor"
+            class="cliente-dialog">
 
         <div class="dialog-header">
 
@@ -198,15 +349,22 @@
 
             <button id="fechar-editor"
                     class="icon-btn"
-                    type="button">×</button>
+                    type="button"
+                    aria-label="Fechar">
+
+                ×
+
+            </button>
 
         </div>
 
         <form id="editor-form">
 
-            <div class="campos" id="editor-campos"></div>
+            <div class="campos"
+                 id="editor-campos"></div>
 
-            <p id="form-feedback" role="status"></p>
+            <p id="form-feedback"
+               role="status"></p>
 
             <div class="dialog-actions">
 
@@ -232,6 +390,8 @@
 
     </dialog>
 
+    <!-- MODAL DE INFORMAÇÕES -->
+
     <dialog id="detail">
 
         <h2 id="detail-title"></h2>
@@ -240,7 +400,9 @@
 
         <form method="dialog">
 
-            <button class="primary">Fechar</button>
+            <button class="primary">
+                Fechar
+            </button>
 
         </form>
 

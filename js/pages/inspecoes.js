@@ -21,6 +21,8 @@ import {
     criarPainelEvidencias
 
 } from '../components/inspecoes-evidencias.js';
+import { possuiPermissao } from '../core/session.js';
+
 import {
     abrirEquipeInspecao
 } from './equipe-inspecao.js';
@@ -38,6 +40,16 @@ let atual = null;
 let editando = false;
 
 let ocupado = false;
+const contexto = new URLSearchParams(location.search);
+const idEstruturaContexto = contexto.get('idEstrutura');
+const mesmoId = (a,b) => Boolean(a && b) && String(a).toLowerCase() === String(b).toLowerCase();
+function voltarProntuario() {
+    location.assign('estruturas.html?' + new URLSearchParams({idEstrutura:idEstruturaContexto,aba:'inspecoes'}));
+}
+function filtrarEstruturas(lista) {
+    return (lista || []).filter(e => !idEstruturaContexto || mesmoId(e.idEstrutura,idEstruturaContexto));
+}
+
 
 const statusDisponiveis = [
 
@@ -169,7 +181,9 @@ function formatarData(valor) {
 
 async function carregar() {
 
-    inspecoes = await listarInspecoes(ambiente);
+    const lista = await listarInspecoes(ambiente);
+    if (!Array.isArray(lista)) throw new Error('Formato inesperado na lista de inspeções.');
+    inspecoes = lista.filter(e => !idEstruturaContexto || mesmoId(e.idEstrutura,idEstruturaContexto));
 
     $('#total-inspecoes').textContent = inspecoes.length;
 
@@ -238,40 +252,6 @@ function renderizar() {
     const container = $('#inspecoes-registros');
 
     container.replaceChildren();
-// =============================================
-// CENTRAL DE OCORRÊNCIAS
-// =============================================
-
-container.append(
-    botao('Ocorrências da inspeção', () => {
-
-        const parametros = new URLSearchParams({
-            idInspecao: atual.idInspecao
-        });
-
-        window.location.href =
-            `ocorrencias.html?${parametros}`;
-
-    })
-);
-
-if (atual.status === 'EM_ANDAMENTO') {
-
-    container.append(
-        botao('+ Registrar ocorrência', () => {
-
-            const parametros = new URLSearchParams({
-                idInspecao: atual.idInspecao,
-                acao: 'nova'
-            });
-
-            window.location.href =
-                `ocorrencias.html?${parametros}`;
-
-        })
-    );
-
-}
     const busca = $('#busca-inspecao').value.toLowerCase();
 
     const registros = inspecoes.filter(i =>
@@ -493,9 +473,9 @@ function abrirPlanejamento(registro = null) {
 
                 'select',
 
-                '',
+                idEstruturaContexto || '',
 
-                catalogos.estruturas.map(e => ({
+                filtrarEstruturas(catalogos.estruturas).map(e => ({
 
                     id: e.idEstrutura,
 
@@ -647,7 +627,7 @@ function abrirPlanejamento(registro = null) {
         }
 
         function atualizarDisponibilidade() {
-            const estruturas = catalogos.estruturas || [];
+            const estruturas = filtrarEstruturas(catalogos.estruturas);
             const modelos = catalogos.modelos || [];
 
             atualizarSelect(estrutura, estruturas.map(e => ({
@@ -670,6 +650,7 @@ function abrirPlanejamento(registro = null) {
             if (!catalogos.podeAgendar) {
                 mensagens.push('Você não possui permissão para criar inspeções.');
             }
+            if (idEstruturaContexto && estruturas.length) estrutura.value = estruturas[0].idEstrutura;
             aviso.textContent = mensagens.join(' ');
             aviso.hidden = mensagens.length === 0;
             $('#salvar-inspecao').disabled =
@@ -723,6 +704,9 @@ $('#inspecao-form').onsubmit = async evento => {
         );
 
         delete dados.codigo;
+        if (!editando && idEstruturaContexto && !mesmoId(dados.idEstrutura,idEstruturaContexto)) {
+            throw new Error('Selecione a estrutura do prontuário.');
+        }
 
         if (!editando && (!catalogos.podeAgendar ||
             !dados.idEstrutura || !dados.idVersaoModelo)) {
@@ -815,7 +799,10 @@ $('#inspecao-form').onsubmit = async evento => {
 
 async function abrirInspecao(idInspecao) {
 
-    atual = await obterInspecao(ambiente, idInspecao);
+    const registro = await obterInspecao(ambiente, idInspecao);
+    if (!registro?.idInspecao) throw new Error('Inspeção indisponível.');
+    if (idEstruturaContexto && !mesmoId(registro.idEstrutura,idEstruturaContexto)) throw new Error('Inspeção não pertence à estrutura selecionada.');
+    atual = registro;
 
     $('#painel-inspecoes').hidden = true;
 
@@ -868,6 +855,46 @@ function renderizarAcoes() {
     const container = $('#acoes-inspecao');
 
     container.replaceChildren();
+
+    if (!atual?.idInspecao) return;
+
+// =============================================
+// CENTRAL DE OCORRÊNCIAS
+// =============================================
+
+if (possuiPermissao('ocorrencia.visualizar')) container.append(
+    botao('Ocorrências da inspeção', () => {
+
+        const parametros = new URLSearchParams({
+            idInspecao: atual.idInspecao
+        });
+
+        window.location.href =
+            `ocorrencias.html?${parametros}`;
+
+    })
+);
+
+if (atual.status === 'EM_ANDAMENTO' &&
+    possuiPermissao('ocorrencia.visualizar') &&
+    possuiPermissao('ocorrencia.cadastrar')) {
+
+    container.append(
+        botao('+ Registrar ocorrência', () => {
+
+            const parametros = new URLSearchParams({
+                idInspecao: atual.idInspecao,
+                acao: 'nova'
+            });
+
+            window.location.href =
+                `ocorrencias.html?${parametros}`;
+
+        })
+    );
+
+}
+
     container.append(
 
         botao(
@@ -927,7 +954,7 @@ function renderizarAcoes() {
 
     };
 
-    for (const status of atual.acoes) {
+    for (const status of (atual.acoes ?? [])) {
 
         container.append(
 
@@ -1578,6 +1605,7 @@ $('#voltar-inspecoes').onclick = () => {
 
     if (ocupado) return;
 
+    if (idEstruturaContexto) { voltarProntuario(); return; }
     atual = null;
 
     $('#execucao').hidden = true;
@@ -1611,6 +1639,17 @@ async function inicializar() {
         $('#nova-inspecao').hidden = !catalogos.podeAgendar;
 
         await carregar();
+        if (idEstruturaContexto) {
+            const voltar = botao('← Voltar ao prontuário', voltarProntuario);
+            $('#painel-inspecoes').prepend(voltar);
+        }
+        const id = contexto.get('idInspecao');
+        if (id) {
+            if (!inspecoes.some(e => mesmoId(e.idInspecao,id))) throw new Error('Inspeção indisponível no contexto selecionado.');
+            await abrirInspecao(id);
+        } else if (contexto.get('acao') === 'nova' && catalogos.podeAgendar && filtrarEstruturas(catalogos.estruturas).length) {
+            abrirPlanejamento();
+        }
 
     } catch (erro) {
 

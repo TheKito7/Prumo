@@ -8,7 +8,10 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>Dashboard | PrumoGo!</title>
+    <meta name="theme-color"
+          content="#12334e">
+
+    <title>Visão geral | PrumoGo!</title>
 
     <link rel="icon"
           href="../assets/logos/prumogo.svg">
@@ -19,65 +22,47 @@
     <link rel="stylesheet"
           href="../css/pages/dashboard.css">
 
-    <link rel="stylesheet"
-          href="../css/pages/ambientes-dinamicos.css">
-
     <script defer
             src="../js/components/layout.js"></script>
 
-    <script defer
+    <script type="module"
             src="../js/pages/dashboard.js"></script>
-
-    <meta name="theme-color" content="#12334e">
 
 </head>
 
-<body class="app">
-
-    <a class="skip" href="#main">
-
-        Pular para conteúdo
-
-    </a>
+<body class="app" data-page="dashboard">
 
     <aside id="sidebar"
            class="sidebar"
-           aria-label="Menu principal">
-
-    </aside>
+           aria-label="Menu principal"></aside>
 
     <button id="overlay"
             class="overlay"
             aria-label="Fechar menu"
-            hidden>
-
-    </button>
+            hidden></button>
 
     <div class="workspace">
 
         <header id="topbar"
-                class="topbar">
-
-        </header>
+                class="topbar"></header>
 
         <main id="main" class="main">
 
-            <!-- APRESENTAÇÃO -->
+            <!-- CABEÇALHO -->
 
-            <section class="intro">
+            <section class="dash-hero">
 
                 <div>
 
-                    <p id="dashboard-eyebrow"
-                       class="eyebrow">
+                    <small id="dashboard-eyebrow">
 
-                        CARREGANDO AMBIENTE
+                        PRUMOGO! · FOURBYTE
 
-                    </p>
+                    </small>
 
                     <h1 id="dashboard-title">
 
-                        Visão geral
+                        Gestão técnica integrada
 
                     </h1>
 
@@ -87,138 +72,177 @@
 
                     </p>
 
-                </div>
+                    <div class="dash-perfil">
 
-                <button
-                    id="nova-inspecao"
-                    class="primary"
-                    data-planned="Agendar inspeção"
-                    hidden>
+                        <span id="workspace-name"></span>
 
-                    + Nova inspeção
+                        <span id="workspace-role"></span>
 
-                </button>
-
-            </section>
-
-            <!-- IDENTIFICAÇÃO DO AMBIENTE -->
-
-            <section id="workspace-summary"
-                     class="workspace-summary"
-                     hidden>
-
-                <div>
-
-                    <small id="workspace-type">
-
-                    </small>
-
-                    <h2 id="workspace-name">
-
-                    </h2>
-
-                    <p id="workspace-role">
-
-                    </p>
+                    </div>
 
                 </div>
 
-                <a
-                    href="ambientes.html"
-                    class="workspace-link">
+                <a id="acessar-estruturas"
+                   class="primary"
+                   href="estruturas.html"
+                   hidden>
 
-                    Meus ambientes →
+                    Acessar estruturas →
 
                 </a>
 
             </section>
 
-            <!-- CONTAS SEM AMBIENTE -->
+            <!-- AMBIENTE INDISPONÍVEL -->
 
             <section id="no-workspace"
-                     class="panel empty-workspace"
+                     class="dash-panel"
                      hidden>
 
-                <h2>
-
-                    Nenhum ambiente vinculado
-
-                </h2>
+                <h2>Nenhum ambiente ativo</h2>
 
                 <p>
 
-                    Sua conta está autenticada,
-                    mas ainda não possui um espaço
-                    de trabalho cadastrado.
+                    Selecione um ambiente de trabalho
+                    para acessar o painel operacional.
 
                 </p>
 
-                <a href="ambientes.html"
-                   class="workspace-link">
+                <a class="primary"
+                   href="ambientes.html">
 
-                    Consultar meus ambientes
+                    Meus ambientes
 
                 </a>
 
             </section>
 
-            <!-- CONTEÚDO DO DASHBOARD -->
+            <!-- MENSAGENS -->
 
-            <div id="dashboard-content" hidden>
+            <p id="dashboard-feedback"
+               role="status"
+               aria-live="polite"
+               hidden></p>
 
-                <div class="toolbar">
+            <!-- DASHBOARD -->
 
-                    <h2>Indicadores operacionais</h2>
+            <section id="dashboard-content"
+                     hidden>
+
+                <!-- INDICADORES -->
+
+                <div class="dash-toolbar">
+
+                    <div>
+
+                        <h2>Indicadores operacionais</h2>
+
+                        <small id="ultima-atualizacao">
+
+                            Aguardando atualização
+
+                        </small>
+
+                    </div>
+
+                    <button id="atualizar-dashboard"
+                            class="icon-btn"
+                            type="button">
+
+                        Atualizar
+
+                    </button>
 
                 </div>
 
                 <section id="metrics"
-                         class="metrics">
+                         class="dash-metrics"
+                         aria-label="Indicadores operacionais">
 
                 </section>
 
-                <p class="dashboard-notice">
+                <!-- DISTRIBUIÇÃO -->
 
-                    Os indicadores serão preenchidos
-                    após a integração dos respectivos
-                    módulos com o banco de dados.
+                <div class="dash-grid">
 
-                </p>
+                    <section id="painel-inspecoes"
+                             class="dash-panel"
+                             hidden>
 
-                <!-- ACESSOS RÁPIDOS -->
+                        <h2>Status das inspeções</h2>
 
-                <section class="panel">
+                        <p class="dash-muted">
 
-                    <h2>Acesso rápido</h2>
+                            Distribuição das principais
+                            situações operacionais.
 
-                    <div id="quick-actions"
-                         class="quick-actions">
+                        </p>
+
+                        <div id="grafico-inspecoes">
+
+                        </div>
+
+                    </section>
+
+                    <section id="painel-ocorrencias"
+                             class="dash-panel"
+                             hidden>
+
+                        <h2>Ocorrências por prioridade</h2>
+
+                        <p class="dash-muted">
+
+                            Ocorrências ainda não encerradas.
+
+                        </p>
+
+                        <div id="grafico-ocorrencias">
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- INSPEÇÕES RECENTES -->
+
+                <section id="painel-recentes"
+                         class="dash-panel"
+                         hidden>
+
+                    <div class="dash-toolbar">
+
+                        <h2>Inspeções recentes</h2>
+
+                        <a href="estruturas.html"
+                           class="dash-link">
+
+                            Consultar estruturas →
+
+                        </a>
+
+                    </div>
+
+                    <div id="inspecoes-recentes">
 
                     </div>
 
                 </section>
 
-                <!-- ATIVIDADES -->
+                <!-- ACESSOS RÁPIDOS -->
 
-                <section class="panel">
+                <section class="dash-panel">
 
-                    <h2 id="activity-title">
+                    <h2>Acesso rápido</h2>
 
-                        Atividades recentes
+                    <div id="quick-actions"
+                         class="dash-quick-actions">
 
-                    </h2>
-
-                    <p class="muted">
-
-                        A integração do histórico
-                        operacional ainda está
-                        em desenvolvimento.
-
-                    </p>
+                    </div>
 
                 </section>
 
-            </div>
+            </section>
 
             <footer>
 
@@ -230,7 +254,7 @@
 
     </div>
 
-    <!-- MODAL -->
+    <!-- MODAL DO LAYOUT -->
 
     <dialog id="detail">
 
