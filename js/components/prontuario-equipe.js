@@ -4,11 +4,9 @@
 // =============================================
 
 import {
-
     listarAcessosEstrutura,
     concederAcessoEstrutura,
     revogarAcessoEstrutura
-
 } from '../services/acessos-estrutura-api.js';
 
 // =============================================
@@ -16,43 +14,28 @@ import {
 // =============================================
 
 const TIPOS = {
-
     CONSULTA: 'Consulta',
-
     COLABORACAO: 'Colaboração',
-
     GESTAO: 'Gestão'
-
 };
 
 const STATUS = {
-
     ATIVO: 'Ativo',
-
     REVOGADO: 'Revogado',
-
-    EXPIRADO: 'Expirado'
-
+    EXPIRADO: 'Expirado',
+    PROGRAMADO: 'Programado',
+    SEM_MEMBRO_ATIVO: 'Sem vínculo ativo'
 };
 
 const PERFIS = {
-
     PROPRIETARIO: 'Proprietário',
-
     ADMINISTRADOR: 'Administrador',
-
     GESTOR_TECNICO: 'Gestor técnico',
-
     RESPONSAVEL_TECNICO: 'Responsável técnico',
-
     INSPETOR: 'Inspetor',
-
     AUXILIAR: 'Auxiliar',
-
     PRESTADOR: 'Prestador de serviços',
-
     CLIENTE: 'Cliente'
-
 };
 
 // =============================================
@@ -89,7 +72,9 @@ function botao(texto, acao, principal = false) {
 
 function formatarData(valor) {
 
-    if (!valor) return 'Sem validade definida';
+    if (!valor) {
+        return 'Sem validade definida';
+    }
 
     const data = new Date(valor);
 
@@ -119,9 +104,17 @@ function dataInput(valor) {
 function mesmoId(a, b) {
 
     return Boolean(a && b) &&
-
         String(a).toLowerCase() ===
         String(b).toLowerCase();
+}
+
+function formatarPerfis(perfis) {
+
+    if (!Array.isArray(perfis)) return '';
+
+    return perfis
+        .map(p => PERFIS[p] || p)
+        .join(' · ');
 }
 
 function campo(container, rotulo, input) {
@@ -177,12 +170,10 @@ export async function renderizarEquipe(
 ) {
 
     let ocupado = false;
-
     let revisao = 0;
 
     let acessos = [];
-
-    let candidatos = [];
+    let colaboradores = [];
 
     let feedback;
 
@@ -197,9 +188,7 @@ export async function renderizarEquipe(
         feedback.textContent = texto;
 
         feedback.style.color = erro
-
             ? '#b91c1c'
-
             : '#087e77';
     }
 
@@ -209,7 +198,7 @@ export async function renderizarEquipe(
 
     async function carregar(mensagemSucesso = '') {
 
-        const versao = ++revisao;
+        const versaoConsulta = ++revisao;
 
         if (!valido()) return;
 
@@ -231,12 +220,17 @@ export async function renderizarEquipe(
 
             if (
                 !valido() ||
-                versao !== revisao
-            ) return;
+                versaoConsulta !== revisao
+            ) {
+                return;
+            }
+
+            // Contrato real do backend:
+            // { idEstrutura, acessos, colaboradores }
 
             if (
-                !Array.isArray(dados.acessos) ||
-                !Array.isArray(dados.candidatos)
+                !Array.isArray(dados?.acessos) ||
+                !Array.isArray(dados?.colaboradores)
             ) {
 
                 throw new Error(
@@ -246,12 +240,14 @@ export async function renderizarEquipe(
 
             acessos = dados.acessos;
 
-            candidatos = dados.candidatos;
+            colaboradores = dados.colaboradores;
 
-            renderizar(dados.podeGerenciar);
+            // O controller autoriza a consulta somente
+            // para administradores habilitados.
+
+            renderizar(true);
 
             if (mensagemSucesso) {
-
                 mensagem(mensagemSucesso);
             }
 
@@ -259,8 +255,10 @@ export async function renderizarEquipe(
 
             if (
                 !valido() ||
-                versao !== revisao
-            ) return;
+                versaoConsulta !== revisao
+            ) {
+                return;
+            }
 
             container.replaceChildren(
 
@@ -293,16 +291,16 @@ export async function renderizarEquipe(
             'int-feedback'
         );
 
-        feedback.setAttribute(
-            'role',
-            'status'
-        );
+        feedback.setAttribute('role', 'status');
 
-        const ativos = acessos.filter(a =>
+        feedback.setAttribute('aria-live', 'polite');
 
-            a.status === 'ATIVO' &&
+        // =====================================
+        // INDICADORES
+        // =====================================
 
-            a.membroAtivo
+        const ativos = acessos.filter(
+            a => a.status === 'ATIVO'
         );
 
         const metricas = elemento(
@@ -319,15 +317,15 @@ export async function renderizarEquipe(
 
             [
                 'Revogados',
-                acessos.filter(a =>
-                    a.status === 'REVOGADO'
+                acessos.filter(
+                    a => a.status === 'REVOGADO'
                 ).length
             ],
 
             [
                 'Expirados',
-                acessos.filter(a =>
-                    a.status === 'EXPIRADO'
+                acessos.filter(
+                    a => a.status === 'EXPIRADO'
                 ).length
             ]
         ];
@@ -341,9 +339,7 @@ export async function renderizarEquipe(
             );
 
             card.append(
-
                 elemento('span', rotulo),
-
                 elemento('strong', String(total))
             );
 
@@ -367,7 +363,6 @@ export async function renderizarEquipe(
         // =====================================
 
         let formulario = null;
-
         let editar = null;
 
         if (podeGerenciar) {
@@ -375,24 +370,19 @@ export async function renderizarEquipe(
             const resultado = criarFormulario();
 
             formulario = resultado.form;
-
             editar = resultado.editar;
         }
 
         // =====================================
-        // LISTA DE ACESSOS
+        // LISTAGEM DE ACESSOS
         // =====================================
 
         if (!acessos.length) {
 
             container.append(
-
                 elemento(
-
                     'p',
-
                     'Nenhum colaborador vinculado à estrutura.',
-
                     'patrimonio-vazio'
                 )
             );
@@ -408,46 +398,65 @@ export async function renderizarEquipe(
 
             const info = elemento('div');
 
-            const candidato = candidatos.find(c =>
-
-                mesmoId(
-                    c.idUsuario,
-                    acesso.idUsuario
-                )
+            const colaborador = colaboradores.find(c =>
+                mesmoId(c.idUsuario, acesso.idUsuario)
             );
 
-            const perfis = candidato?.perfis
+            // Os perfis são retornados pelo próprio
+            // controller em cada acesso.
 
-                ?.map(p => PERFIS[p] || p)
-
-                .join(' · ');
+            const perfis = formatarPerfis(
+                acesso.perfis ??
+                colaborador?.perfis
+            );
 
             info.append(
 
-                elemento('h4', acesso.nome),
-
                 elemento(
-                    'p',
-                    perfis || 'Colaborador'
+                    'h4',
+                    acesso.nome || 'Colaborador'
                 ),
 
                 elemento(
                     'p',
-                    `Acesso: ${TIPOS[acesso.tipoAcesso] || acesso.tipoAcesso}`
+                    perfis || 'Sem perfil ativo'
                 ),
 
                 elemento(
                     'p',
-                    `Situação: ${STATUS[acesso.status] || acesso.status}`
+                    `Acesso: ${
+                        TIPOS[acesso.tipoAcesso] ||
+                        acesso.tipoAcesso
+                    }`
                 ),
 
                 elemento(
                     'p',
-                    `Validade: ${formatarData(acesso.dataExpiracao)}`
+                    `Situação: ${
+                        STATUS[acesso.status] ||
+                        acesso.status
+                    }`
+                ),
+
+                elemento(
+                    'p',
+                    `Validade: ${
+                        formatarData(acesso.dataExpiracao)
+                    }`
                 )
             );
 
-            if (!acesso.membroAtivo) {
+            // =================================
+            // MEMBRO SEM VÍNCULO ATIVO
+            // =================================
+
+            if (
+                acesso.status === 'SEM_MEMBRO_ATIVO' ||
+                (
+                    Array.isArray(acesso.perfis) &&
+                    acesso.perfis.length === 0
+                )
+            ) {
 
                 info.append(
                     elemento(
@@ -467,50 +476,61 @@ export async function renderizarEquipe(
                 );
             }
 
+            // =================================
+            // AÇÕES
+            // =================================
+
             const acoes = elemento(
                 'div',
                 '',
                 'int-acoes'
             );
 
-            if (podeGerenciar && candidato) {
+            if (
+                podeGerenciar &&
+                acesso.podeEditar === true &&
+                colaborador
+            ) {
+
+                const rotulo =
+                    acesso.status === 'ATIVO' ||
+                    acesso.status === 'PROGRAMADO'
+
+                        ? 'Editar acesso'
+
+                        : 'Reativar acesso';
 
                 acoes.append(
 
-                    botao(
+                    botao(rotulo, () => {
 
-                        acesso.status === 'ATIVO'
+                        if (
+                            ocupado ||
+                            !valido()
+                        ) return;
 
-                            ? 'Editar acesso'
+                        editar(acesso);
 
-                            : 'Reativar acesso',
-
-                        () => {
-
-                            if (ocupado) return;
-
-                            editar(acesso);
-
-                            formulario.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'nearest'
-                            });
-                        }
-                    )
+                        formulario.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'nearest'
+                        });
+                    })
                 );
             }
 
+            // Respeita a permissão calculada
+            // pelo controller.
+
             if (
                 podeGerenciar &&
-                acesso.status !== 'REVOGADO'
+                acesso.podeRevogar === true
             ) {
 
                 acoes.append(
 
                     botao(
-
                         'Revogar acesso',
-
                         () => revogar(acesso)
                     )
                 );
@@ -520,6 +540,10 @@ export async function renderizarEquipe(
 
             container.append(card);
         });
+
+        // =====================================
+        // VINCULAR COLABORADORES
+        // =====================================
 
         if (formulario) {
 
@@ -555,6 +579,10 @@ export async function renderizarEquipe(
             'int-campos'
         );
 
+        // =====================================
+        // COLABORADOR
+        // =====================================
+
         const colaborador =
             document.createElement('select');
 
@@ -564,14 +592,14 @@ export async function renderizarEquipe(
 
             colaborador,
 
-            candidatos.map(c => ({
+            colaboradores.map(c => ({
 
                 value: c.idUsuario,
 
                 label:
-                    `${c.nome} — ${c.perfis.map(p =>
-                        PERFIS[p] || p
-                    ).join(', ')}`
+                    `${c.nome} — ${
+                        formatarPerfis(c.perfis)
+                    }`
             })),
 
             'Selecione o colaborador'
@@ -583,10 +611,15 @@ export async function renderizarEquipe(
             colaborador
         );
 
+        // =====================================
+        // NÍVEL DE ACESSO
+        // =====================================
+
         const tipo =
             document.createElement('select');
 
         tipo.required = true;
+        tipo.disabled = true;
 
         preencherSelect(tipo, []);
 
@@ -595,6 +628,10 @@ export async function renderizarEquipe(
             'Nível de acesso *',
             tipo
         );
+
+        // =====================================
+        // DATA DE EXPIRAÇÃO
+        // =====================================
 
         const expiracao =
             document.createElement('input');
@@ -607,11 +644,14 @@ export async function renderizarEquipe(
             expiracao
         );
 
+        // =====================================
+        // OBSERVAÇÕES
+        // =====================================
+
         const motivo =
             document.createElement('textarea');
 
         motivo.rows = 3;
-
         motivo.maxLength = 10000;
 
         motivo.placeholder =
@@ -623,13 +663,20 @@ export async function renderizarEquipe(
             motivo
         );
 
+        // Controle de concorrência.
+        // Versão 0 representa um novo vínculo.
+
         let versao = 0;
+
+        // =====================================
+        // SELECIONAR COLABORADOR
+        // =====================================
 
         function selecionarColaborador(
             acessoSelecionado = undefined
         ) {
 
-            const candidato = candidatos.find(c =>
+            const selecionado = colaboradores.find(c =>
 
                 mesmoId(
                     c.idUsuario,
@@ -637,18 +684,23 @@ export async function renderizarEquipe(
                 )
             );
 
+            const tiposPermitidos =
+                selecionado?.tiposPermitidos || [];
+
             preencherSelect(
 
                 tipo,
 
-                (candidato?.tiposPermitidos || [])
-                    .map(t => ({
+                tiposPermitidos.map(t => ({
 
-                        value: t,
+                    value: t,
 
-                        label: TIPOS[t] || t
-                    }))
+                    label: TIPOS[t] || t
+                }))
             );
+
+            tipo.disabled =
+                tiposPermitidos.length === 0;
 
             const acesso = acessoSelecionado ??
                 acessos.find(a =>
@@ -661,8 +713,15 @@ export async function renderizarEquipe(
 
             versao = acesso?.versao ?? 0;
 
+            // Não seleciona automaticamente um tipo
+            // de acesso que deixou de ser permitido.
+
             tipo.value =
-                acesso?.tipoAcesso || '';
+                tiposPermitidos.includes(acesso?.tipoAcesso)
+
+                    ? acesso.tipoAcesso
+
+                    : '';
 
             expiracao.value =
                 dataInput(acesso?.dataExpiracao);
@@ -676,6 +735,10 @@ export async function renderizarEquipe(
             () => selecionarColaborador()
         );
 
+        // =====================================
+        // BOTÕES
+        // =====================================
+
         const salvar = elemento(
             'button',
             'Salvar vínculo',
@@ -685,7 +748,7 @@ export async function renderizarEquipe(
         salvar.type = 'submit';
 
         salvar.disabled =
-            candidatos.length === 0;
+            colaboradores.length === 0;
 
         const cancelar = botao(
             'Limpar',
@@ -713,23 +776,30 @@ export async function renderizarEquipe(
 
         form.append(campos, acoes);
 
-        if (!candidatos.length) {
+        // =====================================
+        // SEM COLABORADORES DISPONÍVEIS
+        // =====================================
+
+        if (!colaboradores.length) {
+
+            colaborador.disabled = true;
+
+            expiracao.disabled = true;
+
+            motivo.disabled = true;
 
             form.append(
 
                 elemento(
-
                     'p',
-
-                    'Nenhum colaborador ativo e elegível foi encontrado. Cadastre um colaborador com permissão para visualizar estruturas.',
-
+                    'Nenhum colaborador ativo e elegível foi encontrado. Cadastre um colaborador na página Equipe e permissões.',
                     'int-subtitulo'
                 )
             );
         }
 
         // =====================================
-        // SALVAR
+        // SALVAR VÍNCULO
         // =====================================
 
         form.addEventListener(
@@ -743,55 +813,115 @@ export async function renderizarEquipe(
                     !valido()
                 ) return;
 
+                mensagem();
+
+                // ==============================
+                // VALIDAR COLABORADOR
+                // ==============================
+
+                const selecionado =
+                    colaboradores.find(c =>
+
+                        mesmoId(
+                            c.idUsuario,
+                            colaborador.value
+                        )
+                    );
+
+                if (!selecionado) {
+
+                    mensagem(
+                        'Selecione um colaborador.',
+                        true
+                    );
+
+                    return;
+                }
+
+                // ==============================
+                // VALIDAR NÍVEL DE ACESSO
+                // ==============================
+
+                if (
+                    !selecionado.tiposPermitidos
+                        ?.includes(tipo.value)
+                ) {
+
+                    mensagem(
+                        'Selecione um nível de acesso permitido.',
+                        true
+                    );
+
+                    return;
+                }
+
+                // ==============================
+                // VALIDAR EXPIRAÇÃO
+                // ==============================
+
+                let dataExpiracao = null;
+
+                if (expiracao.value) {
+
+                    const data =
+                        new Date(expiracao.value);
+
+                    if (
+                        Number.isNaN(data.getTime()) ||
+                        data.getTime() <= Date.now()
+                    ) {
+
+                        mensagem(
+                            'A data de expiração deve ser futura.',
+                            true
+                        );
+
+                        expiracao.focus();
+
+                        return;
+                    }
+
+                    dataExpiracao =
+                        data.toISOString();
+                }
+
+                // ==============================
+                // PREPARAR ENVIO
+                // ==============================
+
+                const body = {
+
+                    idUsuario:
+                        colaborador.value,
+
+                    tipoAcesso:
+                        tipo.value,
+
+                    dataExpiracao,
+
+                    motivo:
+                        motivo.value.trim() || null,
+
+                    versao
+                };
+
                 ocupado = true;
 
                 salvar.disabled = true;
+                salvar.textContent = 'Salvando...';
 
                 colaborador.disabled = true;
-
                 tipo.disabled = true;
-
                 expiracao.disabled = true;
-
                 motivo.disabled = true;
-
                 cancelar.disabled = true;
-
-                mensagem();
 
                 try {
 
-                    const body = {
-
-                        idUsuario:
-                            colaborador.value,
-
-                        tipoAcesso:
-                            tipo.value,
-
-                        dataExpiracao:
-                            expiracao.value
-
-                                ? new Date(
-                                    expiracao.value
-                                ).toISOString()
-
-                                : null,
-
-                        motivo:
-                            motivo.value.trim() ||
-                                null,
-
-                        versao
-                    };
-
                     const resultado =
                         await concederAcessoEstrutura(
-
                             ambiente,
-
                             idEstrutura,
-
                             body
                         );
 
@@ -816,16 +946,22 @@ export async function renderizarEquipe(
 
                     ocupado = false;
 
+                    salvar.textContent = 'Salvar vínculo';
+
                     salvar.disabled =
-                        candidatos.length === 0;
+                        colaboradores.length === 0;
 
-                    colaborador.disabled = false;
+                    colaborador.disabled =
+                        colaboradores.length === 0;
 
-                    tipo.disabled = false;
+                    tipo.disabled =
+                        !colaborador.value;
 
-                    expiracao.disabled = false;
+                    expiracao.disabled =
+                        colaboradores.length === 0;
 
-                    motivo.disabled = false;
+                    motivo.disabled =
+                        colaboradores.length === 0;
 
                     cancelar.disabled = false;
                 }
@@ -856,8 +992,11 @@ export async function renderizarEquipe(
 
         if (
             ocupado ||
-            !valido()
-        ) return;
+            !valido() ||
+            acesso.podeRevogar !== true
+        ) {
+            return;
+        }
 
         const motivo = window.prompt(
 
@@ -877,16 +1016,16 @@ export async function renderizarEquipe(
         }
 
         if (
-
             !window.confirm(
                 `Revogar o acesso de ${acesso.nome} a esta estrutura?`
             )
-
-        ) return;
+        ) {
+            return;
+        }
 
         ocupado = true;
 
-        mensagem();
+        mensagem('Revogando acesso...');
 
         try {
 
@@ -900,9 +1039,7 @@ export async function renderizarEquipe(
                     acesso.idAcesso,
 
                     {
-
                         motivo: motivo.trim(),
-
                         versao: acesso.versao
                     }
                 );
@@ -929,6 +1066,10 @@ export async function renderizarEquipe(
             ocupado = false;
         }
     }
+
+    // =========================================
+    // INICIALIZAÇÃO
+    // =========================================
 
     await carregar();
 }

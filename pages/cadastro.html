@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -8,7 +9,16 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#12334E">
+
+    <meta name="description"
+          content="Crie sua conta no PrumoGo! e centralize a gestão técnica das suas estruturas.">
+
     <title>Cadastro | PrumoGo!</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="../assets/logos/prumogo.svg">
 
     <link rel="stylesheet" href="../css/variables.css">
 
@@ -26,603 +36,1127 @@
 
     <main class="auth-container">
 
-        <!-- IDENTIDADE VISUAL -->
+        <!-- =========================================
+             IDENTIDADE VISUAL
+        ========================================== -->
 
         <aside class="auth-brand">
 
             <div class="brand-content">
 
                 <a class="brand cadastro-brand"
-   href="../index.html"
-   aria-label="PrumoGo! - Página inicial">
+                   href="../index.html"
+                   aria-label="PrumoGo! - Página inicial">
 
-    <img src="../assets/logos/prumogo.svg"
-         width="48"
-         height="48"
-         alt="">
+                    <img src="../assets/logos/prumogo.svg"
+                         width="48"
+                         height="48"
+                         alt="">
 
-    Prumo<span>Go!</span>
+                    Prumo<span>Go!</span>
 
-</a>
+                </a>
 
-                <p>ENGENHARIA CONECTADA</p>
+                <p class="brand-eyebrow">
+                    ENGENHARIA CONECTADA
+                </p>
 
                 <h2>
-                    Transforme suas inspeções
-                    em inteligência técnica.
+                    Construa hoje o histórico
+                    técnico de amanhã.
                 </h2>
 
                 <p>
-                    Gerencie estruturas, inspeções,
-                    ocorrências e relatórios em uma
-                    única plataforma.
+                    Centralize informações, acompanhe a
+                    evolução das estruturas e conecte
+                    profissionais em um único ambiente
+                    de trabalho.
                 </p>
 
                 <ul class="brand-features">
 
-                    <li>✓ Gestão de inspeções técnicas</li>
+                    <li>
+                        <span aria-hidden="true">✓</span>
+                        Inspeções multidisciplinares
+                    </li>
 
-                    <li>✓ Monitoramento de ocorrências</li>
+                    <li>
+                        <span aria-hidden="true">✓</span>
+                        Prontuário técnico evolutivo
+                    </li>
 
-                    <li>✓ Plantas interativas</li>
+                    <li>
+                        <span aria-hidden="true">✓</span>
+                        Rastreabilidade de ocorrências
+                    </li>
 
-                    <li>✓ Biblioteca de normas técnicas</li>
+                    <li>
+                        <span aria-hidden="true">✓</span>
+                        Gestão de intervenções
+                    </li>
 
-                    <li>✓ Relatórios personalizados</li>
+                    <li>
+                        <span aria-hidden="true">✓</span>
+                        Relatórios técnicos integrados
+                    </li>
 
                 </ul>
 
-                <small>
-                    Inspecione. Registre.
-                    Acompanhe. Evolua.
-                </small>
+                <div class="brand-footer">
+
+                    <small>
+                        Inspecione. Registre.
+                        Acompanhe. Evolua.
+                    </small>
+
+                    <p>Uma solução FourByte.</p>
+
+                </div>
 
             </div>
 
         </aside>
 
-        <!-- ÁREA DE CADASTRO -->
+        <!-- =========================================
+             ÁREA DE CADASTRO
+        ========================================== -->
 
         <section class="auth-content">
 
             <div class="auth-card">
 
+                <a href="../index.html"
+                   class="auth-back">
+
+                    <span aria-hidden="true">←</span>
+                    Voltar ao início
+
+                </a>
+
                 <header class="auth-header">
+
+                    <span class="auth-eyebrow">
+                        COMECE AGORA
+                    </span>
 
                     <h2>Crie sua conta</h2>
 
                     <p>
-                        Comece a utilizar o PrumoGo!
+                        Seu próximo passo para uma
+                        engenharia mais conectada.
                     </p>
 
                 </header>
 
                 <form id="cadastro">
 
-                    <!-- MODALIDADE -->
+                    <!-- =================================
+                         PROGRESSO DO CADASTRO
+                    ================================== -->
 
-                    <h3>
-                        Como deseja utilizar a plataforma?
-                    </h3>
+                    <nav id="cadastro-progress"
+                         class="cadastro-progress"
+                         aria-label="Etapas do cadastro"
+                         hidden>
 
-                    <div class="account-types">
+                        <div class="cadastro-progress-item ativa"
+                             data-progress="1"
+                             aria-current="step">
 
-                        <label class="account-option">
+                            <span class="cadastro-progress-number">
+                                1
+                            </span>
 
-                            <input
-                                type="radio"
-                                name="tipoConta"
-                                value="AUTONOMO"
-                                checked
-                            >
+                            <span>Modalidade</span>
+
+                        </div>
+
+                        <div class="cadastro-progress-item"
+                             data-progress="2">
+
+                            <span class="cadastro-progress-number">
+                                2
+                            </span>
+
+                            <span>Dados pessoais</span>
+
+                        </div>
+
+                        <div class="cadastro-progress-item"
+                             data-progress="3">
+
+                            <span class="cadastro-progress-number">
+                                3
+                            </span>
+
+                            <span>Identificação</span>
+
+                        </div>
+
+                        <div class="cadastro-progress-item"
+                             data-progress="4">
+
+                            <span class="cadastro-progress-number">
+                                4
+                            </span>
+
+                            <span>Segurança</span>
+
+                        </div>
+
+                    </nav>
+
+                    <div id="cadastro-progress-info"
+                         class="cadastro-progress-info"
+                         hidden>
+
+                        <span id="etapa-atual">
+                            Etapa 1 de 4
+                        </span>
+
+                        <span id="etapa-percentual">
+                            25%
+                        </span>
+
+                        <div class="cadastro-progress-track">
+
+                            <div id="cadastro-progress-bar"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =================================
+                         ETAPA 1 - MODALIDADE
+                    ================================== -->
+
+                    <section class="cadastro-etapa"
+                             id="etapa-modalidade"
+                             data-etapa="1">
+
+                        <div class="etapa-header">
+
+                            <h3>
+                                Como deseja utilizar
+                                o PrumoGo!?
+                            </h3>
+
+                            <p>
+                                Escolha a modalidade adequada
+                                à sua atuação.
+                            </p>
+
+                        </div>
+
+                        <div class="account-types">
+
+                            <!-- AUTÔNOMO -->
+
+                            <label class="account-option">
+
+                                <input type="radio"
+                                       name="tipoConta"
+                                       value="AUTONOMO"
+                                       checked>
+
+                                <span class="account-icon"
+                                      aria-hidden="true">
+
+                                    <svg width="28"
+                                         height="28"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                                        <circle cx="12"
+                                                cy="7"
+                                                r="4"/>
+
+                                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <strong>
+                                    Profissional autônomo
+                                </strong>
+
+                                <small>
+                                    Gerencie seus clientes,
+                                    estruturas e inspeções em
+                                    um ambiente próprio.
+                                </small>
+
+                            </label>
+
+                            <!-- EMPRESA -->
+
+                            <label class="account-option">
+
+                                <input type="radio"
+                                       name="tipoConta"
+                                       value="EMPRESA">
+
+                                <span class="account-icon"
+                                      aria-hidden="true">
+
+                                    <svg width="28"
+                                         height="28"
+                                         viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.7"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round">
+
+                                        <rect x="4"
+                                              y="3"
+                                              width="16"
+                                              height="18"
+                                              rx="2"/>
+
+                                        <path d="M9 21v-4h6v4"/>
+
+                                        <path d="M8 7h2m4 0h2
+                                                 M8 11h2m4 0h2"/>
+
+                                    </svg>
+
+                                </span>
+
+                                <strong>Empresa</strong>
+
+                                <small>
+                                    Organize equipes, estruturas
+                                    e operações técnicas em um
+                                    ambiente compartilhado.
+                                </small>
+
+                            </label>
+
+                        </div>
+
+                        <div class="cadastro-info">
 
                             <strong>
-                                Profissional autônomo
+                                Faz parte de uma equipe?
                             </strong>
 
-                            <small>
-                                Gerencie suas próprias inspeções.
-                            </small>
+                            <p>
+                                Se sua empresa já possui um
+                                ambiente no PrumoGo!, solicite
+                                seu acesso ao administrador.
+                                Não é necessário criar outro
+                                ambiente de trabalho.
+                            </p>
 
-                        </label>
-
-                        <label class="account-option">
-
-                            <input
-                                type="radio"
-                                name="tipoConta"
-                                value="EMPRESA"
-                            >
-
-                            <strong>Empresa</strong>
-
-                            <small>
-                                Gerencie equipes e operações.
-                            </small>
-
-                        </label>
-
-                    </div>
-
-                    <!-- DADOS PESSOAIS -->
-
-                    <h3 id="titulo-pessoal">
-                        Dados pessoais
-                    </h3>
-
-                    <div class="form-grid">
-
-                        <div class="form-group full-width">
-
-                            <label for="nome">
-                                Nome completo *
-                            </label>
-
-                            <input
-                                type="text"
-                                id="nome"
-                                minlength="3"
-                                maxlength="150"
-                                autocomplete="name"
-                                required
-                            >
+                            <a href="login.html">
+                                Já recebi minhas credenciais
+                            </a>
 
                         </div>
 
-                        <div class="form-group full-width">
+                    </section>
 
-                            <label for="email">
-                                E-mail *
-                            </label>
+                    <!-- =================================
+                         ETAPA 2 - DADOS PESSOAIS
+                    ================================== -->
 
-                            <input
-                                type="email"
-                                id="email"
-                                maxlength="254"
-                                autocomplete="email"
-                                required
-                            >
+                    <section class="cadastro-etapa"
+                             id="etapa-pessoal"
+                             data-etapa="2">
 
-                        </div>
+                        <div class="etapa-header">
 
-                        <!-- CPF -->
+                            <h3 id="titulo-pessoal">
+                                Dados pessoais
+                            </h3>
 
-                        <div class="form-group">
-
-                            <label for="cpf">
-                                CPF *
-                            </label>
-
-                            <input
-                                type="text"
-                                id="cpf"
-                                maxlength="14"
-                                inputmode="numeric"
-                                placeholder="000.000.000-00"
-                                aria-describedby="cpf-feedback"
-                                required
-                            >
-
-                            <small
-                                id="cpf-feedback"
-                                class="field-feedback"
-                                aria-live="polite">
-
-                                Informe os 11 dígitos do CPF.
-
-                            </small>
+                            <p>
+                                Informe os dados do titular
+                                da conta.
+                            </p>
 
                         </div>
-
-                        <!-- TELEFONE -->
-
-                        <div class="form-group">
-
-                            <label for="telefone">
-                                Telefone *
-                            </label>
-
-                            <input
-                                type="tel"
-                                id="telefone"
-                                maxlength="15"
-                                autocomplete="tel-national"
-                                placeholder="(00) 00000-0000"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-                    <!-- PROFISSIONAL AUTÔNOMO -->
-
-                    <fieldset id="dados-autonomo">
-
-                        <h3>Dados profissionais</h3>
 
                         <div class="form-grid">
 
+                            <!-- NOME -->
+
                             <div class="form-group full-width">
 
-                                <label for="nomeAmbiente">
-                                    Nome do ambiente de trabalho *
+                                <label for="nome">
+                                    Nome completo *
                                 </label>
 
-                                <input
-                                    type="text"
-                                    id="nomeAmbiente"
-                                    maxlength="150"
-                                    placeholder="Ex.: Engenharia Silva"
-                                    required
-                                >
+                                <input type="text"
+                                       id="nome"
+                                       minlength="3"
+                                       maxlength="150"
+                                       autocomplete="name"
+                                       placeholder="Seu nome completo"
+                                       required>
 
                             </div>
 
+                            <!-- E-MAIL -->
+
                             <div class="form-group full-width">
 
-                                <label for="profissao">
-                                    Profissão *
+                                <label for="email">
+                                    E-mail *
                                 </label>
 
-                                <select
-                                    id="profissao"
-                                    required>
+                                <input type="email"
+                                       id="email"
+                                       maxlength="254"
+                                       autocomplete="email"
+                                       placeholder="nome@exemplo.com"
+                                       required>
 
-                                    <option value="">
-                                        Carregando profissões...
-                                    </option>
+                            </div>
 
-                                </select>
+                            <!-- CPF -->
+
+                            <div class="form-group">
+
+                                <label for="cpf">
+                                    CPF *
+                                </label>
+
+                                <input type="text"
+                                       id="cpf"
+                                       maxlength="14"
+                                       inputmode="numeric"
+                                       placeholder="000.000.000-00"
+                                       aria-describedby="cpf-feedback"
+                                       required>
+
+                                <small id="cpf-feedback"
+                                       class="field-feedback"
+                                       aria-live="polite">
+
+                                    Informe os 11 dígitos do CPF.
+
+                                </small>
+
+                            </div>
+
+                            <!-- TELEFONE -->
+
+                            <div class="form-group">
+
+                                <label for="telefone">
+                                    Telefone *
+                                </label>
+
+                                <input type="tel"
+                                       id="telefone"
+                                       maxlength="15"
+                                       autocomplete="tel-national"
+                                       placeholder="(00) 00000-0000"
+                                       required>
 
                             </div>
 
                         </div>
 
-                        <!-- REGISTRO PROFISSIONAL -->
+                        <div class="cadastro-info">
 
-                        <fieldset
-                            id="dados-registro"
-                            hidden
-                            disabled>
+                            <strong>
+                                Identificação da conta
+                            </strong>
+
+                            <p>
+                                Seus dados são utilizados para
+                                identificar sua conta e seus
+                                vínculos na plataforma.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- =================================
+                         ETAPA 3 - IDENTIFICAÇÃO
+                    ================================== -->
+
+                    <section class="cadastro-etapa"
+                             id="etapa-identificacao"
+                             data-etapa="3">
+
+                        <!-- PROFISSIONAL AUTÔNOMO -->
+
+                        <fieldset id="dados-autonomo">
+
+                            <div class="etapa-header">
+
+                                <h3>Dados profissionais</h3>
+
+                                <p>
+                                    Configure seu ambiente
+                                    de trabalho e informe
+                                    sua atuação profissional.
+                                </p>
+
+                            </div>
 
                             <div class="form-grid">
 
-                                <div class="form-group">
+                                <div class="form-group full-width">
 
-                                    <label for="conselho">
-                                        Conselho profissional *
+                                    <label for="nomeAmbiente">
+                                        Nome do ambiente de trabalho *
                                     </label>
 
-                                    <select
-                                        id="conselho"
-                                        required>
-                                    </select>
+                                    <input type="text"
+                                           id="nomeAmbiente"
+                                           maxlength="150"
+                                           placeholder="Ex.: Engenharia Silva"
+                                           required>
+
+                                    <small class="field-feedback">
+                                        Nome utilizado para identificar
+                                        seu espaço de trabalho.
+                                    </small>
 
                                 </div>
 
-                                <div class="form-group">
+                                <div class="form-group full-width">
 
-                                    <label for="ufRegistro">
-                                        UF do registro *
+                                    <label for="profissao">
+                                        Profissão *
                                     </label>
 
-                                    <select
-                                        id="ufRegistro"
-                                        required>
+                                    <select id="profissao"
+                                            required>
 
                                         <option value="">
-                                            Selecione
+                                            Carregando profissões...
                                         </option>
 
                                     </select>
 
                                 </div>
 
-                                <div class="form-group full-width">
+                            </div>
 
-                                    <label
-                                        id="label-registro"
-                                        for="numeroRegistro">
+                            <!-- REGISTRO PROFISSIONAL -->
 
-                                        Registro profissional *
+                            <fieldset id="dados-registro"
+                                      hidden
+                                      disabled>
 
-                                    </label>
+                                <div class="form-grid">
 
-                                    <input
-                                        type="text"
-                                        id="numeroRegistro"
-                                        maxlength="50"
-                                        required
-                                    >
+                                    <div class="form-group">
 
-                                    <small
-                                        id="registro-ajuda"
-                                        class="field-feedback">
-                                    </small>
+                                        <label for="conselho">
+                                            Conselho profissional *
+                                        </label>
+
+                                        <select id="conselho"
+                                                required>
+
+                                            <option value="">
+                                                Selecione
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label for="ufRegistro">
+                                            UF do registro *
+                                        </label>
+
+                                        <select id="ufRegistro"
+                                                required>
+
+                                            <option value="">
+                                                Selecione
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="form-group full-width">
+
+                                        <label id="label-registro"
+                                               for="numeroRegistro">
+
+                                            Registro profissional *
+
+                                        </label>
+
+                                        <input type="text"
+                                               id="numeroRegistro"
+                                               maxlength="50"
+                                               aria-describedby="registro-ajuda"
+                                               required>
+
+                                        <small id="registro-ajuda"
+                                               class="field-feedback">
+
+                                        </small>
+
+                                    </div>
+
+                                    <!-- RNP -->
+
+                                    <div class="form-group full-width"
+                                         id="campo-rnp"
+                                         hidden>
+
+                                        <label for="rnp">
+                                            Registro Nacional
+                                            Profissional *
+                                        </label>
+
+                                        <input type="text"
+                                               id="rnp"
+                                               maxlength="10"
+                                               inputmode="numeric"
+                                               placeholder="0000000000"
+                                               aria-describedby="rnp-feedback"
+                                               disabled>
+
+                                        <small id="rnp-feedback"
+                                               class="field-feedback"
+                                               aria-live="polite">
+
+                                            Informe os 10 dígitos do RNP.
+
+                                        </small>
+
+                                    </div>
 
                                 </div>
 
-                                <!-- RNP -->
+                            </fieldset>
 
-                                <div
-                                    class="form-group full-width"
-                                    id="campo-rnp"
-                                    hidden>
+                            <label class="checkbox-group">
 
-                                    <label for="rnp">
-                                        Registro Nacional Profissional *
-                                    </label>
+                                <input type="checkbox"
+                                       id="declaracaoProfissional"
+                                       required>
 
-                                    <input
-                                        type="text"
-                                        id="rnp"
-                                        maxlength="10"
-                                        inputmode="numeric"
-                                        placeholder="0000000000"
-                                        aria-describedby="rnp-feedback"
-                                        disabled
-                                    >
+                                <span>
+                                    Declaro que as informações
+                                    profissionais fornecidas
+                                    são verdadeiras.
+                                </span>
 
-                                    <small
-                                        id="rnp-feedback"
-                                        class="field-feedback"
-                                        aria-live="polite">
+                            </label>
 
-                                        Informe os 10 dígitos do RNP.
+                            <div class="cadastro-info">
 
-                                    </small>
+                                <strong>
+                                    Registro profissional
+                                </strong>
 
-                                </div>
+                                <p>
+                                    A declaração de veracidade
+                                    não substitui a verificação
+                                    do registro junto ao
+                                    conselho competente.
+                                </p>
 
                             </div>
 
                         </fieldset>
 
-                        <label class="checkbox-group">
+                        <!-- =================================
+                             DADOS EMPRESARIAIS
+                        ================================== -->
 
-                            <input
-                                type="checkbox"
-                                id="declaracaoProfissional"
-                                required
-                            >
+                        <fieldset id="dados-empresa"
+                                  hidden
+                                  disabled>
 
-                            <span>
+                            <div class="etapa-header">
 
-                                Declaro que as informações
-                                profissionais fornecidas
-                                são verdadeiras.
+                                <h3>Dados empresariais</h3>
 
-                            </span>
+                                <p>
+                                    Identifique sua empresa
+                                    e configure o ambiente
+                                    de trabalho.
+                                </p>
 
-                        </label>
+                            </div>
 
-                    </fieldset>
+                            <div class="form-grid">
 
-                    <!-- DADOS EMPRESARIAIS -->
+                                <!-- CONSULTA CNPJ -->
 
-                    <fieldset
-                        id="dados-empresa"
-                        hidden
-                        disabled>
+                                <div class="form-group full-width">
 
-                        <h3>Dados empresariais</h3>
+                                    <label for="cnpj">
+                                        CNPJ *
+                                    </label>
+
+                                    <div class="cnpj-consulta">
+
+                                        <input type="text"
+                                               id="cnpj"
+                                               maxlength="18"
+                                               placeholder="00.000.000/0000-00"
+                                               autocomplete="off"
+                                               autocapitalize="characters"
+                                               spellcheck="false"
+                                               aria-describedby="cnpj-feedback"
+                                               required>
+
+                                        <button type="button"
+                                                id="btnConsultarCnpj"
+                                                class="btn-consultar-cnpj">
+
+                                            <svg width="17"
+                                                 height="17"
+                                                 viewBox="0 0 24 24"
+                                                 fill="none"
+                                                 stroke="currentColor"
+                                                 stroke-width="2"
+                                                 stroke-linecap="round">
+
+                                                <circle cx="11"
+                                                        cy="11"
+                                                        r="7"/>
+
+                                                <path d="m16 16 5 5"/>
+
+                                            </svg>
+
+                                            Consultar
+
+                                        </button>
+
+                                    </div>
+
+                                    <small id="cnpj-feedback"
+                                           class="field-feedback"
+                                           aria-live="polite">
+
+                                        Consulte o CNPJ para
+                                        preencher os dados
+                                        da empresa.
+
+                                    </small>
+
+                                </div>
+
+                                <!-- RAZÃO SOCIAL -->
+
+                                <div class="form-group full-width">
+
+                                    <label for="razaoSocial">
+                                        Razão social *
+                                    </label>
+
+                                    <input type="text"
+                                           id="razaoSocial"
+                                           maxlength="200"
+                                           autocomplete="organization"
+                                           placeholder="Razão social da empresa"
+                                           required>
+
+                                </div>
+
+                                <!-- NOME FANTASIA -->
+
+                                <div class="form-group full-width">
+
+                                    <label for="nomeFantasia">
+                                        Nome fantasia *
+                                    </label>
+
+                                    <input type="text"
+                                           id="nomeFantasia"
+                                           maxlength="150"
+                                           placeholder="Nome comercial da empresa"
+                                           required>
+
+                                </div>
+
+                                <!-- TELEFONE EMPRESARIAL -->
+
+                                <div class="form-group full-width">
+
+                                    <label for="telefoneEmpresa">
+                                        Telefone da empresa
+                                    </label>
+
+                                    <input type="tel"
+                                           id="telefoneEmpresa"
+                                           maxlength="20"
+                                           placeholder="(00) 0000-0000">
+
+                                </div>
+
+                            </div>
+
+                            <div class="cadastro-info">
+
+                                <strong>
+                                    Consulta cadastral
+                                </strong>
+
+                                <p>
+                                    Os dados poderão ser
+                                    preenchidos por meio de
+                                    uma consulta à BrasilAPI.
+                                    Confira as informações
+                                    antes de continuar.
+                                </p>
+
+                                <small>
+                                    Se a consulta estiver
+                                    indisponível, preencha
+                                    os campos manualmente.
+                                    A consulta não comprova
+                                    representação legal.
+                                </small>
+
+                            </div>
+
+                        </fieldset>
+
+                    </section>
+
+                    <!-- =================================
+                         ETAPA 4 - SEGURANÇA
+                    ================================== -->
+
+                    <section class="cadastro-etapa"
+                             id="etapa-seguranca"
+                             data-etapa="4">
+
+                        <div class="etapa-header">
+
+                            <h3>Segurança da conta</h3>
+
+                            <p>
+                                Defina uma senha para
+                                proteger seu acesso ao
+                                PrumoGo!.
+                            </p>
+
+                        </div>
 
                         <div class="form-grid">
 
-                            <div class="form-group full-width">
-
-                                <label for="razaoSocial">
-                                    Razão social *
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="razaoSocial"
-                                    maxlength="200"
-                                    required
-                                >
-
-                            </div>
+                            <!-- SENHA -->
 
                             <div class="form-group full-width">
 
-                                <label for="nomeFantasia">
-                                    Nome fantasia *
+                                <label for="senha">
+                                    Senha *
                                 </label>
 
-                                <input
-                                    type="text"
-                                    id="nomeFantasia"
-                                    maxlength="150"
-                                    required
-                                >
+                                <div class="password-field">
+
+                                    <input type="password"
+                                           id="senha"
+                                           minlength="8"
+                                           maxlength="128"
+                                           autocomplete="new-password"
+                                           placeholder="Mínimo de 8 caracteres"
+                                           aria-describedby="req-length"
+                                           required>
+
+                                    <button type="button"
+                                            data-toggle="senha"
+                                            aria-controls="senha"
+                                            aria-pressed="false">
+
+                                        Mostrar
+
+                                    </button>
+
+                                </div>
 
                             </div>
 
-                            <div class="form-group">
+                            <!-- INDICADOR DE FORÇA -->
 
-                                <label for="cnpj">
-                                    CNPJ *
-                                </label>
+                            <div class="password-strength full-width">
 
-                                <input
-                                    type="text"
-                                    id="cnpj"
-                                    maxlength="18"
-                                    placeholder="00.000.000/0000-00"
-                                    required
-                                >
+                                <div class="strength-header">
+
+                                    <span>Força estimada da senha</span>
+
+                                    <strong id="strength-label">
+                                        Não informada
+                                    </strong>
+
+                                </div>
+
+                                <div class="strength-track"
+                                     role="meter"
+                                     id="strength-meter"
+                                     aria-label="Força estimada da senha"
+                                     aria-valuemin="0"
+                                     aria-valuemax="4"
+                                     aria-valuenow="0">
+
+                                    <div id="strength-bar"></div>
+
+                                </div>
+
+                                <small>
+                                    Prefira senhas longas
+                                    e difíceis de adivinhar.
+                                </small>
 
                             </div>
 
-                            <div class="form-group">
+                            <!-- CONFIRMAÇÃO -->
 
-                                <label for="telefoneEmpresa">
-                                    Telefone da empresa
+                            <div class="form-group full-width">
+
+                                <label for="confirmarSenha">
+                                    Confirmar senha *
                                 </label>
 
-                                <input
-                                    type="tel"
-                                    id="telefoneEmpresa"
-                                    maxlength="20"
-                                >
+                                <div class="password-field">
+
+                                    <input type="password"
+                                           id="confirmarSenha"
+                                           minlength="8"
+                                           maxlength="128"
+                                           autocomplete="new-password"
+                                           placeholder="Repita sua senha"
+                                           aria-describedby="req-match"
+                                           required>
+
+                                    <button type="button"
+                                            data-toggle="confirmarSenha"
+                                            aria-controls="confirmarSenha"
+                                            aria-pressed="false">
+
+                                        Mostrar
+
+                                    </button>
+
+                                </div>
 
                             </div>
 
                         </div>
 
-                    </fieldset>
+                        <!-- REQUISITOS DA SENHA -->
 
-                    <!-- SEGURANÇA -->
+                        <div class="password-requirements">
 
-                    <h3>Segurança da conta</h3>
+                            <p id="req-length">
+                                ○ Pelo menos 8 caracteres
+                            </p>
 
-                    <div class="form-grid">
-
-                        <div class="form-group full-width">
-
-                            <label for="senha">
-                                Senha *
-                            </label>
-
-                            <div class="password-field">
-
-                                <input
-                                    type="password"
-                                    id="senha"
-                                    minlength="4"
-                                    maxlength="128"
-                                    autocomplete="new-password"
-                                    required
-                                >
-
-                                <button
-                                    type="button"
-                                    data-toggle="senha"
-                                    aria-pressed="false">
-
-                                    Mostrar
-
-                                </button>
-
-                            </div>
+                            <p id="req-match">
+                                ○ As senhas devem coincidir
+                            </p>
 
                         </div>
 
-                        <div class="form-group full-width">
+                        <!-- PRIVACIDADE -->
 
-                            <label for="confirmarSenha">
-                                Confirmar senha *
-                            </label>
+                        <div class="cadastro-privacidade">
 
-                            <div class="password-field">
+                            <div class="privacidade-header">
 
-                                <input
-                                    type="password"
-                                    id="confirmarSenha"
-                                    minlength="4"
-                                    maxlength="128"
-                                    autocomplete="new-password"
-                                    required
-                                >
+                                <svg width="22"
+                                     height="22"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.7"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true">
 
-                                <button
-                                    type="button"
-                                    data-toggle="confirmarSenha"
-                                    aria-pressed="false">
+                                    <rect x="4"
+                                          y="11"
+                                          width="16"
+                                          height="10"
+                                          rx="2"/>
 
-                                    Mostrar
+                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
 
-                                </button>
+                                </svg>
+
+                                <strong>
+                                    Privacidade e segurança
+                                </strong>
 
                             </div>
 
+                            <p>
+                                As informações fornecidas
+                                neste cadastro são utilizadas
+                                para identificação da conta,
+                                organização do ambiente de
+                                trabalho e controle de acesso.
+                            </p>
+
                         </div>
 
-                    </div>
+                    </section>
 
-                    <!-- REQUISITOS -->
+                    <!-- =================================
+                         MENSAGENS DO SISTEMA
+                    ================================== -->
 
-                    <div class="password-requirements">
-
-                        <p id="req-length">
-                            ○ Pelo menos 4 caracteres
-                        </p>
-
-                        <p id="req-match">
-                            ○ As senhas devem coincidir
-                        </p>
+                    <div id="message"
+                         class="message"
+                         role="status"
+                         aria-live="polite">
 
                     </div>
 
-                    <!-- MENSAGENS -->
+                    <!-- =================================
+                         NAVEGAÇÃO ENTRE ETAPAS
+                    ================================== -->
 
-                    <div
-                        id="message"
-                        class="message"
-                        role="status"
-                        aria-live="polite">
+                    <div class="cadastro-navigation">
+
+                        <button type="button"
+                                id="btnVoltar"
+                                class="cadastro-voltar"
+                                hidden>
+
+                            ← Voltar
+
+                        </button>
+
+                        <button type="button"
+                                id="btnContinuar"
+                                class="btn btn-primary"
+                                hidden>
+
+                            Continuar →
+
+                        </button>
+
+                        <button type="submit"
+                                id="btnCadastro"
+                                class="btn btn-primary btn-block">
+
+                            Criar conta profissional
+
+                        </button>
+
                     </div>
 
-                    <!-- BOTÃO -->
-
-                    <button
-                        type="submit"
-                        id="btnCadastro"
-                        class="btn btn-primary btn-block">
-
-                        Criar conta profissional
-
-                    </button>
+                    <!-- LOGIN -->
 
                     <p class="switch">
 
                         Já possui uma conta?
 
-                        <a href="login.html">Entrar</a>
+                        <a href="login.html">
+                            Entrar
+                        </a>
 
                     </p>
 
                 </form>
 
-                <!-- CADASTRO CONCLUÍDO -->
+                <!-- =====================================
+                     CADASTRO CONCLUÍDO
+                ====================================== -->
 
-                <section
-                    id="cadastro-sucesso"
-                    class="success-panel"
-                    hidden>
+                <section id="cadastro-sucesso"
+                         class="success-panel"
+                         aria-labelledby="sucesso-titulo"
+                         hidden>
 
-                    <div class="success-icon">✓</div>
+                    <div class="success-icon">
 
-                    <h2>Conta criada com sucesso!</h2>
+                        <svg width="42"
+                             height="42"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
 
-                    <p>Bem-vindo ao PrumoGo!</p>
+                            <circle cx="12"
+                                    cy="12"
+                                    r="10"/>
+
+                            <path d="m7 12 3 3 7-7"/>
+
+                        </svg>
+
+                    </div>
+
+                    <span class="success-eyebrow">
+                        CADASTRO CONCLUÍDO
+                    </span>
+
+                    <h2 id="sucesso-titulo">
+                        Bem-vindo ao PrumoGo!
+                    </h2>
 
                     <p>
-                        Sua conta foi cadastrada com o e-mail:
+                        Sua conta foi criada com sucesso.
                     </p>
 
-                    <strong id="email-cadastrado"></strong>
+                    <div class="success-account">
+
+                        <small>E-mail cadastrado</small>
+
+                        <strong id="email-cadastrado"></strong>
+
+                    </div>
 
                     <p>
-                        Seu ambiente de trabalho está pronto.
-                        Você já pode acessar a plataforma.
+                        Seu ambiente de trabalho está
+                        pronto. Você já pode acessar
+                        a plataforma e iniciar sua
+                        jornada técnica.
                     </p>
 
-                    <a
-                        href="login.html"
-                        class="btn btn-primary btn-block">
+                    <a href="login.html"
+                       class="btn btn-primary btn-block">
 
-                        Acessar minha conta
+                        Acessar minha conta →
+
+                    </a>
+
+                    <a href="../index.html"
+                       class="success-home">
+
+                        Voltar à página inicial
 
                     </a>
 
                 </section>
 
+                <!-- =====================================
+                     RODAPÉ
+                ====================================== -->
+
                 <footer class="auth-footer">
 
-                    © 2026 PrumoGo! — FourByte
+                    <p>
+                        © 2026 PrumoGo! — FourByte
+                    </p>
+
+                    <small>
+                        Inspecione. Registre.
+                        Acompanhe. Evolua.
+                    </small>
 
                 </footer>
 
@@ -632,11 +1166,12 @@
 
     </main>
 
-    <!-- JAVASCRIPT -->
+    <!-- =============================================
+         JAVASCRIPT
+    ============================================== -->
 
-    <script
-        type="module"
-        src="../js/pages/cadastro.js">
+    <script type="module"
+            src="../js/pages/cadastro.js">
     </script>
 
 </body>

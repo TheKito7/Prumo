@@ -5,11 +5,15 @@
 
 import { requisicao } from './api.js';
 
+// =============================================
+// ROTA BASE
+// =============================================
+
 function rota(idAmbiente, idEstrutura) {
 
     return `/ambientes/${encodeURIComponent(idAmbiente)}` +
         `/estruturas/${encodeURIComponent(idEstrutura)}` +
-        `/acessos`;
+        `/equipe`;
 }
 
 // =============================================

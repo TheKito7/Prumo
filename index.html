@@ -1,647 +1,200 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <meta name="description"
-          content="PrumoGo! Plataforma de gestão de inspeções técnicas multidisciplinares e prontuários digitais evolutivos.">
-
-    <title>PrumoGo! | Engenharia conectada</title>
-
-    <link rel="icon"
-          href="assets/logos/prumogo.svg"
-          type="image/svg+xml">
-
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages/landing.css">
-
-    <link rel="manifest" href="manifest.json">
-
-    <meta name="theme-color" content="#12334e">
-
-    <script src="js/pages/landing.js" defer></script>
-
-    <script type="module" src="js/core/pwa.js"></script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PrumoGo! Prontuário técnico digital para centralizar inspeções, ocorrências, evidências, intervenções e o histórico de estruturas.">
+  <meta name="theme-color" content="#12334e">
+  <title>PrumoGo! | Prontuário técnico digital</title>
+  <link rel="icon" href="assets/logos/prumogo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/landing.css">
+  <script src="js/pages/landing.js" defer></script>
+  <script type="module" src="js/core/pwa.js"></script>
 </head>
-
 <body class="landing">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
+    <div class="landing-container nav-wrap">
+      <a class="brand" href="index.html" aria-label="PrumoGo!, início"><img src="assets/logos/prumogo.svg" alt="" width="40" height="40">Prumo<span>Go!</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu" hidden>☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navegação principal">
+        <a href="#solucoes">Soluções</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#funcionamento">Como funciona</a>
+        <a class="landing-button solid" href="pages/login.html">Entrar</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- =====================================
-         CABEÇALHO
-    ====================================== -->
-
-    <header class="site-header">
-
-        <div class="landing-container nav-wrap">
-
-            <a class="brand"
-               href="index.html"
-               aria-label="PrumoGo, início">
-
-                <img src="assets/logos/prumogo.svg"
-                     alt=""
-                     width="40"
-                     height="40">
-
-                Prumo<span>Go!</span>
-
-            </a>
-
-            <button class="menu-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="site-nav"
-                    aria-label="Abrir menu">
-
-                ☰
-
-            </button>
-
-            <nav id="site-nav"
-                 class="site-nav"
-                 aria-label="Navegação principal">
-
-                <a href="#solucoes">Soluções</a>
-
-                <a href="#especialidades">Especialidades</a>
-
-                <a href="#funcionamento">Como funciona</a>
-
-                <a class="landing-button solid"
-                   href="pages/login.html">
-
-                    Acessar plataforma
-
-                </a>
-
-            </nav>
-
+  <main id="conteudo" tabindex="-1">
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <div class="landing-container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PRONTUÁRIO TÉCNICO DIGITAL</p>
+          <h1 id="titulo-hero">Engenharia conectada.<br><span>Inspeções inteligentes.</span></h1>
+          <p class="hero-description">Centralize inspeções, ocorrências, evidências e intervenções em um único prontuário digital. Acompanhe a evolução de cada estrutura e preserve seu histórico técnico.</p>
+          <div class="hero-actions">
+            <a class="landing-button solid" href="pages/cadastro.html">Criar conta <span aria-hidden="true">→</span></a>
+            <a class="landing-button outline" href="#solucoes">Conhecer a plataforma</a>
+          </div>
+          <p class="hero-note">Inspecione. Registre. Acompanhe. Evolua.</p>
         </div>
 
-    </header>
-
-    <main>
-
-        <!-- =====================================
-             APRESENTAÇÃO
-        ====================================== -->
-
-        <section class="hero" id="inicio">
-
-            <div class="landing-container hero-grid">
-
-                <div class="hero-copy">
-
-                    <p class="eyebrow">
-                        TECNOLOGIA APLICADA À ENGENHARIA
-                    </p>
-
-                    <h1>
-
-                        Engenharia conectada.<br>
-
-                        <span>Inspeções inteligentes.</span>
-
-                    </h1>
-
-                    <p class="hero-description">
-
-                        Transforme inspeções em conhecimento técnico.
-                        Centralize evidências, acompanhe ocorrências
-                        e preserve o histórico de imóveis, estruturas
-                        e equipamentos em um prontuário digital evolutivo.
-
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a class="landing-button solid"
-                           href="pages/cadastro.html">
-
-                            Começar agora
-
-                            <span aria-hidden="true">→</span>
-
-                        </a>
-
-                        <a class="landing-button outline"
-                           href="#solucoes">
-
-                            Conhecer soluções
-
-                        </a>
-
-                    </div>
-
-                    <p class="hero-note">
-
-                        Inspecione. Registre. Acompanhe. Evolua.
-
-                    </p>
-
-                </div>
-
-                <!-- Prévia ilustrativa do painel -->
-
-                <div class="preview"
-                     aria-label="Demonstração fictícia do painel">
-
-                    <div class="preview-top">
-
-                        <span class="preview-brand">
-                            PrumoGo!
-                        </span>
-
-                        <span class="demo-label">
-                            DEMONSTRAÇÃO
-                        </span>
-
-                    </div>
-
-                    <h2>Visão geral</h2>
-
-                    <p>Monitoramento técnico integrado</p>
-
-                    <div class="metrics">
-
-                        <div>
-
-                            <small>Estruturas</small>
-
-                            <strong>48</strong>
-
-                        </div>
-
-                        <div>
-
-                            <small>Inspeções</small>
-
-                            <strong>126</strong>
-
-                        </div>
-
-                        <div>
-
-                            <small>Ocorrências</small>
-
-                            <strong>37</strong>
-
-                        </div>
-
-                        <div>
-
-                            <small>Relatórios</small>
-
-                            <strong>84</strong>
-
-                        </div>
-
-                    </div>
-
-                    <div class="preview-chart">
-
-                        <h3>Atividades de inspeção</h3>
-
-                        <div class="bars"
-                             aria-label="Gráfico ilustrativo">
-
-                            <i style="--h:28%"></i>
-                            <i style="--h:47%"></i>
-                            <i style="--h:38%"></i>
-                            <i style="--h:62%"></i>
-                            <i style="--h:53%"></i>
-                            <i style="--h:80%"></i>
-                            <i style="--h:69%"></i>
-                            <i style="--h:94%"></i>
-
-                        </div>
-
-                        <div class="chart-caption">
-
-                            Dados ilustrativos • últimos períodos
-
-                        </div>
-
-                    </div>
-
-                    <div class="preview-footer">
-
-                        <span>●</span>
-
-                        Prontuário técnico multidisciplinar
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="landing-container hero-features">
-
-                <span>✓ Modo offline planejado</span>
-
-                <span>✓ Rastreabilidade técnica</span>
-
-                <span>✓ Prontuário digital evolutivo</span>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             ECOSSISTEMA PRUMOGO!
-        ====================================== -->
-
-        <section class="section" id="solucoes">
-
-            <div class="landing-container">
-
-                <p class="eyebrow">
-
-                    ECOSSISTEMA PRUMOGO!
-
-                </p>
-
-                <h2>
-
-                    Uma plataforma. Múltiplas soluções.
-
-                </h2>
-
-                <p class="section-intro">
-
-                    Módulos projetados para acompanhar todo
-                    o ciclo da inspeção, da identificação
-                    da estrutura à verificação das intervenções.
-
-                </p>
-
-                <div class="feature-grid">
-
-                    <!-- PRUMOID -->
-
-                    <article class="feature-card">
-
-                        <span class="feature-number">
-
-                            01 / IDENTIFICAÇÃO
-
-                        </span>
-
-                        <h3>PrumoID</h3>
-
-                        <p>
-
-                            Identificação única de estruturas,
-                            organização de informações técnicas
-                            e centralização do prontuário digital.
-
-                        </p>
-
-                    </article>
-
-                    <!-- PRUMOBUILDER -->
-
-                    <article class="feature-card">
-
-                        <span class="feature-number">
-
-                            02 / INSPEÇÃO
-
-                        </span>
-
-                        <h3>PrumoBuilder</h3>
-
-                        <p>
-
-                            Formulários dinâmicos, checklists
-                            e inspeções personalizadas por
-                            especialidade.
-
-                        </p>
-
-                    </article>
-
-                    <!-- PRUMOTIMELINE -->
-
-                    <article class="feature-card">
-
-                        <span class="feature-number">
-
-                            03 / EVOLUÇÃO
-
-                        </span>
-
-                        <h3>PrumoTimeline</h3>
-
-                        <p>
-
-                            Histórico evolutivo de ocorrências,
-                            medições, evidências fotográficas
-                            e intervenções técnicas.
-
-                        </p>
-
-                    </article>
-
-                    <!-- PRUMOCONNECT -->
-
-                    <article class="feature-card">
-
-                        <span class="feature-number">
-
-                            04 / CONEXÃO
-
-                        </span>
-
-                        <h3>PrumoConnect</h3>
-
-                        <p>
-
-                            Relacionamento entre ocorrências
-                            de diferentes especialidades,
-                            sujeito à validação profissional.
-
-                        </p>
-
-                    </article>
-
-                    <!-- PRUMOREPORT -->
-
-                    <article class="feature-card">
-
-                        <span class="feature-number">
-
-                            05 / DOCUMENTAÇÃO
-
-                        </span>
-
-                        <h3>PrumoReport</h3>
-
-                        <p>
-
-                            Relatórios técnicos integrados
-                            aos registros de inspeção,
-                            evidências e histórico das estruturas.
-
-                        </p>
-
-                    </article>
-
-                    <!-- PRUMONORMAS -->
-
-                    <article class="feature-card">
-
-                        <span class="feature-number">
-
-                            06 / REFERÊNCIAS
-
-                        </span>
-
-                        <h3>PrumoNormas</h3>
-
-                        <p>
-
-                            Organização e consulta de referências
-                            normativas aplicáveis às inspeções
-                            e atividades técnicas.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             ESPECIALIDADES
-        ====================================== -->
-
-        <section class="section specialties"
-                 id="especialidades">
-
-            <div class="landing-container">
-
-                <p class="eyebrow">
-
-                    MULTIDISCIPLINAR
-
-                </p>
-
-                <h2>
-
-                    Para diferentes áreas da engenharia.
-
-                </h2>
-
-                <p class="section-intro">
-
-                    Uma arquitetura flexível para profissionais
-                    autônomos, equipes técnicas e empresas.
-
-                </p>
-
-                <div class="specialty-grid">
-
-                    <span>Engenharia Civil</span>
-
-                    <span>Engenharia Elétrica</span>
-
-                    <span>Engenharia Mecânica</span>
-
-                    <span>Engenharia Ambiental</span>
-
-                    <span>Segurança do Trabalho</span>
-
-                    <span>Climatização</span>
-
-                    <span>Instalações hidrossanitárias</span>
-
-                    <span>Facilities e manutenção</span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             FUNCIONAMENTO
-        ====================================== -->
-
-        <section class="section" id="funcionamento">
-
-            <div class="landing-container">
-
-                <p class="eyebrow">
-
-                    DO CAMPO À DECISÃO
-
-                </p>
-
-                <h2>
-
-                    Um fluxo de trabalho integrado.
-
-                </h2>
-
-                <div class="steps">
-
-                    <article>
-
-                        <b>01</b>
-
-                        <h3>Planeje</h3>
-
-                        <p>
-
-                            Defina estruturas, equipes
-                            e formulários.
-
-                        </p>
-
-                    </article>
-
-                    <article>
-
-                        <b>02</b>
-
-                        <h3>Inspecione</h3>
-
-                        <p>
-
-                            Registre condições, medições
-                            e evidências.
-
-                        </p>
-
-                    </article>
-
-                    <article>
-
-                        <b>03</b>
-
-                        <h3>Acompanhe</h3>
-
-                        <p>
-
-                            Analise a evolução e gerencie
-                            intervenções.
-
-                        </p>
-
-                    </article>
-
-                    <article>
-
-                        <b>04</b>
-
-                        <h3>Documente</h3>
-
-                        <p>
-
-                            Revise e emita documentos
-                            técnicos.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             CHAMADA PARA AÇÃO
-        ====================================== -->
-
-        <section class="cta">
-
-            <div class="landing-container">
-
-                <h2>
-
-                    O futuro das inspeções começa aqui.
-
-                </h2>
-
-                <p>
-
-                    Conheça a proposta de gestão técnica
-                    integrada da FourByte.
-
-                </p>
-
-                <a class="landing-button solid"
-                   href="pages/login.html">
-
-                    Acessar plataforma →
-
-                </a>
-
-                <small>
-
-                    Plataforma em desenvolvimento.
-                    Alguns recursos apresentados ainda
-                    estão em fase de implementação.
-
-                </small>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- =====================================
-         RODAPÉ
-    ====================================== -->
-
-    <footer class="site-footer">
-
-        <div class="landing-container footer-wrap">
-
-            <a class="brand" href="#inicio">
-
-                <img src="assets/logos/prumogo.svg"
-                     alt=""
-                     width="34"
-                     height="34">
-
-                Prumo<span>Go!</span>
-
-            </a>
-
-            <p>
-
-                Uma solução FourByte • SAGA SENAI de Inovação
-
-            </p>
-
-            <span>
-
-                © <span id="year">2026</span> FourByte
-
-            </span>
-
+        <figure class="preview" aria-labelledby="preview-title">
+          <div class="preview-top">
+            <span class="preview-brand">PrumoGo!</span>
+            <span class="demo-label">PRÉVIA ILUSTRATIVA</span>
+          </div>
+          <div class="property-head">
+            <span>Prontuário técnico</span>
+            <h2 id="preview-title">Edifício Horizonte</h2>
+            <p>Edificação comercial</p>
+          </div>
+          <dl class="metrics">
+            <div><dt>Inspeções</dt><dd>8</dd></div>
+            <div><dt>Ocorrências</dt><dd>12</dd></div>
+            <div><dt>Intervenções</dt><dd>4</dd></div>
+            <div><dt>Relatórios</dt><dd>3</dd></div>
+          </dl>
+          <div class="preview-history">
+            <h3>Histórico técnico</h3>
+            <ol>
+              <li><strong>Inspeção inicial</strong><span>Identificação de fissura e infiltração.</span></li>
+              <li><strong>Acompanhamento</strong><span>Registro da evolução e evidências.</span></li>
+              <li><strong>Intervenção</strong><span>Planejamento do serviço corretivo.</span></li>
+              <li><strong>Reinspeção</strong><span>Verificação após a intervenção.</span></li>
+            </ol>
+          </div>
+          <figcaption>Dados fictícios para demonstrar o conceito do prontuário.</figcaption>
+        </figure>
+      </div>
+      <div class="landing-container hero-features">
+        <span>✓ Rastreabilidade técnica</span>
+        <span>✓ Histórico por estrutura</span>
+        <span>✓ Gestão multidisciplinar</span>
+      </div>
+    </section>
+
+    <section class="section problem" id="problema" aria-labelledby="problema-titulo">
+      <div class="landing-container">
+        <h2 id="problema-titulo">O histórico técnico não deveria estar disperso.</h2>
+        <p class="section-intro">Conecte registros que antes ficavam separados e acompanhe a evolução de cada imóvel.</p>
+        <div class="comparison-grid">
+          <article class="comparison-card traditional">
+            <h3>Quando os registros estão dispersos</h3>
+            <ul>
+              <li>Planilhas e documentos separados</li>
+              <li>Fotografias sem vínculo com as ocorrências</li>
+              <li>Histórico difícil de consultar e comparar</li>
+              <li>Acompanhamento manual de pendências</li>
+            </ul>
+          </article>
+          <article class="comparison-card integrated">
+            <h3>Com o PrumoGo!</h3>
+            <ul>
+              <li>Informações organizadas por estrutura</li>
+              <li>Evidências vinculadas aos registros</li>
+              <li>Histórico técnico evolutivo</li>
+              <li>Inspeções e intervenções integradas</li>
+            </ul>
+          </article>
         </div>
+      </div>
+    </section>
 
-    </footer>
+    <section class="section solutions" id="solucoes" aria-labelledby="solucoes-titulo">
+      <div class="landing-container">
+        <h2 id="solucoes-titulo">Uma plataforma. Múltiplas soluções.</h2>
+        <p class="section-intro">Recursos para organizar o ciclo de inspeção, do cadastro da estrutura à verificação das intervenções.</p>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <p class="feature-number">IDENTIFICAÇÃO</p>
+            <h3>PrumoID</h3>
+            <p>Cadastro de estruturas, locais e componentes com informações reunidas em um prontuário técnico.</p>
+          </article>
+          <article class="feature-card">
+            <p class="feature-number">INSPEÇÃO</p>
+            <h3>PrumoBuilder</h3>
+            <p>Criação de modelos, formulários e checklists personalizados para inspeções de diferentes especialidades.</p>
+          </article>
+          <article class="feature-card">
+            <p class="feature-number">EVOLUÇÃO</p>
+            <h3>PrumoTimeline</h3>
+            <p>Histórico de ocorrências e evidências, com acompanhamento de condições e intervenções técnicas.</p>
+          </article>
+          <article class="feature-card">
+            <p class="feature-number">CONEXÃO</p>
+            <h3>PrumoConnect</h3>
+            <p>Proposta de relacionar ocorrências entre especialidades, mediante avaliação profissional.</p>
+            <span class="feature-status"></span>
+          </article>
+          <article class="feature-card">
+            <p class="feature-number">DOCUMENTAÇÃO</p>
+            <h3>PrumoReport</h3>
+            <p>Elaboração e revisão de relatórios vinculados às inspeções, evidências e histórico técnico.</p>
+            <span class="feature-status"></span>
+          </article>
+          <article class="feature-card">
+            <p class="feature-number">REFERÊNCIAS</p>
+            <h3>PrumoNormas</h3>
+            <p>Proposta de organização e consulta a referências normativas para apoiar a atuação técnica.</p>
+            <span class="feature-status"></span>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <section class="section specialties" id="especialidades" aria-labelledby="especialidades-titulo">
+      <div class="landing-container">
+        <h2 id="especialidades-titulo">Para diferentes áreas da engenharia.</h2>
+        <p class="section-intro">Uma plataforma flexível para profissionais autônomos, equipes técnicas e empresas.</p>
+        <div class="specialty-grid">
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V5l7-3v19m0-14h7v14M8 8h1m-1 4h1m-1 4h1m7-5h1m-1 4h1"/></svg><h3>Engenharia Civil</h3><p>Fissuras, infiltrações e patologias.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><h3>Engenharia Elétrica</h3><p>Instalações, quadros e equipamentos.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="m10 2-1 3-3 1-3 4 2 2-1 3 3 4 3-1 2 4 3-3 3-1 3-4-2-2 1-4-3-2-3 1-2-4Z"/></svg><h3>Engenharia Mecânica</h3><p>Máquinas e sistemas mecânicos.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 3C8 3 4 8 4 14a6 6 0 0 0 6 6c7 0 10-9 10-17ZM3 21c4-7 8-8 13-12"/></svg><h3>Engenharia Ambiental</h3><p>Condições e ocorrências ambientais.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16h18v3H3zM5 16a7 7 0 0 1 5-8m4 0a7 7 0 0 1 5 8M10 12V6h4v6M2 19h20"/></svg><h3>Segurança do Trabalho</h3><p>Condições inseguras e não conformidades.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h13a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 17h8a3 3 0 1 1-3 3"/></svg><h3>Climatização</h3><p>Equipamentos e manutenção.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13ZM8 15a4 4 0 0 0 4 4"/></svg><h3>Instalações hidrossanitárias</h3><p>Tubulações, vazamentos e drenagem.</p></article>
+          <article><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6a6 6 0 0 0-7 8l-5 5 3 3 5-5a6 6 0 0 0 8-7l-4 4-4-4 4-4Z"/></svg><h3>Facilities e manutenção</h3><p>Gestão e acompanhamento do patrimônio.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow" id="funcionamento" aria-labelledby="funcionamento-titulo">
+      <div class="landing-container">
+        <h2 id="funcionamento-titulo">Um fluxo de trabalho integrado.</h2>
+        <ol class="steps">
+          <li><span aria-hidden="true">01</span><h3>Planeje</h3><p>Cadastre estruturas, equipes e formulários.</p></li>
+          <li><span aria-hidden="true">02</span><h3>Inspecione</h3><p>Registre condições, ocorrências e evidências.</p></li>
+          <li><span aria-hidden="true">03</span><h3>Acompanhe</h3><p>Registre a evolução das ocorrências.</p></li>
+          <li><span aria-hidden="true">04</span><h3>Intervenha</h3><p>Planeje serviços e verifique os resultados.</p></li>
+          <li><span aria-hidden="true">05</span><h3>Documente</h3><p>Organize relatórios e preserve o histórico.</p></li>
+        </ol>
+        <p class="workflow-note">O histórico permanece vinculado à estrutura para as próximas inspeções.</p>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-titulo">
+      <div class="landing-container">
+        <h2 id="cta-titulo">Construa o histórico técnico das suas estruturas.</h2>
+        <p>Organize inspeções, acompanhe ocorrências e preserve informações que apoiam as decisões de engenharia.</p>
+        <a class="landing-button solid" href="pages/cadastro.html">Criar minha conta <span aria-hidden="true">→</span></a>
+        <small>Protótipo em fase de validação. Alguns recursos ainda estão em desenvolvimento.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="landing-container footer-wrap">
+      <a class="brand" href="#inicio" aria-label="PrumoGo!, voltar ao início"><img src="assets/logos/prumogo.svg" alt="" width="34" height="34">Prumo<span>Go!</span></a>
+      <p>Uma solução FourByte · SAGA SENAI de Inovação</p>
+      <span>© <span id="year">2026</span> FourByte</span>
+    </div>
+  </footer>
 </body>
-
 </html>
