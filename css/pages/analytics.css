@@ -1,0 +1,1627 @@
+
+/* =========================================================
+   PRUMOGO! — PRUMOANALYTICS
+   Inteligência de dados aplicada à gestão técnica
+   ========================================================= */
+
+   #dash-analytics {
+    --an-primary: #12334e;
+    --an-secondary: #087e77;
+    --an-accent: #10a39a;
+    --an-surface: #ffffff;
+    --an-background: #f4f7fa;
+    --an-border: #dce5eb;
+    --an-muted: #607585;
+    --an-radius: 10px;
+    --an-transition: 180ms ease;
+
+    min-width: 0;
+    gap: 20px;
+}
+
+#dash-analytics [hidden] {
+    display: none !important;
+}
+
+/* =========================================================
+   01 — CABEÇALHO ANALÍTICO
+   ========================================================= */
+
+.analytics-heading {
+    align-items: center;
+    padding: 4px 0 8px;
+}
+
+.analytics-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--an-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.analytics-heading h2 {
+    margin: 0;
+    color: var(--an-primary);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+}
+
+.analytics-heading .dash-accent {
+    color: var(--an-secondary);
+}
+
+.analytics-heading .dash-muted {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.analytics-heading-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#analytics-atualizacao {
+    color: var(--an-muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.analytics-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.analytics-tools button {
+    white-space: nowrap;
+}
+
+.analytics-tools svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+}
+
+/* =========================================================
+   02 — CENTRAL DE FILTROS
+   ========================================================= */
+
+#analytics-filtros {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    background: var(--an-surface);
+    border: 1px solid var(--an-border);
+    border-radius: var(--an-radius);
+}
+
+.analytics-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.analytics-filter-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: var(--an-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.analytics-filter-header h3 svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.6;
+}
+
+#analytics-limpar {
+    min-height: 32px;
+    color: var(--an-muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   03 — PERÍODOS PREDEFINIDOS
+   ========================================================= */
+
+.analytics-periods {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 4px;
+    background: #edf2f5;
+    border: 1px solid var(--an-border);
+    border-radius: 7px;
+}
+
+.analytics-periods button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 8px 15px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--an-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--an-transition);
+}
+
+.analytics-periods button:hover {
+    background: rgba(255, 255, 255, .7);
+    color: var(--an-primary);
+}
+
+.analytics-periods button[aria-pressed="true"] {
+    background: #fff;
+    border-color: #d7e2e8;
+    color: var(--an-primary);
+    box-shadow: 0 1px 3px rgba(18, 51, 78, .04);
+}
+
+.analytics-periods button:focus-visible {
+    outline: 2px solid var(--an-accent);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   04 — CAMPOS DE FILTRAGEM
+   ========================================================= */
+
+#dash-analytics .dash-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 14px;
+}
+
+#dash-analytics .dash-filter-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    color: var(--an-primary);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#dash-analytics input[type="date"],
+#dash-analytics select {
+    width: 100%;
+    min-width: 0;
+    min-height: 41px;
+    padding: 10px 12px;
+    background: #f8fafb;
+    border: 1px solid #d6e0e6;
+    border-radius: 6px;
+    color: var(--an-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    outline: none;
+    transition: var(--an-transition);
+}
+
+#dash-analytics input[type="date"]:hover,
+#dash-analytics select:hover {
+    border-color: #a9c0ca;
+}
+
+#dash-analytics input[type="date"]:focus,
+#dash-analytics select:focus {
+    background: #fff;
+    border-color: var(--an-secondary);
+    box-shadow: 0 0 0 3px rgba(16, 163, 154, .09);
+}
+
+#dash-analytics input:disabled,
+#dash-analytics select:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#dash-analytics input[type="date"] {
+    font-variant-numeric: tabular-nums;
+}
+
+#dash-analytics select {
+    cursor: pointer;
+}
+
+#dash-analytics input[aria-invalid="true"],
+#dash-analytics select[aria-invalid="true"] {
+    border-color: #b74a4a;
+}
+
+/* =========================================================
+   05 — FILTROS AVANÇADOS
+   ========================================================= */
+
+#analytics-detalhes-filtros {
+    overflow: hidden;
+    background: #f8fafb;
+    border: 1px solid var(--an-border);
+    border-radius: 7px;
+}
+
+#analytics-detalhes-filtros summary {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    color: var(--an-primary);
+    font-size: 12px;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+    transition: var(--an-transition);
+}
+
+#analytics-detalhes-filtros summary::-webkit-details-marker {
+    display: none;
+}
+
+#analytics-detalhes-filtros summary::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin-right: 2px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--an-transition);
+}
+
+#analytics-detalhes-filtros[open] summary::before {
+    transform: rotate(45deg);
+}
+
+#analytics-detalhes-filtros summary:hover {
+    background: #edf3f5;
+}
+
+#analytics-detalhes-filtros[open] summary {
+    border-bottom: 1px solid var(--an-border);
+}
+
+#analytics-detalhes-filtros > .dash-muted {
+    margin: 12px 15px 0;
+    font-size: 12px;
+}
+
+#analytics-detalhes-filtros .dash-filter-grid {
+    padding: 15px;
+}
+
+/* =========================================================
+   06 — FILTROS ATIVOS
+   ========================================================= */
+
+.analytics-active-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--an-border);
+}
+
+.analytics-active-label {
+    margin-right: 4px;
+    color: var(--an-muted);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.analytics-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 6px 10px;
+    background: #eaf5f3;
+    border: 1px solid #cfe5e1;
+    border-radius: 5px;
+    color: var(--an-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.analytics-filter-chip span {
+    overflow-wrap: anywhere;
+}
+
+.analytics-filter-chip button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.analytics-filter-chip button:hover {
+    background: #d4e9e5;
+}
+
+/* =========================================================
+   07 — AÇÕES DOS FILTROS
+   ========================================================= */
+
+#dash-analytics .dash-filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--an-border);
+}
+
+.analytics-filter-note {
+    max-width: 720px;
+    margin: 0;
+    color: var(--an-muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+#analytics-aplicar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 20px;
+    background: var(--an-primary);
+    border: 1px solid var(--an-primary);
+    border-radius: 6px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: var(--an-transition);
+}
+
+#analytics-aplicar:hover:not(:disabled) {
+    background: #214861;
+    border-color: #214861;
+}
+
+#analytics-aplicar:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* =========================================================
+   08 — RESULTADOS ANALÍTICOS
+   ========================================================= */
+
+#analytics-resultados {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.analytics-kpi-section {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+.analytics-kpi-section > .dash-toolbar {
+    padding: 2px 0;
+}
+
+.analytics-kpi-groups {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+/* =========================================================
+   09 — GRUPOS DE INDICADORES
+   ========================================================= */
+
+.analytics-kpi-group {
+    overflow: hidden;
+    min-width: 0;
+    background: var(--an-surface);
+    border: 1px solid var(--an-border);
+    border-radius: var(--an-radius);
+}
+
+.analytics-kpi-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #f8fafb;
+    border-bottom: 1px solid var(--an-border);
+}
+
+.analytics-kpi-group-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: var(--an-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+}
+
+.analytics-group-number {
+    color: var(--an-secondary);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.analytics-kpi-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(var(--kpi-columns, 4), minmax(0, 1fr));
+    min-width: 0;
+}
+
+.analytics-kpi-group[data-group="patrimonio"] {
+    --kpi-columns: 4;
+}
+
+.analytics-kpi-group[data-group="ocorrencias"] {
+    --kpi-columns: 3;
+}
+
+.analytics-kpi-group[data-group="intervencoes"] {
+    --kpi-columns: 2;
+}
+
+/* =========================================================
+   10 — INDICADORES INDIVIDUAIS
+   ========================================================= */
+
+.analytics-kpi,
+.analytics-kpi-grid .dash-metric {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    min-height: 160px;
+    padding: 20px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transition: background var(--an-transition);
+}
+
+.analytics-kpi:hover,
+.analytics-kpi-grid .dash-metric:hover {
+    background: #f8fafb;
+}
+
+.analytics-kpi:not(:last-child)::after,
+.analytics-kpi-grid .dash-metric:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    right: 0;
+    width: 1px;
+    background: var(--an-border);
+}
+
+.analytics-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+.analytics-kpi-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--an-primary);
+}
+
+.analytics-kpi-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.6;
+}
+
+.analytics-kpi-label {
+    color: var(--an-muted);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.45;
+}
+
+.analytics-kpi-value {
+    display: block;
+    color: var(--an-primary);
+    font-size: clamp(28px, 2.5vw, 38px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1.3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.analytics-kpi-value[data-unavailable="true"],
+.analytics-kpi.is-unavailable .analytics-kpi-value {
+    color: #8b9ca8;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.analytics-kpi-description {
+    margin-top: auto;
+    color: var(--an-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.analytics-kpi-progress {
+    width: 100%;
+    height: 4px;
+    margin-top: 5px;
+    overflow: hidden;
+    background: #e8eef1;
+    border-radius: 3px;
+}
+
+.analytics-kpi-progress > span {
+    display: block;
+    height: 100%;
+    background: var(--an-secondary);
+    border-radius: inherit;
+    transition: width 400ms ease;
+}
+
+.analytics-kpi-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: #8195a2;
+    cursor: pointer;
+}
+
+.analytics-kpi-info:hover {
+    background: #eaf2f4;
+    color: var(--an-primary);
+    border-color: var(--an-border);
+}
+
+.analytics-kpi-info svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================================
+   11 — PAINÉIS DE GRÁFICOS
+   ========================================================= */
+
+.analytics-chart-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 22px;
+}
+
+.analytics-chart-panel > .dash-toolbar {
+    margin-bottom: 0;
+}
+
+.analytics-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+}
+
+.analytics-chart-grid > * {
+    min-width: 0;
+}
+
+.analytics-chart-grid > :only-child {
+    grid-column: 1 / -1;
+}
+
+.analytics-chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.analytics-chart-header h2,
+.analytics-chart-header h3 {
+    margin: 0;
+    color: var(--an-primary);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -.25px;
+}
+
+.analytics-chart-description {
+    margin: 5px 0 0;
+    color: var(--an-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.analytics-chart-tools {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.analytics-chart-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--an-muted);
+    cursor: pointer;
+    transition: var(--an-transition);
+}
+
+.analytics-chart-tool:hover {
+    background: #edf3f5;
+    border-color: var(--an-border);
+    color: var(--an-primary);
+}
+
+.analytics-chart-tool svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.6;
+}
+
+/* =========================================================
+   12 — CANVAS CHART.JS
+   ========================================================= */
+
+.analytics-chart-canvas,
+.analytics-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    min-width: 0;
+}
+
+.analytics-chart-canvas canvas,
+.analytics-canvas-wrap canvas {
+    display: block;
+    max-width: 100%;
+}
+
+.analytics-chart-canvas.is-temporal,
+.analytics-canvas-wrap.is-temporal {
+    height: 290px;
+}
+
+.analytics-chart-canvas.is-donut,
+.analytics-canvas-wrap.is-donut {
+    height: 235px;
+}
+
+.analytics-chart-canvas.is-ranking,
+.analytics-canvas-wrap.is-ranking {
+    height: var(--ranking-height, 240px);
+}
+
+#analytics-temporal,
+#analytics-ranking {
+    min-width: 0;
+}
+
+.analytics-chart-canvas.is-interactive canvas,
+.analytics-canvas-wrap.is-interactive canvas {
+    cursor: pointer;
+}
+
+/* =========================================================
+   13 — GRÁFICOS DE ROSCA
+   ========================================================= */
+
+.analytics-donut {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+}
+
+.analytics-donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.analytics-donut-center strong {
+    color: var(--an-primary);
+    font-size: 32px;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.analytics-donut-center small {
+    color: var(--an-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   14 — LEGENDAS INTERATIVAS
+   ========================================================= */
+
+.analytics-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 10px 0 0;
+}
+
+.analytics-legend.is-vertical {
+    display: grid;
+    justify-content: stretch;
+    gap: 7px;
+}
+
+.analytics-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--an-muted);
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: var(--an-transition);
+}
+
+.analytics-legend-item:hover {
+    background: #f0f5f7;
+    border-color: var(--an-border);
+}
+
+.analytics-legend-item[aria-pressed="true"],
+.analytics-legend-item.is-selected {
+    background: #eaf5f3;
+    border-color: #cfe5e1;
+    color: var(--an-secondary);
+}
+
+.analytics-legend-item.is-disabled {
+    opacity: .45;
+    text-decoration: line-through;
+}
+
+.analytics-legend-color {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--legend-color, #12334e);
+    border-radius: 2px;
+}
+
+.analytics-legend-value {
+    margin-left: auto;
+    color: var(--an-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   15 — INDICADORES SEMICIRCULARES
+   ========================================================= */
+
+.analytics-gauge {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 14px 0;
+}
+
+.analytics-gauge svg {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    overflow: visible;
+}
+
+.analytics-gauge-track {
+    fill: none;
+    stroke: #e6edf1;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.analytics-gauge-value {
+    fill: none;
+    stroke: var(--an-secondary);
+    stroke-width: 12;
+    stroke-linecap: round;
+    transition: stroke-dasharray 450ms ease;
+}
+
+.analytics-gauge-number {
+    fill: var(--an-primary);
+    font-family: inherit;
+    font-size: 32px;
+    font-weight: 750;
+    text-anchor: middle;
+}
+
+.analytics-gauge-label {
+    fill: var(--an-muted);
+    font-family: inherit;
+    font-size: 10px;
+    text-anchor: middle;
+    letter-spacing: .5px;
+}
+
+.analytics-gauge-description {
+    color: var(--an-muted);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   16 — BARRAS INTERATIVAS E COMPARATIVOS
+   ========================================================= */
+
+.analytics-ranking-list {
+    display: grid;
+    gap: 12px;
+}
+
+.analytics-ranking-item {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--an-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: var(--an-transition);
+}
+
+.analytics-ranking-item:hover {
+    background: #f5f8fa;
+    border-color: var(--an-border);
+}
+
+.analytics-ranking-item[aria-pressed="true"] {
+    background: #edf7f5;
+    border-color: #cfe5e1;
+}
+
+.analytics-ranking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.analytics-ranking-header strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.analytics-ranking-track {
+    height: 9px;
+    overflow: hidden;
+    background: #e8eef1;
+    border-radius: 3px;
+}
+
+.analytics-ranking-fill {
+    display: block;
+    height: 100%;
+    background: var(--an-primary);
+    border-radius: inherit;
+    transition: width 350ms ease;
+}
+
+.analytics-ranking-item[aria-pressed="true"]
+.analytics-ranking-fill {
+    background: var(--an-secondary);
+}
+
+#dash-analytics .dash-inline-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--an-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+#analytics-comparar {
+    width: auto;
+    min-width: 140px;
+}
+
+/* =========================================================
+   17 — ESTADOS VAZIOS
+   ========================================================= */
+
+.analytics-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 135px;
+    padding: 20px 12px;
+    text-align: center;
+}
+
+.analytics-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    background: #f5f8fa;
+    border: 1px dashed #c7d5dd;
+    border-radius: 50%;
+    color: #8da3af;
+}
+
+.analytics-empty-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.4;
+}
+
+.analytics-empty strong {
+    color: var(--an-primary);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.analytics-empty p {
+    max-width: 300px;
+    margin: 0;
+    color: var(--an-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#dash-analytics .dash-vazio {
+    min-height: 110px;
+}
+
+/* =========================================================
+   18 — TABELAS DE DETALHAMENTO
+   ========================================================= */
+
+.analytics-table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--an-border);
+    border-radius: 7px;
+    scrollbar-width: thin;
+}
+
+.analytics-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    color: var(--an-primary);
+    text-align: left;
+    font-size: 13px;
+}
+
+.analytics-table thead {
+    background: #edf3f5;
+}
+
+.analytics-table th {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--an-border);
+    color: var(--an-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+.analytics-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e7edf1;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+.analytics-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.analytics-table tbody tr:hover {
+    background: #f7fafb;
+}
+
+.analytics-table .is-numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.analytics-table tfoot {
+    background: #f0f5f7;
+    font-weight: 700;
+}
+
+.analytics-table-details {
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--an-border);
+}
+
+.analytics-table-details summary {
+    width: fit-content;
+    color: var(--an-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.analytics-table-details[open] summary {
+    margin-bottom: 14px;
+}
+
+/* =========================================================
+   19 — MODAIS ANALÍTICOS
+   ========================================================= */
+
+body[data-page="dashboard"] .analytics-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(760px, calc(100% - 32px));
+    max-height: 85vh;
+    max-height: 85dvh;
+    margin: auto;
+    padding: 24px;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #dce5eb;
+    border-radius: 12px;
+    color: #12334e;
+    box-shadow: 0 20px 70px rgba(16, 37, 56, .16);
+}
+
+.analytics-dialog::backdrop {
+    background: rgba(16, 37, 56, .48);
+    backdrop-filter: blur(2px);
+}
+
+.analytics-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #dce5eb;
+}
+
+.analytics-dialog-header h2 {
+    margin: 0;
+    color: #12334e;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.analytics-dialog-header form {
+    margin: 0;
+}
+
+.analytics-dialog-header button {
+    padding: 9px 13px;
+    background: #f4f7fa;
+    border: 1px solid #dce5eb;
+    border-radius: 6px;
+    color: #12334e;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.analytics-dialog-header button:hover {
+    background: #e9eff3;
+}
+
+#analytics-metodologia-conteudo,
+#analytics-detalhamento-conteudo {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+}
+
+/* =========================================================
+   20 — METODOLOGIA DOS INDICADORES
+   ========================================================= */
+
+.analytics-method-item {
+    display: grid;
+    gap: 9px;
+    padding: 17px;
+    background: #f8fafb;
+    border: 1px solid #dce5eb;
+    border-radius: 7px;
+}
+
+.analytics-method-item h3 {
+    margin: 0;
+    color: #12334e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.analytics-method-item p {
+    margin: 0;
+    color: #607585;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.analytics-formula {
+    display: block;
+    padding: 12px;
+    background: #edf3f5;
+    border: 1px solid #dce5eb;
+    border-radius: 5px;
+    color: #12334e;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.analytics-method-note {
+    padding: 14px;
+    background: #edf5f6;
+    border: 1px solid #d5e5e8;
+    border-radius: 6px;
+    color: #456475;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   21 — MODO TELA CHEIA
+   ========================================================= */
+
+#dash-analytics:fullscreen {
+    width: 100%;
+    height: 100%;
+    padding: 24px 32px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #f4f7fa;
+    color: #12334e;
+}
+
+#dash-analytics:fullscreen .analytics-heading {
+    padding-top: 0;
+}
+
+#dash-analytics:fullscreen .analytics-chart-canvas.is-temporal,
+#dash-analytics:fullscreen .analytics-canvas-wrap.is-temporal {
+    height: 340px;
+}
+
+.analytics-chart-panel:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    overflow: auto;
+    background: #fff;
+    border: 0;
+    border-radius: 0;
+}
+
+.analytics-chart-panel:fullscreen .analytics-chart-canvas,
+.analytics-chart-panel:fullscreen .analytics-canvas-wrap {
+    flex: 1;
+    min-height: 300px;
+    height: 65vh;
+}
+
+/* =========================================================
+   22 — CARREGAMENTO E MICROINTERAÇÕES
+   ========================================================= */
+
+.analytics-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 100px;
+    color: var(--an-muted);
+    font-size: 13px;
+}
+
+.analytics-spinner {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #dce5eb;
+    border-top-color: #087e77;
+    border-radius: 50%;
+    animation: analytics-spin 750ms linear infinite;
+}
+
+@keyframes analytics-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.analytics-skeleton {
+    overflow: hidden;
+    min-height: 16px;
+    background: linear-gradient(
+        90deg,
+        #e8eef2 25%,
+        #f4f7fa 50%,
+        #e8eef2 75%
+    );
+    background-size: 200% 100%;
+    border-radius: 5px;
+    animation: analytics-skeleton 1.5s ease infinite;
+}
+
+@keyframes analytics-skeleton {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+#analytics-resultados:not([hidden]) {
+    animation: analytics-appear 220ms ease;
+}
+
+@keyframes analytics-appear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   23 — ACESSIBILIDADE
+   ========================================================= */
+
+#dash-analytics button:focus-visible,
+#dash-analytics a:focus-visible,
+#dash-analytics summary:focus-visible,
+.analytics-dialog button:focus-visible {
+    outline: 2px solid #10a39a;
+    outline-offset: 3px;
+}
+
+.analytics-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================================
+   24 — RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 1450px) {
+
+    .analytics-chart-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-chart-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .analytics-kpi,
+    .analytics-kpi-grid .dash-metric {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    .analytics-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .analytics-heading-actions {
+        align-items: flex-start;
+    }
+
+    #dash-analytics .dash-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analytics-kpi,
+    .analytics-kpi-grid .dash-metric {
+        border-bottom: 1px solid var(--an-border);
+    }
+
+    .analytics-kpi:not(:last-child)::after,
+    .analytics-kpi-grid .dash-metric:not(:last-child)::after {
+        display: none;
+    }
+
+    .analytics-kpi:nth-child(odd),
+    .analytics-kpi-grid .dash-metric:nth-child(odd) {
+        border-right: 1px solid var(--an-border);
+    }
+
+    .analytics-kpi-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        border-right: 0;
+    }
+}
+
+@media (max-width: 760px) {
+
+    #dash-analytics {
+        gap: 16px;
+    }
+
+    .analytics-heading h2 {
+        font-size: 28px;
+    }
+
+    .analytics-heading-actions {
+        width: 100%;
+    }
+
+    .analytics-tools {
+        width: 100%;
+    }
+
+    .analytics-tools button {
+        flex: 1;
+    }
+
+    #analytics-filtros {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .analytics-periods {
+        width: 100%;
+    }
+
+    .analytics-periods button {
+        flex: 1;
+        padding: 8px 10px;
+    }
+
+    #dash-analytics .dash-filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    #analytics-aplicar {
+        width: 100%;
+    }
+
+    .analytics-chart-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analytics-chart-panel {
+        padding: 17px;
+    }
+
+    .analytics-chart-canvas,
+    .analytics-canvas-wrap {
+        height: 240px;
+    }
+
+    .analytics-chart-canvas.is-temporal,
+    .analytics-canvas-wrap.is-temporal {
+        height: 260px;
+    }
+
+    .analytics-kpi-group-header {
+        padding: 12px 15px;
+    }
+
+    .analytics-kpi-group-header h3 {
+        font-size: 11px;
+    }
+
+    .analytics-kpi,
+    .analytics-kpi-grid .dash-metric {
+        min-height: 145px;
+        padding: 15px;
+    }
+
+    .analytics-kpi-value {
+        font-size: 29px;
+    }
+
+    .analytics-kpi-description {
+        font-size: 11px;
+    }
+
+    #dash-analytics:fullscreen {
+        padding: 18px;
+    }
+
+    body[data-page="dashboard"] .analytics-dialog {
+        padding: 17px;
+    }
+
+    .analytics-dialog-header h2 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+
+    #dash-analytics .dash-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analytics-tools button {
+        flex-basis: 40%;
+    }
+
+    .analytics-periods button {
+        font-size: 11px;
+    }
+
+    .analytics-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .analytics-kpi,
+    .analytics-kpi-grid .dash-metric {
+        min-height: 130px;
+        border-right: 0 !important;
+    }
+
+    .analytics-kpi-grid > :last-child {
+        border-bottom: 0;
+    }
+
+    .analytics-chart-header {
+        flex-wrap: wrap;
+    }
+
+    #analytics-comparar {
+        min-width: 120px;
+    }
+}
+
+/* =========================================================
+   25 — PREFERÊNCIA POR MOVIMENTO REDUZIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #dash-analytics *,
+    #dash-analytics *::before,
+    #dash-analytics *::after,
+    .analytics-dialog * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .analytics-spinner {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   FIM — PRUMOANALYTICS
+   FOURBYTE
+   ========================================================= */

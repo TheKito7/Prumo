@@ -1,0 +1,197 @@
+/* =============================================
+   PRUMOGO! - FOURBYTE
+   Controle da foto de perfil
+============================================= */
+
+.perfil-page .perfil-avatar {
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.perfil-page .perfil-avatar-imagem {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.perfil-foto-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto;
+}
+
+.perfil-page .perfil-foto-remover {
+    color: #b42318;
+}
+
+.perfil-page .perfil-foto-remover[hidden],
+#foto-ajustes[hidden],
+#foto-feedback[hidden] {
+    display: none !important;
+}
+
+/* EDITOR DE FOTO */
+
+#perfil-foto-dialog {
+    box-sizing: border-box;
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+    color: #334155;
+    box-shadow: 0 20px 70px rgb(18 51 78 / 25%);
+    overflow: auto;
+}
+
+#perfil-foto-dialog::backdrop {
+    background: rgb(15 23 42 / 55%);
+}
+
+.perfil-foto-form {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.perfil-foto-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.perfil-foto-cabecalho h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #12334e;
+}
+
+.perfil-foto-fechar {
+    border: 0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.4rem;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.perfil-foto-fechar:focus-visible {
+    outline: 2px solid #10a39a;
+    outline-offset: 2px;
+}
+
+/* SELEÇÃO DA IMAGEM */
+
+.perfil-foto-label {
+    display: block;
+    color: #334155;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+#arquivo-foto {
+    max-width: 100%;
+    font: inherit;
+    font-size: .875rem;
+}
+
+#arquivo-foto::file-selector-button {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #f4f7fa;
+    color: #12334e;
+    margin-right: 8px;
+    padding: 9px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.perfil-foto-regras {
+    color: #64748b;
+    font-size: .8rem;
+    margin: 0;
+}
+
+/* PRÉ-VISUALIZAÇÃO */
+
+#foto-ajustes {
+    display: grid;
+    gap: 8px;
+}
+
+.perfil-foto-previa {
+    display: grid;
+    place-items: center;
+    background: #f4f7fa;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin: 3px 0 8px;
+}
+
+#foto-canvas {
+    display: block;
+    width: min(100%, 210px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    box-shadow: 0 2px 12px rgb(18 51 78 / 12%);
+}
+
+#foto-ajustes input[type="range"] {
+    width: 100%;
+    accent-color: #10a39a;
+}
+
+/* FEEDBACK E AÇÕES */
+
+.perfil-foto-feedback {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff1f0;
+    color: #b42318;
+    font-size: .875rem;
+}
+
+.perfil-foto-rodape {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 640px) {
+
+    .perfil-foto-acoes {
+        margin-inline-start: 0;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .perfil-foto-form {
+        padding: 18px;
+    }
+
+    .perfil-foto-rodape {
+        flex-wrap: wrap;
+    }
+
+    .perfil-foto-rodape button {
+        flex: 1;
+    }
+}

@@ -4,47 +4,101 @@
 <head>
 
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <meta name="theme-color"
-          content="#12334e">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#12334e">
 
     <title>Visão geral | PrumoGo!</title>
 
-    <link rel="icon"
-          href="../assets/logos/prumogo.svg">
+    <link rel="icon" href="../assets/logos/prumogo.svg">
 
-    <link rel="stylesheet"
-          href="../css/layout.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/pages/dashboard.css?v=20261228-4">
+    <link rel="stylesheet" href="../css/pages/analytics.css?v=20261228-4">
 
-    <link rel="stylesheet"
-          href="../css/pages/dashboard.css">
+    <!-- CARREGAMENTO DO CHART.JS -->
 
-    <script defer
-            src="../js/components/layout.js"></script>
+    <script>
+        window.prumogoChartReady = (async () => {
 
-    <script type="module"
-            src="../js/pages/dashboard.js"></script>
+            if (typeof window.Chart === "function") {
+                return true;
+            }
+
+            function carregar(src, limite) {
+
+                return new Promise(resolve => {
+
+                    const script = document.createElement("script");
+
+                    let concluido = false;
+
+                    const finalizar = () => {
+
+                        if (concluido) return;
+
+                        concluido = true;
+
+                        clearTimeout(timer);
+
+                        script.onload = script.onerror = null;
+
+                        const ok = typeof window.Chart === "function";
+
+                        if (!ok) {
+                            script.remove();
+                        }
+
+                        resolve(ok);
+                    };
+
+                    const timer = setTimeout(finalizar, limite);
+
+                    script.src = src;
+
+                    script.onload = script.onerror = finalizar;
+
+                    document.head.append(script);
+                });
+            }
+
+            return await carregar(
+                "../assets/vendor/chart.umd.min.js",
+                3000
+            ) || await carregar(
+                "https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js",
+                7000
+            );
+
+        })();
+    </script>
+
+    <script defer src="../js/components/layout.js"></script>
+
+    <script
+        type="module"
+        src="../js/pages/dashboard.js?v=20261228-4">
+    </script>
 
 </head>
 
 <body class="app" data-page="dashboard">
 
-    <aside id="sidebar"
-           class="sidebar"
-           aria-label="Menu principal"></aside>
+    <aside
+        id="sidebar"
+        class="sidebar"
+        aria-label="Menu principal">
+    </aside>
 
-    <button id="overlay"
-            class="overlay"
-            aria-label="Fechar menu"
-            hidden></button>
+    <button
+        id="overlay"
+        class="overlay"
+        aria-label="Fechar menu"
+        hidden>
+    </button>
 
     <div class="workspace">
 
-        <header id="topbar"
-                class="topbar"></header>
+        <header id="topbar" class="topbar"></header>
 
         <main id="main" class="main">
 
@@ -55,39 +109,26 @@
                 <div>
 
                     <small id="dashboard-eyebrow">
-
                         PRUMOGO! · FOURBYTE
-
                     </small>
 
                     <h1 id="dashboard-title">
-
-                        Gestão técnica integrada
-
+                        Visão geral
                     </h1>
 
                     <p id="welcome">
-
                         Carregando usuário...
-
                     </p>
-
-                    <div class="dash-perfil">
-
-                        <span id="workspace-name"></span>
-
-                        <span id="workspace-role"></span>
-
-                    </div>
 
                 </div>
 
-                <a id="acessar-estruturas"
-                   class="primary"
-                   href="estruturas.html"
-                   hidden>
+                <a
+                    id="acessar-estruturas"
+                    class="primary"
+                    href="estruturas.html"
+                    hidden>
 
-                    Acessar estruturas →
+                    Acessar prontuários →
 
                 </a>
 
@@ -95,148 +136,588 @@
 
             <!-- AMBIENTE INDISPONÍVEL -->
 
-            <section id="no-workspace"
-                     class="dash-panel"
-                     hidden>
+            <section
+                id="no-workspace"
+                class="dash-panel"
+                hidden>
 
                 <h2>Nenhum ambiente ativo</h2>
 
                 <p>
-
                     Selecione um ambiente de trabalho
-                    para acessar o painel operacional.
-
+                    para acessar o painel.
                 </p>
 
-                <a class="primary"
-                   href="ambientes.html">
-
+                <a class="primary" href="ambientes.html">
                     Meus ambientes
-
                 </a>
 
             </section>
 
-            <!-- MENSAGENS -->
+            <!-- FEEDBACK -->
 
-            <p id="dashboard-feedback"
-               role="status"
-               aria-live="polite"
-               hidden></p>
+            <p
+                id="dashboard-feedback"
+                class="dash-feedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </p>
 
-            <!-- DASHBOARD -->
+            <!-- CONTEÚDO PRINCIPAL -->
 
-            <section id="dashboard-content"
-                     hidden>
+            <section id="dashboard-content" hidden>
 
-                <!-- INDICADORES -->
+                <nav
+                    class="dash-view-switch"
+                    aria-label="Visualizações do painel">
 
-                <div class="dash-toolbar">
+                    <button
+                        id="dash-op-btn"
+                        type="button"
+                        aria-pressed="true"
+                        aria-controls="dash-operacional">
 
-                    <div>
-
-                        <h2>Indicadores operacionais</h2>
-
-                        <small id="ultima-atualizacao">
-
-                            Aguardando atualização
-
-                        </small>
-
-                    </div>
-
-                    <button id="atualizar-dashboard"
-                            class="icon-btn"
-                            type="button">
-
-                        Atualizar
+                        Visão operacional
 
                     </button>
 
-                </div>
+                    <button
+                        id="dash-an-btn"
+                        type="button"
+                        aria-pressed="false"
+                        aria-controls="dash-analytics">
 
-                <section id="metrics"
-                         class="dash-metrics"
-                         aria-label="Indicadores operacionais">
+                        PrumoAnalytics
 
-                </section>
+                    </button>
 
-                <!-- DISTRIBUIÇÃO -->
+                </nav>
 
-                <div class="dash-grid">
+                <!-- VISÃO OPERACIONAL -->
 
-                    <section id="painel-inspecoes"
-                             class="dash-panel"
-                             hidden>
-
-                        <h2>Status das inspeções</h2>
-
-                        <p class="dash-muted">
-
-                            Distribuição das principais
-                            situações operacionais.
-
-                        </p>
-
-                        <div id="grafico-inspecoes">
-
-                        </div>
-
-                    </section>
-
-                    <section id="painel-ocorrencias"
-                             class="dash-panel"
-                             hidden>
-
-                        <h2>Ocorrências por prioridade</h2>
-
-                        <p class="dash-muted">
-
-                            Ocorrências ainda não encerradas.
-
-                        </p>
-
-                        <div id="grafico-ocorrencias">
-
-                        </div>
-
-                    </section>
-
-                </div>
-
-                <!-- INSPEÇÕES RECENTES -->
-
-                <section id="painel-recentes"
-                         class="dash-panel"
-                         hidden>
+                <section
+                    id="dash-operacional"
+                    aria-labelledby="dash-op-btn">
 
                     <div class="dash-toolbar">
 
-                        <h2>Inspeções recentes</h2>
+                        <div>
 
-                        <a href="estruturas.html"
-                           class="dash-link">
+                            <h2>Indicadores operacionais</h2>
 
-                            Consultar estruturas →
+                            <small id="ultima-atualizacao">
+                                Aguardando atualização
+                            </small>
 
-                        </a>
+                        </div>
+
+                        <button
+                            id="atualizar-dashboard"
+                            class="icon-btn"
+                            type="button">
+
+                            Atualizar
+
+                        </button>
 
                     </div>
 
-                    <div id="inspecoes-recentes">
+                    <section
+                        id="metrics"
+                        class="dash-metrics"
+                        aria-label="Indicadores operacionais">
+                    </section>
+
+                    <!-- ATENÇÃO TÉCNICA -->
+
+                    <section
+                        id="painel-atencao"
+                        class="dash-panel dash-attention"
+                        hidden>
+
+                        <h2>Atenção técnica</h2>
+
+                        <p class="dash-muted">
+                            Prioridades do ambiente de trabalho.
+                        </p>
+
+                        <div
+                            id="dash-alertas"
+                            class="dash-alert-grid">
+                        </div>
+
+                    </section>
+
+                    <!-- DISTRIBUIÇÕES -->
+
+                    <div class="dash-grid">
+
+                        <section
+                            id="painel-inspecoes"
+                            class="dash-panel"
+                            hidden>
+
+                            <h2>Status das inspeções</h2>
+
+                            <p class="dash-muted">
+                                Situações dos registros autorizados.
+                            </p>
+
+                            <div id="grafico-inspecoes"></div>
+
+                        </section>
+
+                        <section
+                            id="painel-ocorrencias"
+                            class="dash-panel"
+                            hidden>
+
+                            <h2>Ocorrências por prioridade</h2>
+
+                            <p class="dash-muted">
+                                Ocorrências ainda não encerradas
+                                ou descartadas.
+                            </p>
+
+                            <div id="grafico-ocorrencias"></div>
+
+                        </section>
 
                     </div>
+
+                    <!-- ESTRUTURAS -->
+
+                    <section
+                        id="painel-estruturas"
+                        class="dash-panel"
+                        hidden>
+
+                        <div class="dash-toolbar">
+
+                            <h2>Estruturas monitoradas</h2>
+
+                            <a
+                                class="dash-link"
+                                href="estruturas.html">
+
+                                Ver todas →
+
+                            </a>
+
+                        </div>
+
+                        <div
+                            id="dash-estruturas"
+                            class="dash-structure-grid">
+                        </div>
+
+                    </section>
+
+                    <!-- INSPEÇÕES RECENTES -->
+
+                    <section
+                        id="painel-recentes"
+                        class="dash-panel"
+                        hidden>
+
+                        <div class="dash-toolbar">
+
+                            <h2>Inspeções recentes</h2>
+
+                            <a
+                                class="dash-link"
+                                href="estruturas.html">
+
+                                Consultar estruturas →
+
+                            </a>
+
+                        </div>
+
+                        <div id="inspecoes-recentes"></div>
+
+                    </section>
+
+                    <!-- AÇÕES RÁPIDAS -->
+
+                    <section class="dash-panel">
+
+                        <h2>Ações rápidas</h2>
+
+                        <div
+                            id="quick-actions"
+                            class="dash-quick-actions">
+                        </div>
+
+                    </section>
 
                 </section>
 
-                <!-- ACESSOS RÁPIDOS -->
+                <!-- PRUMOANALYTICS -->
 
-                <section class="dash-panel">
+                <section
+                    id="dash-analytics"
+                    aria-labelledby="dash-an-btn"
+                    hidden>
 
-                    <h2>Acesso rápido</h2>
+                    <header class="analytics-header">
 
-                    <div id="quick-actions"
-                         class="dash-quick-actions">
+                        <div>
+
+                            <h2 class="analytics-title">
+                                Prumo<span class="dash-accent">Analytics</span>
+                            </h2>
+
+                            <p class="dash-muted">
+                                Indicadores de desempenho e gestão técnica.
+                            </p>
+
+                        </div>
+
+                        <div class="analytics-header-actions">
+
+                            <small
+                                id="analytics-atualizacao"
+                                aria-live="polite">
+
+                                Aguardando consulta
+
+                            </small>
+
+                            <div class="analytics-tools">
+
+                                <button
+                                    id="analytics-metodologia"
+                                    class="icon-btn"
+                                    type="button">
+
+                                    Metodologia
+
+                                </button>
+
+                                <label
+                                    class="dash-inline-label analytics-export-label"
+                                    for="analytics-export-type">
+
+                                    Exportar
+
+                                    <select
+                                        id="analytics-export-type"
+                                        disabled>
+                                    </select>
+
+                                </label>
+
+                                <button
+                                    id="analytics-exportar"
+                                    class="icon-btn"
+                                    type="button"
+                                    disabled>
+
+                                    Exportar CSV
+
+                                </button>
+
+                                <button
+                                    id="analytics-fullscreen"
+                                    class="icon-btn"
+                                    type="button"
+                                    aria-pressed="false">
+
+                                    Tela cheia
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </header>
+
+                    <p
+                        id="analytics-export-feedback"
+                        class="dash-feedback"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+
+                    <!-- FILTROS -->
+
+                    <form
+                        id="analytics-filtros"
+                        class="dash-panel dash-filters">
+
+                        <div class="analytics-filter-heading">
+
+                            <h3>Filtros de análise</h3>
+
+                            <button
+                                id="analytics-limpar"
+                                class="icon-btn"
+                                type="button">
+
+                                Limpar filtros
+
+                            </button>
+
+                        </div>
+
+                        <div class="dash-filter-grid">
+
+                            <label>
+
+                                Data inicial
+
+                                <input
+                                    type="date"
+                                    name="inicio"
+                                    id="analytics-inicio"
+                                    required>
+
+                            </label>
+
+                            <label>
+
+                                Data final
+
+                                <input
+                                    type="date"
+                                    name="fim"
+                                    id="analytics-fim"
+                                    required>
+
+                            </label>
+
+                            <label id="filtro-cliente" hidden>
+
+                                Cliente
+
+                                <select
+                                    name="idCliente"
+                                    id="analytics-cliente">
+
+                                    <option value="">Todos</option>
+
+                                </select>
+
+                            </label>
+
+                            <label>
+
+                                Estrutura
+
+                                <select
+                                    name="idEstrutura"
+                                    id="analytics-estrutura">
+
+                                    <option value="">Todas</option>
+
+                                </select>
+
+                            </label>
+
+                        </div>
+
+                        <!-- FILTROS AVANÇADOS -->
+
+                        <details id="analytics-detalhes-filtros">
+
+                            <summary>
+                                Filtros avançados por atividade
+                            </summary>
+
+                            <p class="dash-muted">
+                                Cada filtro abaixo afeta
+                                somente o respectivo módulo.
+                            </p>
+
+                            <div class="dash-filter-grid">
+
+                                <label
+                                    data-modulo="inspecoes"
+                                    hidden>
+
+                                    Especialidade da inspeção
+
+                                    <select
+                                        name="idEspecialidade"
+                                        id="analytics-especialidade">
+
+                                        <option value="">Todas</option>
+
+                                    </select>
+
+                                </label>
+
+                                <label
+                                    data-modulo="inspecoes"
+                                    hidden>
+
+                                    Responsável técnico vinculado
+
+                                    <select
+                                        name="idResponsavel"
+                                        id="analytics-responsavel">
+
+                                        <option value="">Todos</option>
+
+                                    </select>
+
+                                </label>
+
+                                <label
+                                    data-modulo="inspecoes"
+                                    hidden>
+
+                                    Status da inspeção
+
+                                    <select
+                                        name="statusInspecao"
+                                        id="analytics-status-inspecao">
+
+                                        <option value="">Todos</option>
+
+                                    </select>
+
+                                </label>
+
+                                <label
+                                    data-modulo="ocorrencias"
+                                    hidden>
+
+                                    Prioridade da ocorrência
+
+                                    <select
+                                        name="prioridade"
+                                        id="analytics-prioridade">
+
+                                        <option value="">Todas</option>
+
+                                    </select>
+
+                                </label>
+
+                                <label
+                                    data-modulo="intervencoes"
+                                    hidden>
+
+                                    Status da intervenção
+
+                                    <select
+                                        name="statusIntervencao"
+                                        id="analytics-status-intervencao">
+
+                                        <option value="">Todos</option>
+
+                                    </select>
+
+                                </label>
+
+                            </div>
+
+                        </details>
+
+                        <div class="dash-filter-actions">
+
+                            <button
+                                id="analytics-aplicar"
+                                class="primary"
+                                type="submit">
+
+                                Aplicar filtros
+
+                            </button>
+
+                        </div>
+
+                        <p class="dash-muted">
+
+                            Período UTC, até 366 dias.
+                            As quantidades usam a data de criação e
+                            a situação atual dos registros;
+                            não representam uma fotografia histórica.
+
+                        </p>
+
+                    </form>
+
+                    <p
+                        id="analytics-feedback"
+                        class="dash-feedback"
+                        role="status"
+                        aria-live="polite"
+                        hidden>
+                    </p>
+
+                    <!-- RESULTADOS ANALÍTICOS -->
+
+                    <div id="analytics-resultados" hidden>
+
+                        <div class="analytics-section-heading">
+
+                            <h2>Panorama analítico</h2>
+
+                            <p class="dash-muted">
+                                Indicadores do conjunto selecionado.
+                            </p>
+
+                        </div>
+
+                        <div
+                            id="analytics-kpis"
+                            class="analytics-kpi-groups"
+                            aria-label="Indicadores analíticos">
+                        </div>
+
+                        <!-- EVOLUÇÃO TEMPORAL -->
+
+                        <section class="dash-panel">
+
+                            <h2>Evolução dos registros</h2>
+
+                            <p class="dash-muted">
+                                Registros criados por mês,
+                                dentro do período selecionado.
+                            </p>
+
+                            <div id="analytics-temporal"></div>
+
+                        </section>
+
+                        <!-- GRÁFICOS DE DISTRIBUIÇÃO -->
+
+                        <div
+                            id="analytics-distribuicoes"
+                            class="dash-grid">
+                        </div>
+
+                        <!-- COMPARAÇÃO ENTRE ESTRUTURAS -->
+
+                        <section class="dash-panel">
+
+                            <div class="dash-toolbar">
+
+                                <h2>Comparação por estrutura</h2>
+
+                                <label class="dash-inline-label">
+
+                                    Indicador
+
+                                    <select id="analytics-comparar"></select>
+
+                                </label>
+
+                            </div>
+
+                            <p class="dash-muted">
+                                Selecione uma barra para filtrar pelo imóvel.
+                            </p>
+
+                            <div id="analytics-ranking"></div>
+
+                        </section>
 
                     </div>
 
@@ -245,14 +726,54 @@
             </section>
 
             <footer>
-
                 PrumoGo! · Uma solução FourByte
-
             </footer>
 
         </main>
 
     </div>
+
+    <!-- MODAL DE METODOLOGIA -->
+
+    <dialog
+        id="analytics-metodologia-dialog"
+        class="analytics-dialog"
+        aria-labelledby="analytics-metodologia-titulo">
+
+        <h2 id="analytics-metodologia-titulo">
+            Metodologia dos indicadores
+        </h2>
+
+        <div id="analytics-metodologia-conteudo"></div>
+
+        <form method="dialog">
+
+            <button class="primary">Fechar</button>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE DETALHAMENTO -->
+
+    <dialog
+        id="analytics-detalhamento-dialog"
+        class="analytics-dialog"
+        aria-labelledby="analytics-detalhamento-titulo">
+
+        <h2 id="analytics-detalhamento-titulo">
+            Detalhamento
+        </h2>
+
+        <div id="analytics-detalhamento-conteudo"></div>
+
+        <form method="dialog">
+
+            <button class="primary">Fechar</button>
+
+        </form>
+
+    </dialog>
 
     <!-- MODAL DO LAYOUT -->
 
@@ -264,11 +785,7 @@
 
         <form method="dialog">
 
-            <button class="primary">
-
-                Fechar
-
-            </button>
+            <button class="primary">Fechar</button>
 
         </form>
 

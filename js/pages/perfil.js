@@ -1,4 +1,3 @@
-
 // =============================================
 // PRUMOGO! - FOURBYTE
 // Gerenciamento da página Meu Perfil
@@ -12,6 +11,9 @@ import {
     alterarMinhaSenha
 } from "../services/api.js";
 
+import {
+    criarControleFotoPerfil
+} from "./perfil-foto.js";
 
 // =============================================
 // ESTADO DA PÁGINA
@@ -23,8 +25,9 @@ let perfilProfissional = null;
 
 let operacaoEmAndamento = false;
 
-const $ = id => document.getElementById(id);
+let controleFoto = null;
 
+const $ = id => document.getElementById(id);
 
 // =============================================
 // ESTADOS BRASILEIROS
@@ -62,7 +65,6 @@ const estados = {
 
 };
 
-
 // =============================================
 // INICIALIZAÇÃO
 // =============================================
@@ -70,6 +72,44 @@ const estados = {
 async function iniciar() {
 
     preencherEstados();
+
+    // INICIALIZAR CONTROLE DA FOTO
+
+    controleFoto = criarControleFotoPerfil({
+
+        obterPerfil: () => perfilPessoal,
+
+        ocupado: () => operacaoEmAndamento,
+
+        executarOperacao,
+
+        mostrarFeedback,
+
+        atualizarPerfil: novo => {
+
+            perfilPessoal = {
+
+                ...perfilPessoal,
+
+                fotoPerfil: novo.fotoPerfil,
+
+                versao: novo.versao
+
+            };
+
+            atualizarBanner();
+
+        },
+
+        invalidarPerfil: () => {
+
+            perfilPessoal = null;
+
+            $("btn-recarregar").hidden = false;
+
+        }
+
+    });
 
     configurarEventos();
 
@@ -98,9 +138,7 @@ async function iniciar() {
         $("btn-recarregar").hidden = false;
 
     }
-
 }
-
 
 // =============================================
 // CARREGAR PERFIL
@@ -157,9 +195,7 @@ async function carregarPerfil() {
         operacaoEmAndamento = false;
 
     }
-
 }
-
 
 // =============================================
 // PREENCHER DADOS PESSOAIS
@@ -193,9 +229,7 @@ function preencherDadosPessoais() {
         traduzirStatus(
             perfilPessoal.status
         );
-
 }
-
 
 // =============================================
 // PREENCHER DADOS PROFISSIONAIS
@@ -248,7 +282,6 @@ function preencherDadosProfissionais() {
 
 }
 
-
 // =============================================
 // ATUALIZAR BANNER
 // =============================================
@@ -278,8 +311,11 @@ function atualizarBanner() {
     $("perfil-status").textContent =
         traduzirStatus(perfilPessoal.status);
 
-}
+    // CARREGAR FOTO DE PERFIL
 
+    controleFoto?.renderizar(perfilPessoal);
+
+}
 
 // =============================================
 // SALVAR DADOS PESSOAIS
@@ -289,8 +325,12 @@ async function salvarDadosPessoais(evento) {
 
     evento.preventDefault();
 
-    if (operacaoEmAndamento ||
-        !perfilPessoal) return;
+    if (
+        operacaoEmAndamento ||
+        !perfilPessoal
+    ) {
+        return;
+    }
 
     const nome =
         $("nome").value.trim();
@@ -308,7 +348,6 @@ async function salvarDadosPessoais(evento) {
         );
 
         return;
-
     }
 
     if (!/^\d{10,11}$/.test(telefone)) {
@@ -319,7 +358,6 @@ async function salvarDadosPessoais(evento) {
         );
 
         return;
-
     }
 
     const dados = {
@@ -333,6 +371,7 @@ async function salvarDadosPessoais(evento) {
     };
 
     await executarOperacao(
+
         evento.currentTarget,
 
         async () => {
@@ -347,17 +386,17 @@ async function salvarDadosPessoais(evento) {
             atualizarBanner();
 
             mostrarFeedback(
+
                 resposta.mensagem ||
                 "Dados pessoais atualizados.",
+
                 "success"
             );
 
         }
 
     );
-
 }
-
 
 // =============================================
 // SALVAR PERFIL PROFISSIONAL
@@ -367,14 +406,20 @@ async function salvarDadosProfissionais(evento) {
 
     evento.preventDefault();
 
-    if (operacaoEmAndamento ||
-        !perfilProfissional) return;
+    if (
+        operacaoEmAndamento ||
+        !perfilProfissional
+    ) {
+        return;
+    }
 
     const ano =
         $("ano-formacao").value.trim();
 
     const anoFormacao =
-        ano === "" ? null : Number(ano);
+        ano === ""
+            ? null
+            : Number(ano);
 
     if (
 
@@ -382,9 +427,7 @@ async function salvarDadosProfissionais(evento) {
 
         (
             !Number.isInteger(anoFormacao) ||
-
             anoFormacao < 1900 ||
-
             anoFormacao > new Date().getFullYear()
         )
 
@@ -396,7 +439,6 @@ async function salvarDadosProfissionais(evento) {
         );
 
         return;
-
     }
 
     const dados = {
@@ -450,17 +492,16 @@ async function salvarDadosProfissionais(evento) {
             atualizarBanner();
 
             mostrarFeedback(
+
                 resposta.mensagem ||
                 "Perfil profissional atualizado.",
+
                 "success"
             );
 
         }
-
     );
-
 }
-
 
 // =============================================
 // ALTERAR SENHA
@@ -489,11 +530,12 @@ async function salvarSenha(evento) {
         );
 
         return;
-
     }
 
-    if (novaSenha.length < 4 ||
-        novaSenha.length > 128) {
+    if (
+        novaSenha.length < 4 ||
+        novaSenha.length > 128
+    ) {
 
         mostrarFeedback(
             "A nova senha deve possuir entre 4 e 128 caracteres.",
@@ -501,7 +543,6 @@ async function salvarSenha(evento) {
         );
 
         return;
-
     }
 
     if (senhaAtual === novaSenha) {
@@ -512,7 +553,6 @@ async function salvarSenha(evento) {
         );
 
         return;
-
     }
 
     if (novaSenha !== confirmarNovaSenha) {
@@ -523,7 +563,6 @@ async function salvarSenha(evento) {
         );
 
         return;
-
     }
 
     await executarOperacao(
@@ -547,8 +586,7 @@ async function salvarSenha(evento) {
 
             restaurarCamposSenha();
 
-            // A alteração de senha incrementa
-            // a versão do usuário no banco.
+            // ATUALIZAR VERSÃO DO USUÁRIO
 
             try {
 
@@ -560,8 +598,10 @@ async function salvarSenha(evento) {
                 atualizarBanner();
 
                 mostrarFeedback(
+
                     resposta.mensagem ||
                     "Senha alterada com sucesso.",
+
                     "success"
                 );
 
@@ -570,21 +610,19 @@ async function salvarSenha(evento) {
                 perfilPessoal = null;
 
                 mostrarFeedback(
+
                     "Senha alterada com sucesso. " +
                     "Recarregue o perfil antes de editar outros dados.",
+
                     "success"
                 );
 
                 $("btn-recarregar").hidden = false;
 
             }
-
         }
-
     );
-
 }
-
 
 // =============================================
 // CONTROLE DAS OPERAÇÕES
@@ -601,12 +639,16 @@ async function executarOperacao(formulario, acao) {
     const controles = [
 
         ...document.querySelectorAll(
-            "#perfil-conteudo input, " +
-            "#perfil-conteudo select, " +
-            "#perfil-conteudo textarea, " +
-            "#perfil-conteudo button"
-        )
 
+            "#perfil-conteudo input, " +
+
+            "#perfil-conteudo select, " +
+
+            "#perfil-conteudo textarea, " +
+
+            "#perfil-conteudo button"
+
+        )
     ];
 
     const estadosAnteriores =
@@ -649,8 +691,10 @@ async function executarOperacao(formulario, acao) {
             "error"
         );
 
-        if (erro?.status === 409 ||
-            erro?.statusCode === 409) {
+        if (
+            erro?.status === 409 ||
+            erro?.statusCode === 409
+        ) {
 
             $("btn-recarregar").hidden = false;
 
@@ -675,9 +719,7 @@ async function executarOperacao(formulario, acao) {
         operacaoEmAndamento = false;
 
     }
-
 }
-
 
 // =============================================
 // REGISTROS PROFISSIONAIS
@@ -704,7 +746,6 @@ function renderizarRegistros() {
         container.appendChild(mensagem);
 
         return;
-
     }
 
     registros.forEach(registro => {
@@ -719,8 +760,11 @@ function renderizarRegistros() {
             document.createElement("h3");
 
         titulo.textContent =
+
             registro.regional ||
+
             registro.conselho ||
+
             "Registro profissional";
 
         card.appendChild(titulo);
@@ -733,44 +777,74 @@ function renderizarRegistros() {
 
         const campos = [
 
-            ["Conselho", registro.conselho],
-
-            ["Profissão", registro.profissao],
-
-            ["Número do registro", registro.numeroRegistro],
-
-            ["Regional", registro.regional],
-
-            ["UF", registro.uf],
-
-            ["RNP", registro.rnp],
+            [
+                "Conselho",
+                registro.conselho
+            ],
 
             [
+                "Profissão",
+                registro.profissao
+            ],
+
+            [
+                "Número do registro",
+                registro.numeroRegistro
+            ],
+
+            [
+                "Regional",
+                registro.regional
+            ],
+
+            [
+                "UF",
+                registro.uf
+            ],
+
+            [
+                "RNP",
+                registro.rnp
+            ],
+
+            [
+
                 "Verificação",
+
                 traduzirStatus(
                     registro.statusVerificacao
                 )
+
             ],
 
             [
+
                 "Situação no conselho",
+
                 traduzirStatus(
                     registro.situacao
                 )
+
             ],
 
             [
+
                 "Data do registro",
+
                 formatarData(
                     registro.dataRegistro
                 )
+
             ],
 
             [
+
                 "Validade",
+
                 formatarData(
                     registro.dataValidade
                 )
+
             ]
 
         ];
@@ -794,7 +868,10 @@ function renderizarRegistros() {
             conteudo.textContent =
                 valor || "Não informado";
 
-            item.append(label, conteudo);
+            item.append(
+                label,
+                conteudo
+            );
 
             grid.appendChild(item);
 
@@ -805,9 +882,7 @@ function renderizarRegistros() {
         container.appendChild(card);
 
     });
-
 }
-
 
 // =============================================
 // CONTROLE DAS ABAS
@@ -842,12 +917,10 @@ function abrirAba(nome) {
                 painel.id !== `tab-${nome}`;
 
         });
-
 }
 
-
 // =============================================
-// EVENTOS
+// CONFIGURAR EVENTOS
 // =============================================
 
 function configurarEventos() {
@@ -857,51 +930,77 @@ function configurarEventos() {
         .forEach(botao => {
 
             botao.addEventListener(
+
                 "click",
+
                 () => abrirAba(
                     botao.dataset.tab
                 )
+
             );
 
         });
 
     $("form-pessoal").addEventListener(
+
         "submit",
+
         salvarDadosPessoais
+
     );
 
     $("form-profissional").addEventListener(
+
         "submit",
+
         salvarDadosProfissionais
+
     );
 
     $("form-senha").addEventListener(
+
         "submit",
+
         salvarSenha
+
     );
 
     $("form-senha").addEventListener(
+
         "reset",
+
         restaurarCamposSenha
+
     );
 
     $("cancelar-pessoal").addEventListener(
+
         "click",
+
         preencherDadosPessoais
+
     );
 
     $("cancelar-profissional").addEventListener(
+
         "click",
+
         preencherDadosProfissionais
+
     );
 
     $("btn-recarregar").addEventListener(
+
         "click",
+
         carregarPerfil
+
     );
 
     $("telefone").addEventListener(
+
         "input",
+
         evento => {
 
             evento.target.value =
@@ -913,16 +1012,23 @@ function configurarEventos() {
     );
 
     $("apresentacao").addEventListener(
+
         "input",
+
         atualizarContador
+
     );
+
+    // MOSTRAR OU OCULTAR SENHAS
 
     document
         .querySelectorAll(".toggle-password")
         .forEach(botao => {
 
             botao.addEventListener(
+
                 "click",
+
                 () => {
 
                     const input =
@@ -945,12 +1051,10 @@ function configurarEventos() {
             );
 
         });
-
 }
 
-
 // =============================================
-// FUNÇÕES AUXILIARES
+// PREENCHER ESTADOS
 // =============================================
 
 function preencherEstados() {
@@ -958,9 +1062,11 @@ function preencherEstados() {
     const select = $("uf");
 
     Object.entries(estados)
+
         .sort((a, b) =>
             a[1].localeCompare(b[1], "pt-BR")
         )
+
         .forEach(([sigla, nome]) => {
 
             const option =
@@ -974,33 +1080,49 @@ function preencherEstados() {
             select.appendChild(option);
 
         });
-
 }
 
+// =============================================
+// OBTER INICIAIS DO USUÁRIO
+// =============================================
 
 function obterIniciais(nome) {
 
     const partes = String(nome || "")
+
         .trim()
+
         .split(/\s+/)
+
         .filter(Boolean);
 
     return partes
+
         .slice(0, 2)
+
         .map(parte => parte[0])
+
         .join("")
+
         .toUpperCase() || "--";
 
 }
 
+// =============================================
+// NORMALIZAR NÚMEROS
+// =============================================
 
 function somenteNumeros(valor) {
 
     return String(valor || "")
+
         .replace(/\D/g, "");
 
 }
 
+// =============================================
+// FORMATAR TELEFONE
+// =============================================
 
 function formatarTelefone(valor) {
 
@@ -1013,12 +1135,16 @@ function formatarTelefone(valor) {
 
     }
 
-    const ddd = numero.slice(0, 2);
+    const ddd =
+        numero.slice(0, 2);
 
-    const restante = numero.slice(2);
+    const restante =
+        numero.slice(2);
 
     const tamanhoPrefixo =
-        numero.length === 11 ? 5 : 4;
+        numero.length === 11
+            ? 5
+            : 4;
 
     if (restante.length <= tamanhoPrefixo) {
 
@@ -1036,14 +1162,15 @@ function formatarTelefone(valor) {
 
 }
 
+// =============================================
+// FORMATAR DATA
+// =============================================
 
 function formatarData(valor) {
 
-    if (!valor) return "Não informado";
-
-    // Exibe a data civil retornada pela API.
-    // Evita deslocamentos indevidos em datas
-    // sem informação explícita de fuso horário.
+    if (!valor) {
+        return "Não informado";
+    }
 
     const resultado = String(valor).match(
         /^(\d{4})-(\d{2})-(\d{2})/
@@ -1059,6 +1186,9 @@ function formatarData(valor) {
 
 }
 
+// =============================================
+// TEXTO OPCIONAL
+// =============================================
 
 function textoOpcional(valor) {
 
@@ -1066,6 +1196,9 @@ function textoOpcional(valor) {
 
 }
 
+// =============================================
+// TRADUZIR STATUS
+// =============================================
 
 function traduzirStatus(status) {
 
@@ -1101,11 +1234,16 @@ function traduzirStatus(status) {
     };
 
     return mapa[status] ||
+
         status ||
+
         "Não informado";
 
 }
 
+// =============================================
+// CONTADOR DE CARACTERES
+// =============================================
 
 function atualizarContador() {
 
@@ -1117,6 +1255,9 @@ function atualizarContador() {
 
 }
 
+// =============================================
+// RESTAURAR CAMPOS DE SENHA
+// =============================================
 
 function restaurarCamposSenha() {
 
@@ -1130,36 +1271,55 @@ function restaurarCamposSenha() {
             botao.textContent = "Mostrar";
 
         });
-
 }
 
+// =============================================
+// TRATAR MENSAGENS DE ERRO
+// =============================================
 
 function obterMensagemErro(erro) {
 
-    if (erro?.status === 429 ||
-        erro?.statusCode === 429) {
+    if (
+        erro?.status === 429 ||
+        erro?.statusCode === 429
+    ) {
 
         return "Muitas tentativas. Aguarde um minuto.";
 
     }
 
-    if (erro?.status === 409 ||
-        erro?.statusCode === 409) {
+    if (
+        erro?.status === 409 ||
+        erro?.statusCode === 409
+    ) {
 
         return "O perfil foi alterado em outra operação. " +
+
             "Recarregue os dados antes de salvar novamente.";
 
     }
 
     return erro?.message ||
+
         "Não foi possível concluir a operação.";
 
 }
 
+// =============================================
+// MOSTRAR FEEDBACK
+// =============================================
 
 function mostrarFeedback(mensagem, tipo = "info") {
 
     const feedback = $("feedback");
+
+    if (!feedback) {
+
+        console.error(mensagem);
+
+        return;
+
+    }
 
     feedback.className =
         `perfil-feedback ${tipo}`;
@@ -1178,6 +1338,9 @@ function mostrarFeedback(mensagem, tipo = "info") {
 
 }
 
+// =============================================
+// LIMPAR FEEDBACK
+// =============================================
 
 function limparFeedback() {
 
@@ -1187,7 +1350,6 @@ function limparFeedback() {
 
 }
 
-
 // =============================================
 // EXECUTAR
 // =============================================
@@ -1195,8 +1357,11 @@ function limparFeedback() {
 if (document.readyState === "loading") {
 
     document.addEventListener(
+
         "DOMContentLoaded",
+
         iniciar
+
     );
 
 } else {
